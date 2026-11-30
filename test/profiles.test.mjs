@@ -48,8 +48,18 @@ test('lib/profiles.cjs multi-account profile management', async (t) => {
   await t.test('getProfileLaunchEnv returns OS-appropriate isolation env vars', () => {
     assert.deepEqual(getProfileLaunchEnv({ tool: 'claude', dir: '/tmp/c' }, 'darwin'), { CLAUDE_CONFIG_DIR: '/tmp/c' });
     assert.deepEqual(getProfileLaunchEnv({ tool: 'codex', dir: '/tmp/x' }, 'linux'), { CODEX_HOME: '/tmp/x' });
-    assert.deepEqual(getProfileLaunchEnv({ tool: 'agy', dir: '/tmp/a' }, 'darwin'), { HOME: '/tmp/a' });
-    assert.deepEqual(getProfileLaunchEnv({ tool: 'agy', dir: 'C:\\a' }, 'win32'), { USERPROFILE: 'C:\\a', HOME: 'C:\\a' });
+    assert.deepEqual(getProfileLaunchEnv({ tool: 'agy', dir: '/tmp/a' }, 'darwin'), {
+      HOME: '/tmp/a',
+      XDG_CONFIG_HOME: '/tmp/a/.config',
+      GEMINI_CLI_HOME: '/tmp/a/.gemini'
+    });
+    assert.deepEqual(getProfileLaunchEnv({ tool: 'agy', dir: 'C:\\a' }, 'win32'), {
+      USERPROFILE: 'C:\\a',
+      HOME: 'C:\\a',
+      APPDATA: 'C:\\a\\AppData\\Roaming',
+      LOCALAPPDATA: 'C:\\a\\AppData\\Local',
+      GEMINI_CLI_HOME: 'C:\\a\\.gemini'
+    });
   });
 
   await t.test('resolveProfileTargets maps skills, agents, and doctrine paths for each tool', () => {

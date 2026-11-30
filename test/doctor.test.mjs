@@ -38,8 +38,9 @@ test('runDoctor reports pass when links, MCP entrypoints, Claude hooks, and git 
       }
     }));
 
-    fs.symlinkSync(path.join(rootDir, 'skills'), path.join(claudeDir, 'skills'), 'dir');
-    fs.symlinkSync(path.join(rootDir, 'agents'), path.join(claudeDir, 'agents'), 'dir');
+    const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+    fs.symlinkSync(path.join(rootDir, 'skills'), path.join(claudeDir, 'skills'), linkType);
+    fs.symlinkSync(path.join(rootDir, 'agents'), path.join(claudeDir, 'agents'), linkType);
     fs.writeFileSync(path.join(claudeDir, 'settings.json'), JSON.stringify({
       hooks: {
         PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'command', command: 'node heimdall-hook.cjs pre-bash' }] }]
@@ -78,7 +79,7 @@ test('runDoctor detects dangling per-skill child symlinks inside real skills/ di
 
     fs.writeFileSync(path.join(rootDir, 'hooks', 'heimdall-hook.cjs'), '// hook\n');
     fs.writeFileSync(path.join(rootDir, 'config', 'mcp.resolved.json'), JSON.stringify({ mcpServers: {} }));
-    fs.symlinkSync(path.join(tmp, 'missing-skill-dir'), path.join(claudeDir, 'skills', 'onboard'), 'dir');
+    fs.symlinkSync(path.join(tmp, 'missing-skill-dir'), path.join(claudeDir, 'skills', 'onboard'), process.platform === 'win32' ? 'junction' : 'dir');
 
     const result = runDoctor({
       rootDir,
@@ -108,7 +109,7 @@ test('runDoctor reports fail on dangling harness symlinks and missing MCP entryp
     fs.mkdirSync(repoDir, { recursive: true });
 
     fs.writeFileSync(path.join(rootDir, 'hooks', 'heimdall-hook.cjs'), '// hook\n');
-    fs.symlinkSync(path.join(tmp, 'does-not-exist'), path.join(claudeDir, 'skills'), 'dir');
+    fs.symlinkSync(path.join(tmp, 'does-not-exist'), path.join(claudeDir, 'skills'), process.platform === 'win32' ? 'junction' : 'dir');
     fs.writeFileSync(path.join(rootDir, 'config', 'mcp.resolved.json'), JSON.stringify({
       mcpServers: {
         context7: {
@@ -153,8 +154,9 @@ test('runDoctor reports warn when git pre-push hook is missing in a git repo', (
 
     fs.writeFileSync(path.join(rootDir, 'hooks', 'heimdall-hook.cjs'), '// hook\n');
     fs.writeFileSync(path.join(rootDir, 'config', 'mcp.resolved.json'), JSON.stringify({ mcpServers: {} }));
-    fs.symlinkSync(path.join(rootDir, 'skills'), path.join(claudeDir, 'skills'), 'dir');
-    fs.symlinkSync(path.join(rootDir, 'agents'), path.join(claudeDir, 'agents'), 'dir');
+    const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+    fs.symlinkSync(path.join(rootDir, 'skills'), path.join(claudeDir, 'skills'), linkType);
+    fs.symlinkSync(path.join(rootDir, 'agents'), path.join(claudeDir, 'agents'), linkType);
     fs.writeFileSync(path.join(claudeDir, 'settings.json'), JSON.stringify({
       hooks: { PreToolUse: [{ matcher: 'Bash', hooks: [{ type: 'command', command: 'node heimdall-hook.cjs pre-bash' }] }] }
     }));
@@ -193,8 +195,9 @@ test('runDoctor scopes harness checks to saved state.agents when configured', ()
 
     fs.writeFileSync(path.join(rootDir, 'hooks', 'heimdall-hook.cjs'), '// hook\n');
     fs.writeFileSync(path.join(rootDir, 'config', 'mcp.resolved.json'), JSON.stringify({ mcpServers: {} }));
-    fs.symlinkSync(path.join(rootDir, 'skills'), path.join(claudeDir, 'skills'), 'dir');
-    fs.symlinkSync(path.join(rootDir, 'agents'), path.join(claudeDir, 'agents'), 'dir');
+    const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+    fs.symlinkSync(path.join(rootDir, 'skills'), path.join(claudeDir, 'skills'), linkType);
+    fs.symlinkSync(path.join(rootDir, 'agents'), path.join(claudeDir, 'agents'), linkType);
     fs.writeFileSync(path.join(homeDir, '.heimdall-state.json'), JSON.stringify({ agents: ['claude'] }));
 
     const result = runDoctor({

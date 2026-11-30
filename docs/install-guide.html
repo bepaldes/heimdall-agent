@@ -1034,7 +1034,7 @@ gc status</code></pre>
         <div class="panel-head">&#10004; Why Install Herdr First?</div>
         <p>
           Installing Herdr first allows <strong>Heimdall (in Step 4)</strong> to auto-detect your installation. 
-          Heimdall will automatically configure OS/GUI-aware shortcuts (Linux/Omarchy/Wayland/X11: <code>Ctrl+Shift+C</code>/<code>Ctrl+Shift+V</code> copy/paste with <code>Ctrl+C</code> preserved as <code>SIGINT</code>; Windows: <code>Ctrl+V</code> text paste, <code>Alt+V</code> / <code>Ctrl+Shift+V</code> image paste; macOS: <code>Cmd+V</code> text paste, <code>Cmd+Shift+V</code> / <code>Ctrl+Shift+V</code> image paste), install the <code>carstenlucke/herdr-roundup</code> layout and <code>roundup-*</code> mods, show only installed harnesses plus non-Claude/Codex/GLM GhostCLI models in the <code>+</code> menu, and install the <code>heimdall-auto-resume</code> mod with zero manual JSON editing!
+          Heimdall will automatically configure OS/GUI-aware shortcuts (Linux/Omarchy/Wayland/X11: <code>Ctrl+Shift+C</code>/<code>Ctrl+Shift+V</code> copy/paste with <code>Ctrl+C</code> preserved as <code>SIGINT</code>; Windows: <code>Ctrl+V</code> text paste, <code>Alt+V</code> / <code>Ctrl+Shift+V</code> image paste; macOS: <code>Cmd+V</code> text paste, <code>Cmd+Shift+V</code> / <code>Ctrl+Shift+V</code> image paste), install the native <code>heimdall</code> layout (Golden Ratio Bifrost &amp; Night-Blue light/dark themes, Cockpit + Auto-Resume, Skills Monitor &amp; Library, and bundled file-tree/right-click mods), and register GhostCLI models in the <code>+</code> menu with zero manual JSON editing!
         </p>
       </div>
 
@@ -1303,7 +1303,7 @@ npm install</code></pre>
             <tr>
               <td><strong>Herdr-App Integration</strong></td>
               <td><code>Automatic</code></td>
-              <td>Auto-configures cross-platform paste/copy shortcuts (Windows/Linux &amp; macOS), <code>Shift+Drag</code> copy, <code>Herdr-Roundup</code> layout, and <code>heimdall-auto-resume</code> mod.</td>
+              <td>Auto-configures cross-platform paste/copy shortcuts (Windows/Linux &amp; macOS), <code>Shift+Drag</code> copy, and the native <code>heimdall</code> layout (Golden Ratio themes, Cockpit + Auto-Resume, Skills Monitor &amp; Library).</td>
             </tr>
           </tbody>
         </table>
@@ -1348,6 +1348,41 @@ npm install</code></pre>
           <span><strong>Heimdall HUD (night-blue preset):</strong> Real-time token usage, context depletion guard, and session cost</span>
           <span class="badge-tag">Zero-Latency Hook</span>
         </div>
+      </div>
+
+      <h3>4.4 Native Heimdall Herdr Suite (Themes, Cockpit &amp; Skills Panel)</h3>
+      <p>
+        Running <code>heimdall herdr</code> (or full setup) installs the native <code>heimdall</code> layout into Herdr-App with zero external repository clones:
+      </p>
+      <ul>
+        <li><strong>Golden Ratio Themes:</strong> Ships <strong>Bifrost Teal &amp; Amber</strong> and <strong>Night-Blue &amp; Lime</strong> in both Dark and Light appearances, switchable from the sidebar.</li>
+        <li><strong>Sessions Cockpit &amp; Auto-Resume:</strong> Shows live sessions per project with <code>ATTN</code>, <code>RUN</code>, <code>DONE</code>, and <code>IDLE</code> badges, model/harness info, and automatic reboot recovery.</li>
+        <li><strong>Skills Monitor &amp; Library:</strong> Top-bar <code>Skills</code> toggle opens a live Overview (71 skills, 10 agents, 5 MCP, 5 hooks, Doctor &amp; upstream source checks) and a scrollable Library browser.</li>
+        <li><strong>Full File Tree &amp; Context Menu:</strong> Includes git-aware <code>All | Changed</code> file tree and right-click pane actions.</li>
+      </ul>
+
+      <div class="screenshot-card">
+        <div class="screenshot-header">
+          <div class="window-dots">
+            <span class="window-dot red"></span>
+            <span class="window-dot yellow"></span>
+            <span class="window-dot green"></span>
+          </div>
+          <span>Heimdall Herdr Layout — Cockpit, Golden Ratio Themes &amp; Git-Aware Files</span>
+        </div>
+        <img src="assets/heimdall-herdr-dark.png" alt="Heimdall Herdr Layout Dark" style="width:100%;display:block;border-radius:0 0 10px 10px;" />
+      </div>
+
+      <div class="screenshot-card" style="margin-top:16px;">
+        <div class="screenshot-header">
+          <div class="window-dots">
+            <span class="window-dot red"></span>
+            <span class="window-dot yellow"></span>
+            <span class="window-dot green"></span>
+          </div>
+          <span>Heimdall Skills Side Panel — Live Overview &amp; Upstream Source Monitor</span>
+        </div>
+        <img src="assets/heimdall-herdr-skills.png" alt="Heimdall Skills Side Panel" style="width:100%;display:block;border-radius:0 0 10px 10px;" />
       </div>
 
       <div class="callout-grid">

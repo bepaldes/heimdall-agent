@@ -38,21 +38,6 @@
         "args": ["{{CONTEXT7_ENTRYPOINT}}"]
       }
     },
-    "rea": {
-      "name": "Reverse Engineer Anything (REA)",
-      "category": "reverse-engineering",
-      "description": "Native, managed, Electron/JS, firmware, and WebMCP binary inspection suite.",
-      "disabled": true,
-      "resolve": {
-        "type": "npm-global",
-        "package": "rea-agents",
-        "entrypoint": "scripts/rea.mjs"
-      },
-      "config": {
-        "command": "{{NODE_EXE}}",
-        "args": ["{{REA_ENTRYPOINT}}", "mcp"]
-      }
-    },
     "chrome-devtools": {
       "name": "Chrome DevTools MCP",
       "category": "browser-inspection",
@@ -76,7 +61,7 @@
       "name": "Mobbin Design UI Patterns",
       "category": "design-reference",
       "description": "Curated real-world mobile and web application design patterns and flows.",
-      "disabled": false,
+      "disabled": true,
       "config": {
         "serverUrl": "https://api.mobbin.com/mcp"
       }

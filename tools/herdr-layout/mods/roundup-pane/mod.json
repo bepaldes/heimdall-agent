@@ -1,0 +1,12 @@
+{
+  "place": "none",
+  "title": "Pane header",
+  "overlay": {
+    "width": 240,
+    "height": 363
+  },
+  "cloned_from": {
+    "name": "pane",
+    "version": "0.1.18"
+  }
+}

@@ -190,7 +190,7 @@ ${colors.bold}PRIMARY SUBCOMMANDS:${colors.reset}
   ${colors.green}hud${colors.reset} (or ${colors.dim}--hud${colors.reset})             Enable, disable, or theme Heimdall HUD (--on | --off | --theme <name> | --lines <1|2>)
   ${colors.green}skills${colors.reset} (or ${colors.dim}--skills${colors.reset})         List all canonical skills, categories, and upstream provenance
   ${colors.green}update-skill <name|all>${colors.reset}     Inspect upstream repository, updates, and bounded review protocol
-  ${colors.green}herdr${colors.reset} (or ${colors.dim}--herdr, herdr-fix${colors.reset})   Configure Herdr-App clipboard reliability & Herdr-Roundup layout
+  ${colors.green}herdr${colors.reset} (or ${colors.dim}--herdr, herdr-fix${colors.reset})   Configure Herdr-App clipboard reliability & native Heimdall layout
   ${colors.green}profile <add|list|remove>${colors.reset}   Manage isolated multi-account profiles (claude, codex, agy)
   ${colors.green}run <tool>/<name> [args]${colors.reset}    Launch a registered account profile with isolated env vars
   ${colors.green}help${colors.reset} (or ${colors.dim}--help, -h${colors.reset})      Display this parameter and command reference
@@ -215,7 +215,7 @@ ${colors.bold}EXAMPLES:${colors.reset}
   heimdall                                  # Interactive management hub (audit, sync, uninstall)
   heimdall sync                             # Instant sync after installing a new tool
   heimdall audit                            # Environment health check
-  heimdall herdr                            # Optimize Herdr-App (fix clipboard paste/copy & enable Roundup layout)
+  heimdall herdr                            # Configure Herdr-App (clipboard fixes & native Heimdall layout)
   heimdall uninstall                        # Safely unbind Heimdall skills and agents
   heimdall skills                           # Browse canonical skills catalog
   heimdall update-skill ponytail           # Inspect upstream provenance & review protocol for single skill
@@ -445,6 +445,13 @@ async function main() {
     if (options.profileCmd === 'add') {
       const created = addProfile(options.profileArg, { dir: options.profileDir });
       console.log(`${colors.green}✔ Registered profile ${created.id}${colors.reset} -> ${created.dir}`);
+      console.log(`\nNext steps:`);
+      console.log(`  1. Run ${colors.cyan}heimdall sync${colors.reset} to link skills, agents, and doctrine into ${created.id}.`);
+      console.log(`  2. Run ${colors.cyan}heimdall run ${created.id}${colors.reset} to launch it and complete login/API key setup.`);
+      if (created.tool === 'agy') {
+        console.log(`  3. For API-key auth instead of OAuth, set ${colors.yellow}GEMINI_API_KEY${colors.reset} before running ${colors.cyan}heimdall run ${created.id}${colors.reset}.`);
+      }
+      console.log('');
     } else if (options.profileCmd === 'remove' || options.profileCmd === 'rm') {
       const removed = removeProfile(options.profileArg);
       console.log(removed
@@ -669,7 +676,10 @@ async function main() {
   syncMcpServers(detected, options);
 
   if (options.tools && options.toolsDir) {
-    if (!fs.existsSync(options.toolsDir)) {
+    if (!options.dryRun && !fs.existsSync(options.toolsDir)) {
+      fs.mkdirSync(options.toolsDir, { recursive: true });
+    }
+    if (!options.dryRun && !fs.existsSync(options.toolsDir)) {
       console.log(`\n-> Tools directory not found at ${options.toolsDir} (skipped)`);
     } else {
       console.log(`\n-> Deploying Bridge Tools & 'heimdall' CLI to ${colors.bold}${options.toolsDir}${colors.reset}...`);

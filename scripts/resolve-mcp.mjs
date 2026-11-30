@@ -268,6 +268,31 @@ if (SYNC) {
     console.log(`✓ Synced to ${claudeSettingsPath}`);
   }
 
+  // Also purge removed/unwanted 'rea' MCP entry from ~/.claude.json if present
+  const claudeRootJsonPath = path.join(os.homedir(), '.claude.json');
+  if (isAgentAllowed('claude') && fs.existsSync(claudeRootJsonPath)) {
+    try {
+      const claudeRoot = JSON.parse(fs.readFileSync(claudeRootJsonPath, 'utf8'));
+      let changed = false;
+      if (claudeRoot?.mcpServers?.rea) {
+        delete claudeRoot.mcpServers.rea;
+        changed = true;
+      }
+      if (claudeRoot?.projects && typeof claudeRoot.projects === 'object') {
+        for (const proj of Object.values(claudeRoot.projects)) {
+          if (proj?.mcpServers?.rea) {
+            delete proj.mcpServers.rea;
+            changed = true;
+          }
+        }
+      }
+      if (changed) {
+        fs.writeFileSync(claudeRootJsonPath, JSON.stringify(claudeRoot, null, 2) + '\n');
+        console.log(`✓ Purged stale 'rea' MCP from ${claudeRootJsonPath}`);
+      }
+    } catch {}
+  }
+
   // ── Codex CLI (config.toml) ──────────────────────────────────────
   const codexConfigPath = path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), 'config.toml');
   if (isAgentAllowed('codex') && fs.existsSync(codexConfigPath)) {

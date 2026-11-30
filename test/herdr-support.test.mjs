@@ -74,15 +74,13 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
 
       const settings = JSON.parse(settingsBuf.toString('utf8'));
       assert.equal(settings.copy_on_select, true);
-      if (fs.existsSync(path.join(herdrDir, 'layouts', 'Herdr-Roundup.json'))) {
-        assert.equal(settings.layout, 'Herdr-Roundup', 'Herdr-Roundup should be active when installed');
-      } else {
-        assert.equal(settings.layout, undefined, 'Herdr-Roundup must not be forced when layout file is missing');
-      }
+      assert.equal(settings.layout, 'heimdall', 'Native heimdall layout should be active');
 
-      const modDir = path.join(herdrDir, 'mods', 'heimdall-auto-resume');
-      assert.ok(fs.existsSync(path.join(modDir, 'mod.json')), 'heimdall-auto-resume mod.json should be installed');
-      assert.ok(fs.existsSync(path.join(modDir, 'main.js')), 'heimdall-auto-resume main.js should be installed');
+      for (const modName of ['heimdall-cockpit', 'heimdall-skills', 'heimdall-theme-picker', 'heimdall-auto-resume']) {
+        const modDir = path.join(herdrDir, 'mods', modName);
+        assert.ok(fs.existsSync(path.join(modDir, 'mod.json')), `${modName} mod.json should be installed`);
+        assert.ok(fs.existsSync(path.join(modDir, 'main.js')), `${modName} main.js should be installed`);
+      }
     } finally {
       fs.rmSync(tmpHome, { recursive: true, force: true });
     }
@@ -150,7 +148,7 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
     }
   });
 
-  await t.test('syncHerdrAppConfig applies macOS cmd bindings and preserves existing layout when Roundup is absent', () => {
+  await t.test('syncHerdrAppConfig applies macOS cmd bindings and activates native heimdall layout', () => {
     const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'herdr-mac-test-'));
     try {
       const herdrDir = path.join(tmpHome, '.config', 'herdr-app');
@@ -158,7 +156,7 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
       fs.writeFileSync(path.join(herdrDir, 'settings.json'), JSON.stringify({ layout: 'main', theme: 'graphite', copy_on_select: false }));
       fs.writeFileSync(path.join(herdrDir, 'keys.json'), JSON.stringify({ terminal: { 'ctrl-v': 'terminal.paste' } }));
 
-      const ok = syncHerdrAppConfig(false, { platform: 'darwin', homeDir: tmpHome, skipRoundupFetch: true });
+      const ok = syncHerdrAppConfig(false, { platform: 'darwin', homeDir: tmpHome });
       assert.equal(ok, true);
 
       const keys = JSON.parse(fs.readFileSync(path.join(herdrDir, 'keys.json'), 'utf8'));
@@ -167,9 +165,10 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
       assert.equal(keys.terminal['ctrl-shift-v'], 'send:\u001bv');
       assert.equal(keys.terminal['cmd-c'], 'terminal.copy');
       assert.equal(keys.terminal['ctrl-v'], undefined);
+      assert.deepEqual(keys['layout:heimdall'], { 'cmd-w': 'tab.close', 'cmd-shift-w': 'pane.close' });
 
       const settings = JSON.parse(fs.readFileSync(path.join(herdrDir, 'settings.json'), 'utf8'));
-      assert.equal(settings.layout, 'main');
+      assert.equal(settings.layout, 'heimdall');
       assert.equal(settings.theme, 'graphite');
       assert.equal(settings.copy_on_select, true);
     } finally {
@@ -186,7 +185,7 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
     assert.deepEqual(detectLinuxGui({}), { desktop: 'headless', sessionType: 'headless' });
   });
 
-  await t.test('syncHerdrAppConfig on Linux/Omarchy repairs broken Ctrl+C/Ctrl+V bindings and stale Herdr-Roundup layout', () => {
+  await t.test('syncHerdrAppConfig on Linux/Omarchy repairs broken Ctrl+C/Ctrl+V bindings and replaces Herdr-Roundup', () => {
     const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'herdr-linux-test-'));
     try {
       const herdrDir = path.join(tmpHome, '.config', 'herdr-app');
@@ -201,14 +200,14 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
         },
         global: {
           'ctrl-v': 'terminal.paste'
-        }
+        },
+        'layout:Herdr-Roundup': { 'cmd-w': 'roundup-tabs.close' }
       }));
 
       const ok = syncHerdrAppConfig(false, {
         platform: 'linux',
         homeDir: tmpHome,
-        env: { OMARCHY_PATH: '/usr/share/omarchy', XDG_SESSION_TYPE: 'wayland' },
-        skipRoundupFetch: true
+        env: { OMARCHY_PATH: '/usr/share/omarchy', XDG_SESSION_TYPE: 'wayland' }
       });
       assert.equal(ok, true);
 
@@ -218,9 +217,11 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
       assert.equal(keys.global['ctrl-v'], undefined, 'Global Ctrl+V must be cleared on Linux');
       assert.equal(keys.terminal['ctrl-shift-c'], 'terminal.copy');
       assert.equal(keys.terminal['ctrl-shift-v'], 'terminal.paste');
+      assert.equal(keys['layout:Herdr-Roundup'], undefined, 'Herdr-Roundup layout keys must be removed');
+      assert.deepEqual(keys['layout:heimdall'], { 'ctrl-w': 'tab.close', 'ctrl-shift-w': 'pane.close' });
 
       const settings = JSON.parse(fs.readFileSync(path.join(herdrDir, 'settings.json'), 'utf8'));
-      assert.equal(settings.layout, undefined, 'Stale Herdr-Roundup layout must be cleared when missing');
+      assert.equal(settings.layout, 'heimdall');
       assert.equal(settings.theme, 'graphite');
       assert.equal(settings.copy_on_select, true);
     } finally {
@@ -228,39 +229,34 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
     }
   });
 
-  await t.test('syncHerdrAppConfig installs Herdr-Roundup layout, mods, themes, and keys from cached repo', () => {
-    const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'herdr-roundup-cache-test-'));
+  await t.test('syncHerdrAppConfig installs native heimdall layout, 4 Golden Ratio themes, and unified mods without Roundup', () => {
+    const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'herdr-native-suite-test-'));
     try {
-      const cacheDir = path.join(tmpHome, '.cache', 'heimdall', 'herdr-roundup');
-      fs.mkdirSync(path.join(cacheDir, 'layouts'), { recursive: true });
-      fs.mkdirSync(path.join(cacheDir, 'mods', 'roundup-tabs'), { recursive: true });
-      fs.mkdirSync(path.join(cacheDir, 'themes'), { recursive: true });
-      fs.writeFileSync(path.join(cacheDir, 'layouts', 'Herdr-Roundup.json'), JSON.stringify({ id: 'root' }));
-      fs.writeFileSync(path.join(cacheDir, 'mods', 'roundup-tabs', 'mod.json'), JSON.stringify({ name: 'roundup-tabs' }));
-      fs.writeFileSync(path.join(cacheDir, 'mods', 'roundup-tabs', 'gpui-kit.d.ts'), '// ignore');
-      fs.writeFileSync(path.join(cacheDir, 'themes', 'Herdr-Roundup.json'), JSON.stringify({ background: '#000000' }));
-      fs.writeFileSync(path.join(cacheDir, 'keys.json'), JSON.stringify({
-        'layout:Herdr-Roundup': { 'cmd-w': 'roundup-tabs.close' }
-      }));
-
       const ok = syncHerdrAppConfig(false, {
-        platform: 'linux',
+        platform: 'win32',
         homeDir: tmpHome,
-        env: { OMARCHY_PATH: '/usr/share/omarchy', XDG_SESSION_TYPE: 'wayland' },
-        skipRoundupFetch: true
+        env: {}
       });
       assert.equal(ok, true);
 
       const herdrDir = path.join(tmpHome, '.config', 'herdr-app');
-      assert.ok(fs.existsSync(path.join(herdrDir, 'layouts', 'Herdr-Roundup.json')));
-      assert.ok(fs.existsSync(path.join(herdrDir, 'mods', 'roundup-tabs', 'mod.json')));
-      assert.equal(fs.existsSync(path.join(herdrDir, 'mods', 'roundup-tabs', 'gpui-kit.d.ts')), false);
-      assert.ok(fs.existsSync(path.join(herdrDir, 'themes', 'Herdr-Roundup.json')));
+      assert.ok(fs.existsSync(path.join(herdrDir, 'layouts', 'heimdall.json')));
+      assert.ok(fs.existsSync(path.join(herdrDir, 'layouts', 'heimdall.svg')));
+      assert.equal(fs.existsSync(path.join(herdrDir, 'layouts', 'Herdr-Roundup.json')), false, 'Herdr-Roundup must not be installed');
 
-      const settings = JSON.parse(fs.readFileSync(path.join(herdrDir, 'settings.json'), 'utf8'));
-      assert.equal(settings.layout, 'Herdr-Roundup');
-      const keys = JSON.parse(fs.readFileSync(path.join(herdrDir, 'keys.json'), 'utf8'));
-      assert.deepEqual(keys['layout:Herdr-Roundup'], { 'cmd-w': 'roundup-tabs.close' });
+      for (const themeFile of [
+        'heimdall-bifrost-dark.json',
+        'heimdall-bifrost-light.json',
+        'heimdall-nightblue-dark.json',
+        'heimdall-nightblue-light.json'
+      ]) {
+        assert.ok(fs.existsSync(path.join(herdrDir, 'themes', themeFile)), `${themeFile} should be installed`);
+      }
+
+      for (const modName of ['heimdall-cockpit', 'heimdall-skills', 'heimdall-theme-picker', 'roundup-files', 'roundup-pane']) {
+        assert.ok(fs.existsSync(path.join(herdrDir, 'mods', modName, 'mod.json')), `${modName} mod.json should be installed`);
+        assert.ok(fs.existsSync(path.join(herdrDir, 'mods', modName, 'main.js')), `${modName} main.js should be installed`);
+      }
     } finally {
       fs.rmSync(tmpHome, { recursive: true, force: true });
     }
@@ -273,8 +269,8 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
       const realBinDir = path.join(tmpDir, 'usr', 'bin');
       fs.mkdirSync(shimsDir, { recursive: true });
       fs.mkdirSync(realBinDir, { recursive: true });
-      fs.writeFileSync(path.join(shimsDir, 'pi'), '');
-      fs.writeFileSync(path.join(realBinDir, 'claude'), '');
+      fs.writeFileSync(path.join(shimsDir, process.platform === 'win32' ? 'pi.cmd' : 'pi'), '');
+      fs.writeFileSync(path.join(realBinDir, process.platform === 'win32' ? 'claude.cmd' : 'claude'), '');
 
       const env = { PATH: `${shimsDir}${path.delimiter}${realBinDir}` };
       assert.equal(isHerdrAgentInstalled({ bin: 'pi', configDirs: [] }, { env, homeDir: tmpDir }), false);
@@ -324,6 +320,27 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
       assert.deepEqual(updated.models.map(m => m.slug), ['gpt-6-astra', 'z-ai/glm-5.3', 'z-ai/glm-5.3-flash']);
     } finally {
       fs.rmSync(tmpCodex, { recursive: true, force: true });
+    }
+  });
+
+  await t.test('syncHerdrAppConfig updates shared.json layout to heimdall', () => {
+    const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'herdr-shared-test-'));
+    try {
+      const herdrDir = path.join(tmpHome, '.config', 'herdr-app');
+      fs.mkdirSync(herdrDir, { recursive: true });
+      fs.writeFileSync(path.join(herdrDir, 'shared.json'), JSON.stringify({ layout: 'main', space: {} }));
+
+      const ok = syncHerdrAppConfig(false, {
+        platform: 'win32',
+        homeDir: tmpHome,
+        env: {}
+      });
+      assert.equal(ok, true);
+
+      const shared = JSON.parse(fs.readFileSync(path.join(herdrDir, 'shared.json'), 'utf8'));
+      assert.equal(shared.layout, 'heimdall');
+    } finally {
+      fs.rmSync(tmpHome, { recursive: true, force: true });
     }
   });
 });

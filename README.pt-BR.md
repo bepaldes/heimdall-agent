@@ -56,32 +56,13 @@ O Heimdall transforma assistentes de código comuns em equipes de engenharia mul
 5. **Revisão de Código Adversarial**: Despacha revisores sem viés de contexto conversacional para inspecionar `git diffs` em busca de casos de borda, regressões silenciosas e falhas não tratadas.
 6. **Intercepta Operações Perigosas**: Avalia comandos shell e mutações de arquivos por meio de hooks de ciclo de vida para bloquear exclusões destrutivas na raiz e *force-pushes* em branches protegidas.
 
-### A Forma de Trabalhar do Heimdall (Além de um Agregador de Skills)
+### Metodologia Central & Suíte Nativa de Workspace
 
-Skills isoladas não constroem software confiável—**disciplina de engenharia constrói**. O Heimdall incorpora uma metodologia operacional completa em cada sessão:
-
-1. **Arquitetura de Comunicação BLUF (*Bottom Line Up Front*)** (`communication-doctrine`):
-   - Elimina rodeios e conclusões escondidas no final da resposta. Todo relatório de status, plano de implementação, veredito de revisão e handoff entre subagentes abre com a decisão, o veredito e o raio de impacto (*blast radius*) nas **primeiras 1–2 frases**.
-   - Cabeçalhos padronizados (`Subagent BLUF`, `Review Verdict`, `Plan BLUF`) permitem que coordenadores e engenheiros humanos leiam o resultado em segundos.
-2. **Inglês Técnico Simplificado ASD-STE100**:
-   - Passos procedimentais começam com **verbos imperativos ativos** (`Create`, `Modify`, `Assert`, `Verify`, `Run`), respeitam limites rígidos de tamanho (**≤ 20 palavras por passo**) e nomeiam objetos explicitamente (sem pronomes ambíguos como *"it"* ou *"this"*).
-   - Impõe um **Léxico de Zero Ambiguidade** que proíbe qualificadores vagos (*"ensure"*, *"properly"*, *"appropriately"*, *"gracefully"*, *"as needed"*, *"robustly"*, *"etc."*), substituindo-os por condições exatas e testáveis.
-3. **Poteto (`pstack` / `brainmaxxing`) e Artesania de Alto Rigor**:
-   - **`pstack-discipline`** (de Lauren Tan / `@poteto`): Impõe *"Prove Que Funciona"* (prova empírica antes de declarar concluído), *"Corrija Causas-Raiz"* (sem guardas que mascaram sintomas), *"Teste Comportamento, Não Implementação"*, *"Subtraia Antes de Adicionar"* e *"Sequencie o Trabalho em Unidades Verificáveis"*.
-   - **`ruminate`** (inspirado em `poteto/brainmaxxing`): Minera transcrições históricas de sessões Claude e Gemini em busca de correções do usuário, instruções repetidas, falhas de ativação de skills e desvios de doutrina—transformando atrito passado em arquivos de memória permanentes e emendas de skills.
-   - Combinado com **`thermo`** (auditorias de manutenibilidade "Code Judo"), **`karpathy-guidelines`** (edições cirúrgicas mínimas), **`clean-code`** (`ub-mode`), **`ponytail`** (Escada de Decisão de Dietrich Gebert) e **`modern-web-guidance`** (`GoogleChrome/modern-web-guidance`).
-4. **Sessões Auto-Evolutivas e Continuidade de Contexto (`ruminate` + `handoff` + Sentinela de Contexto)**:
-   - O Heimdall aprende com o próprio histórico: regras no `handoff` (handoff automático ao detectar queda de coerência) e no `writing-plans` (portão de completude de especificação) foram extraídas diretamente de **187 sessões históricas via `/ruminate`**.
-   - Durante sessões ativas, o **Sentinela de Contexto** ([`hooks/heimdall-hook.cjs`](hooks/heimdall-hook.cjs)) monitora turnos e uso estimado de tokens contra a janela do modelo ativo (alertando em 75% ou 40 turnos) para que o `handoff` persista o estado limpo antes da degradação do contexto.
-5. **Roteamento Dinâmico Multi-Família de Modelos (`lib/model-router.cjs` + `heimdall sync-models`)**:
-   - As personas usam `model: inherit` sem aprisionamento a fornecedor. O `heimdall sync-models` e [`lib/model-router.cjs`](lib/model-router.cjs) classificam capacidades dinamicamente, mapeiam personas para níveis de capacidade (`deep_reasoning`, `surgical_restraint`, `adversarial_diff_eval`) e escolhem **revisores de famílias distintas** (ex.: Gemini auditado por Claude, Codex, GLM, Hunyuan ou MiMo).
-6. **Contenção de Tokens, Cerimônia e Diffs (`progressive-disclosure` + `caveman` + `ponytail`)**:
-   - `progressive-disclosure` carrega skills sob demanda para reduzir o custo de prompt, `caveman` remove cerimônia conversacional e `ponytail` (*Modo Dev Sênior Preguiçoso*, `lite` / `full` / `ultra`) garante o menor diff completo e uma resposta direta que um engenheiro ocupado entende em uma leitura.
-7. **Pipeline Matt Pocock ([`mattpocock/skills`](https://github.com/mattpocock/skills)) e os 4 Pilares de Karpathy (`karpathy-guidelines`)**:
-   - **Pré-código → Arquitetura → Tickets**: `grill-me` (Árvore de Decisão) → `wayfinder` (resolvido vs. fronteira vs. névoa) → `domain-modeling` (`GLOSSARY.md` e ADRs) → `to-spec` (invariantes) → `to-tickets` (tickets tracer-bullet) → `codebase-design` / `improve-codebase-architecture` (módulos profundos) → `handoff`.
-   - **4 Pilares de Karpathy**: *Pensar Antes de Programar* (expor premissas), *Simplicidade Primeiro* (sem helpers especulativos), *Edições Cirúrgicas* (alterar apenas linhas da tarefa) e *Execução Orientada a Metas* (critérios verificáveis antes de editar), reforçados pelo hook `PreToolUse (Write)` de 800 linhas.
-8. **Sincronização Controlada de Skills Upstream (`upstream-skill-sync`)**:
-   - Classifica cada skill em `config/skills.json` como `mirror`, `adapted` ou `native` e separa atualizações em **Nível 1 (Seguro 1:1)**, **Nível 2 (Merge Seletivo)** ou **Nível 3 (Rejeitar)** após checagem `snyk-agent-scan`.
+- **BLUF & ASD-STE100 (`communication-doctrine`):** Veredito e raio de impacto nas primeiras 1–2 frases; passos imperativos com ≤ 20 palavras e zero qualificadores vagos.
+- **Engenharia de Alto Rigor (`pstack-discipline`, `karpathy-guidelines`, `thermo`, `ponytail`):** Provar funcionamento, corrigir causas-raiz, subtrair antes de adicionar e manter diffs cirúrgicos.
+- **Contexto Auto-Evolutivo (`ruminate`, `handoff`, Sentinela de Contexto):** Aprende com o histórico de sessões e alerta antes da degradação de contexto (`hooks/heimdall-hook.cjs`).
+- **Roteamento Dinâmico Multi-Família (`heimdall sync-models`):** Roteia personas entre famílias de modelos (`claude`, `gemini`, `codex`, `glm`, `hunyuan`, `mimo`) sem aprisionamento.
+- **Suíte Nativa Herdr-App (`heimdall herdr`) & HUD (`heimdall hud`):** Instala o layout `heimdall` no Herdr-App (temas Golden Ratio Bifrost & Night-Blue claro/escuro, Cockpit + Auto-Resume, painel de Skills e árvore de arquivos `All | Changed`) junto com a barra HUD de 2 linhas no terminal.
 
 ### Comparação: IA Padrão vs. Com Heimdall
 
@@ -289,7 +270,7 @@ heimdall create-skill my-skill --category "Collaboration & Process" --profile mi
 # Atualizar o catálogo dinâmico de modelos a partir do seu provedor/proxy ativo
 heimdall sync-models
 
-# Otimizar Herdr-App (atalhos de colar/copiar no Windows/macOS/Linux, layout Roundup e mod auto-resume)
+# Configurar Herdr-App (atalhos por OS & layout nativo Heimdall, temas Golden Ratio, Cockpit & Skills)
 heimdall herdr
 
 # Ativar, desativar ou escolher o tema da statusline Heimdall HUD (2 linhas)
@@ -314,7 +295,7 @@ heimdall uninstall
 | :--- | :---: | :--- | :--- |
 | `--profile <nome>` | `full` | Perfil de skills: `full`, `minimal`, `security` ou `design`. | `heimdall --profile minimal` |
 | `--agents <alvos>` | `all` | Lista de ferramentas separadas por vírgula: `claude`, `gemini`, `codex`, `hermes`, `openclaw`, `vscode`, `desktop`, `all`. | `heimdall --agents claude,vscode` |
-| `herdr` / `--herdr` | `false` | Configura atalhos do Herdr-App por OS/GUI (Linux/Omarchy `Ctrl+Shift+C`/`V` + `Ctrl+C` SIGINT, Windows `Ctrl+V`, macOS `Cmd+V`), instala o layout `carstenlucke/herdr-roundup` + mods `roundup-*`, filtra harnesses instalados + modelos GhostCLI no menu `+` e instala o mod `heimdall-auto-resume`. | `heimdall herdr` |
+| `herdr` / `--herdr` | `false` | Configura atalhos do Herdr-App por OS/GUI (Linux/Omarchy `Ctrl+Shift+C`/`V` + `Ctrl+C` SIGINT, Windows `Ctrl+V`, macOS `Cmd+V`), instala o layout nativo `heimdall` (temas Golden Ratio Bifrost & Night-Blue claro/escuro, Cockpit + Auto-Resume, painel Skills e mods integrados de arquivos/menu) e registra modelos GhostCLI no menu `+`. | `heimdall herdr` |
 | `--theme <nome>` | `night-blue` | Tema de cores do HUD: `night-blue`, `heimdall`, `claude-warm` ou `titanium`. | `heimdall hud --theme claude-warm` |
 | `--no-hud` | `false` | Pula a configuração da statusline Heimdall HUD durante a instalação ou sincronização. | `heimdall --no-hud` |
 | `--link` | `true` (rec.) | Implanta skills usando junctions NTFS (Windows) ou symlinks POSIX (macOS/Linux). | `heimdall --link` |

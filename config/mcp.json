@@ -34,18 +34,6 @@
         "args": ["-y", "@upstash/context7-mcp"]
       }
     },
-    "rea": {
-      "name": "Reverse Engineer Anything (REA)",
-      "category": "reverse-engineering",
-      "description": "Native, managed, Electron/JS, firmware, and WebMCP binary inspection suite.",
-      "config": {
-        "command": "C:\\Program Files\\nodejs\\node.exe",
-        "args": [
-          "C:\\Users\\Bernardo\\AppData\\Roaming\\npm\\node_modules\\rea-agents\\scripts\\rea.mjs",
-          "mcp"
-        ]
-      }
-    },
     "chrome-devtools": {
       "name": "Chrome DevTools MCP",
       "category": "browser-inspection",

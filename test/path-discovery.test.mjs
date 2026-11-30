@@ -31,4 +31,17 @@ describe('Cross-Agent Bridge Tools PATH Candidate Discovery', () => {
 
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   });
+
+  test('includes pending global npm PATH entry even before directory exists on disk', () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'heimdall-npm-path-test-'));
+    try {
+      const pendingNpmDir = path.join(tmpRoot, 'AppData', 'Roaming', 'npm');
+      assert.equal(fs.existsSync(pendingNpmDir), false);
+
+      const candidates = detectPathCandidates(pendingNpmDir, tmpRoot);
+      assert.ok(candidates.includes(pendingNpmDir), 'Must include pending npm global bin dir from PATH');
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
 });

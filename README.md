@@ -56,32 +56,13 @@ Heimdall transforms unconstrained AI coding assistants into disciplined, multi-a
 5. **Adversarial Peer Review**: Dispatches context-blinded reviewers to inspect git diffs for edge cases, silent regressions, and unhandled failure branches.
 6. **Intercepts Dangerous Operations**: Evaluates shell commands and file mutations via lifecycle hooks to block destructive root wiping and force-pushes to protected branches.
 
-### The Heimdall Way of Working (Beyond a Skill Aggregator)
+### Core Methodology & Native Workspace Suite
 
-Skills alone do not build reliable software—**engineering discipline does**. Heimdall bakes an end-to-end operating methodology directly into every session:
-
-1. **BLUF Communication Architecture (Bottom Line Up Front)** (`communication-doctrine`):
-   - Eliminates AI throat-clearing and buried conclusions. Every status report, implementation plan, code review verdict, and subagent handoff opens with the decision, verdict, and blast radius in the **first 1–2 sentences**.
-   - Standardized BLUF headers (`Subagent BLUF`, `Review Verdict`, `Plan BLUF`) let coordinators and human engineers parse outcomes in seconds.
-2. **ASD-STE100 Simplified Technical English**:
-   - Procedural steps use **active imperative verbs first** (`Create`, `Modify`, `Assert`, `Verify`, `Run`), strict sentence limits (**≤ 20 words per step**), and explicit object naming (no ambiguous pronouns like *"it"* or *"this"*).
-   - Enforces a **Zero-Vagueness Lexicon** that bans subjective qualifiers (*"ensure"*, *"properly"*, *"appropriately"*, *"gracefully"*, *"as needed"*, *"robustly"*, *"etc."*)—replacing them with exact, testable conditions.
-3. **Poteto (`pstack` / `brainmaxxing`) & High-Rigor Craftsmanship**:
-   - **`pstack-discipline`** (from Lauren Tan / `@poteto`): Enforces *"Prove It Works"* (empirical proof before claiming done), *"Fix Root Causes"* (no symptom-masking guards), *"Test Behavior, Not Implementation"*, *"Subtract Before You Add"*, and *"Sequence Work into Verifiable Units"*.
-   - **`ruminate`** (inspired by `poteto/brainmaxxing`): Mines historical Claude and Gemini session transcripts for user corrections, repeated instructions, skill trigger failures, and doctrine drift—turning past friction into permanent memory files and skill amendments.
-   - Paired with **`thermo`** ("Code Judo" maintainability audits), **`karpathy-guidelines`** (minimal surgical edits), **`clean-code`** (`ub-mode`), **`ponytail`** (Dietrich Gebert's Decision Ladder), and **`modern-web-guidance`** (`GoogleChrome/modern-web-guidance`).
-4. **Self-Healing Sessions & Context Continuity (`ruminate` + `handoff` + Context Sentinel)**:
-   - Heimdall learns from its own history: rules in `handoff` (auto-handoff on coherence degradation) and `writing-plans` (spec-coverage completeness gate) were extracted directly from **187 historical sessions via `/ruminate`**.
-   - During active sessions, the **Context Sentinel** ([`hooks/heimdall-hook.cjs`](hooks/heimdall-hook.cjs)) tracks turns and estimated token usage against the active model's window (warning at 75% or 40 turns) so `handoff` can persist clean state before context rot sets in.
-5. **Dynamic Cross-Family Model Routing (`lib/model-router.cjs` + `heimdall sync-models`)**:
-   - Personas use `model: inherit` with zero vendor lock-in. `heimdall sync-models` and [`lib/model-router.cjs`](lib/model-router.cjs) dynamically classify model capabilities, map personas to capability tiers (`deep_reasoning`, `surgical_restraint`, `adversarial_diff_eval`), and select **cross-family reviewers** (e.g., Gemini audited by Claude, Codex, GLM, Hunyuan, or MiMo).
-6. **Token, Ceremony & Diff Restraint (`progressive-disclosure` + `caveman` + `ponytail`)**:
-   - `progressive-disclosure` loads skills on demand to cut prompt overhead, `caveman` strips conversational ceremony, and `ponytail` (*Lazy Senior Dev Mode*, `lite` / `full` / `ultra`) enforces the smallest complete diff and a concise reply a busy engineer understands in one read.
-7. **Matt Pocock Real Engineering Pipeline ([`mattpocock/skills`](https://github.com/mattpocock/skills)) & Karpathy 4 Pillars (`karpathy-guidelines`)**:
-   - **Pre-code → Architecture → Tickets**: `grill-me` (Design Tree Frontier) → `wayfinder` (settled vs. frontier vs. fog) → `domain-modeling` (`GLOSSARY.md` & ADRs) → `to-spec` (invariants) → `to-tickets` (tracer-bullet tickets) → `codebase-design` / `improve-codebase-architecture` (deep modules) → `handoff`.
-   - **Karpathy 4 Pillars**: *Think Before Coding* (surface assumptions), *Simplicity First* (no speculative helpers), *Surgical Changes* (touch only task lines), and *Goal-Driven Execution* (verifiable pass criteria first), backed by the 800-line `PreToolUse (Write)` hook.
-8. **Controlled Upstream Skill Sync (`upstream-skill-sync`)**:
-   - Classifies every skill in `config/skills.json` as `mirror`, `adapted`, or `native` and triages upstream changes into **Tier 1 (Safe 1:1)**, **Tier 2 (Selective Merge)**, or **Tier 3 (Reject)** after `snyk-agent-scan` security checks.
+- **BLUF & ASD-STE100 (`communication-doctrine`):** Verdict and blast radius in the first 1–2 sentences; imperative steps ≤ 20 words with zero vague qualifiers.
+- **High-Rigor Craft (`pstack-discipline`, `karpathy-guidelines`, `thermo`, `ponytail`):** Prove it works, fix root causes, subtract before adding, and keep diffs surgical.
+- **Self-Healing Context (`ruminate`, `handoff`, Context Sentinel):** Learns from session history and warns before context rot (`hooks/heimdall-hook.cjs`).
+- **Dynamic Cross-Family Routing (`heimdall sync-models`):** Routes personas across model families (`claude`, `gemini`, `codex`, `glm`, `hunyuan`, `mimo`) with zero lock-in.
+- **Native Herdr-App Suite (`heimdall herdr`) & Terminal HUD (`heimdall hud`):** Ships the `heimdall` Herdr layout (Golden Ratio Bifrost & Night-Blue light/dark themes, Sessions Cockpit + Auto-Resume, live Skills Monitor & Library, git-aware `All | Changed` file tree, and cross-platform clipboard fixes) plus a 2-line terminal HUD statusline.
 
 ### Comparison: Vanilla AI Coding vs. Heimdall
 
@@ -289,7 +270,7 @@ heimdall create-skill my-skill --category "Collaboration & Process" --profile mi
 # Refresh dynamic model catalog from your active provider/proxy
 heimdall sync-models
 
-# Optimize Herdr-App (fix clipboard paste/copy & enable Roundup layout)
+# Configure Herdr-App (clipboard fixes & native Heimdall layout, themes, Cockpit & Skills)
 heimdall herdr
 
 # Enable, disable, or theme the 2-line Heimdall HUD statusline
@@ -314,7 +295,7 @@ heimdall uninstall
 | :--- | :---: | :--- | :--- |
 | `--profile <name>` | `full` | Skill profile tier: `full`, `minimal`, `security`, or `design`. | `heimdall --profile minimal` |
 | `--agents <targets>` | `all` | Comma-separated list of harnesses: `claude`, `gemini`, `codex`, `hermes`, `openclaw`, `vscode`, `desktop`, `all`. | `heimdall --agents claude,vscode` |
-| `herdr` / `--herdr` | `false` | Configure OS/GUI-aware Herdr-App clipboard bindings (Linux/Omarchy `Ctrl+Shift+C`/`V` + `Ctrl+C` SIGINT, Windows `Ctrl+V`, macOS `Cmd+V`), install `carstenlucke/herdr-roundup` layout & `roundup-*` mods, show only installed harnesses + non-Claude/Codex/GLM GhostCLI models in `+` menu, and install `heimdall-auto-resume` mod. | `heimdall herdr` |
+| `herdr` / `--herdr` | `false` | Configure OS/GUI-aware Herdr-App clipboard bindings (Linux/Omarchy `Ctrl+Shift+C`/`V` + `Ctrl+C` SIGINT, Windows `Ctrl+V`, macOS `Cmd+V`), install the native `heimdall` layout (Golden Ratio Bifrost & Night-Blue light/dark themes, Cockpit + Auto-Resume, Skills Monitor & Library, and bundled file-tree/right-click mods), and register GhostCLI models in `+`. | `heimdall herdr` |
 | `--theme <name>` | `night-blue` | HUD color theme: `night-blue`, `heimdall`, `claude-warm`, or `titanium`. | `heimdall hud --theme claude-warm` |
 | `--no-hud` | `false` | Skip configuring the Heimdall HUD statusline during install or sync. | `heimdall --no-hud` |
 | `--link` | `true` (rec.) | Deploy skills using live NTFS junctions (Windows) or POSIX symlinks (macOS/Linux). | `heimdall --link` |

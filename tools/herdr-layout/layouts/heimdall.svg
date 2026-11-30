@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <rect width="320" height="200" rx="10" fill="#0C1212" stroke="#004441" stroke-width="2"/>
+  <rect x="2" y="2" width="84" height="196" rx="8" fill="#111A1A"/>
+  <text x="14" y="22" font-family="monospace" font-size="10" font-weight="bold" fill="#80CFCB">HEIMDALL</text>
+  <rect x="10" y="32" width="68" height="36" rx="4" fill="#0C1212" stroke="#004441"/>
+  <rect x="10" y="74" width="68" height="44" rx="4" fill="#0C1212" stroke="#00B3AA"/>
+  <circle cx="18" cy="86" r="3" fill="#F29F00"/>
+  <rect x="25" y="84" width="42" height="4" rx="2" fill="#80CFCB"/>
+  <rect x="10" y="124" width="68" height="36" rx="4" fill="#0C1212" stroke="#004441"/>
+  <rect x="10" y="166" width="16" height="12" rx="3" fill="#00B3AA"/>
+  <rect x="30" y="166" width="16" height="12" rx="3" fill="#F29F00"/>
+  <rect x="50" y="166" width="16" height="12" rx="3" fill="#1F64CC"/>
+  <rect x="94" y="10" width="216" height="18" rx="4" fill="#111A1A"/>
+  <rect x="94" y="34" width="104" height="144" rx="6" fill="#0C1212" stroke="#F29F00" stroke-width="1.5"/>
+  <rect x="206" y="34" width="104" height="144" rx="6" fill="#0C1212" stroke="#004441" stroke-width="1"/>
+  <rect x="94" y="182" width="216" height="10" rx="3" fill="#111A1A"/>
+</svg>

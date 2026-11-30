@@ -21,7 +21,7 @@ test('Heimdall MCP Registry Template and Resolver', async (t) => {
     const data = JSON.parse(fs.readFileSync(TEMPLATE_PATH, 'utf8'));
     assert.ok(data.mcpServers['open-design']);
     assert.ok(data.mcpServers['context7']);
-    assert.ok(data.mcpServers['rea']);
+    assert.equal(data.mcpServers['rea'], undefined, 'rea must be removed from default MCP template');
     assert.ok(data.mcpServers['chrome-devtools']);
     assert.ok(data.mcpServers['mobbin']);
   });
