@@ -204,7 +204,7 @@ export default class HeimdallCockpit extends View {
       return ra - rb;
     });
 
-    const rows = sortedAgents.slice(0, 6).map((a) => {
+    const rows = sortedAgents.map((a) => {
       const paneId = a.pane || paneByTerm.get(a.terminal)?.id;
       const term = termByAddr.get(a.address);
       const project = a.space_name || "workspace";
@@ -296,7 +296,10 @@ export default class HeimdallCockpit extends View {
       )
       .child(
         v_flex()
+          .flex_1()
+          .min_h(0)
           .gap(2)
+          .overflow_y_scrollbar()
           .when(rows.length === 0, (el) =>
             el.child(div().px(4).py(4).text_size(11.5).text_color(t.dim).child("No active sessions"))
           )

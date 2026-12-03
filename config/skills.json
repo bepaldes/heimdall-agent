@@ -1,8 +1,8 @@
 {
   "version": "1.3.0",
   "description": "Heimdall Canonical Skill Registry & 18-Suite Hierarchy",
-  "totalSuites": 32,
-  "totalModules": 71,
+  "totalSuites": 33,
+  "totalModules": 72,
   "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
   "suites": {
     "superpowers": {
@@ -290,6 +290,14 @@
       "upstream": "https://github.com/bepaldes/heimdall-agent",
       "modules": [
         "onboard"
+      ]
+    },
+    "scaffold-docs": {
+      "name": "Project Docs Scaffold Generator",
+      "type": "Standalone Toolkit",
+      "upstream": "https://github.com/bepaldes/heimdall-agent",
+      "modules": [
+        "scaffold-docs"
       ]
     },
     "council": {
@@ -927,6 +935,15 @@
       "name": "onboard",
       "category": "Collaboration & Process",
       "description": "Interview the user once per workspace to capture stack, test runner, lint/build commands, deploy target, and strictness preferences in .heimdall/workspace.md.",
+      "upstream": "https://github.com/bepaldes/heimdall-agent",
+      "sourceRevision": "local",
+      "integrationMode": "native",
+      "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report."
+    },
+    "scaffold-docs": {
+      "name": "scaffold-docs",
+      "category": "Collaboration & Process",
+      "description": "Generate the 14-document project baseline (PRD, APP_FLOW, DESIGN_SYSTEM, TRD, DATABASE, API, SECURITY, CODE_STYLE, AGENTS, IMPLEMENTATION_PLAN, TESTING, DEPLOYMENT, DECISIONS, PROGRESS) plus root AGENTS.md and CLAUDE.md from onboarding answers. Use when starting a new project, after /onboard completes, or when /scaffold-docs is invoked.",
       "upstream": "https://github.com/bepaldes/heimdall-agent",
       "sourceRevision": "local",
       "integrationMode": "native",

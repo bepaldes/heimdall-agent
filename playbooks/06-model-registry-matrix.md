@@ -95,3 +95,18 @@ Gemini models (`gemini-4-hydrogen`, `gemini-4-argon`, `gemini-3.8-flash`) are ne
 - **Effort Constraint Rule**: Each task in a plan must explicitly declare a registered model, an allowed effort level, and a Selection Rationale.
 - **Quota Fallback Rule**: When Gemini 4 Argon or Neon reaches quota cooldown, fallback in order: `Gemini 4 Hydrogen` → `Gemini 3.8 Flash` → GhostCLI unlimited workhorses (`Claude Opus 5.5` / `GPT-6 Astra`).
 - **Headless Execution Limitation**: The `agy` CLI requires a TTY for all execution modes including `--print`. Non-interactive/headless invocations from scripts, CI, or piped environments will hang indefinitely. Use Herdr split/tab/window modes instead, or run `agy` interactively.
+
+---
+
+## 7. Model → Herdr Harness (`--kind`) & Dispatch Routing
+
+When `HERDR_ENV=1`, dispatch any task or cross-review whose assigned model belongs to a different harness/family using `herdr agent start` with explicit `--kind` and model flags after `--`:
+
+| Model Family / Channel | Example Model IDs | Herdr `--kind` | Launch Command Pattern |
+| :--- | :--- | :--- | :--- |
+| **Anthropic & GhostCLI Proxies** (`anthropic`, `z-ai`, `tencent`, `deepseek-ai`, `xiaomi`) | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-fable-5.2`, `z-ai/glm-5.3`, `tencent/Hy4-preview`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`, `XiaomiMiMo/MiMo-V2.6-Pro` | `claude` (or `hermes`) | `herdr agent start <name> --kind claude --pane $p -- --model <model-id>` |
+| **OpenAI / Codex** (`openai`) | `gpt-6-astra` | `codex` (or `claude` via GhostCLI) | `herdr agent start <name> --kind codex --pane $p -- --model <model-id>` |
+| **Google Antigravity** (`google`) | `gemini-4-neon`, `gemini-4-argon`, `gemini-4-hydrogen`, `gemini-3.8-flash` | `agy` | `herdr agent start <name> --kind agy --pane $p` (or `invoke_subagent` when already inside Antigravity) |
+
+- **Hot-Agent Reuse First**: Run `herdr agent list` before splitting panes. If an `idle` or `done` agent of the target kind/model is already running, reuse it via `herdr agent prompt <name> "..." --wait --timeout 120000`.
+- **Cross-Family Invariant**: Never assign a `Cross-Reviewer` from the same `family` as the task's `Assigned Model` (resolve `recommendedModels` and `crossReviewers` per persona from `config/agents.json`).

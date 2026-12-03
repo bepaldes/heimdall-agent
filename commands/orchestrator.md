@@ -27,9 +27,10 @@ Follow this execution lifecycle:
      ```
      STOP and wait for the user's answers and alignment before proceeding.
 2. **Canonical Plan Generation (Turn 2)**:
-   - Generate a 7-section canonical plan following `~/.heimdall/playbooks/05-canonical-plan-template.md` (or `~/.claude/playbooks/05-canonical-plan-template.md`).
-3. **Subagent Delegation (Turn 3+)**:
-   - Act as the deep-context Elephant. Delegate tasks to fresh, isolated Goldfish subagents:
+   - Generate a tier-adaptive plan following `~/.heimdall/playbooks/05-canonical-plan-template.md` (omit N/A sections such as Design Read or Playwright E2E for non-UI tasks).
+   - Resolve `Assigned Model`, `Harness (--kind)`, and cross-family `Cross-Reviewer` from `config/agents.json` and `config/models.json` — never copy example rows verbatim.
+3. **Subagent & Herdr Delegation (Turn 3+)**:
+   - Act as the deep-context Elephant. Delegate tasks to fresh, isolated Goldfish subagents (or via `herdr agent start <name> --kind <kind> --pane $p -- --model <model>` when `HERDR_ENV=1` and the task's harness/model differs from the current session):
      - `tester` for failing tests first (TDD)
      - `frontend-designer` / `mobile-designer` for UI & viewport boundaries
      - `code-sentinel` for minimal surgical edits (Karpathy restraint)

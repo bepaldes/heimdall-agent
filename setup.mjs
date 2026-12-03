@@ -196,7 +196,7 @@ ${colors.bold}PRIMARY SUBCOMMANDS:${colors.reset}
   ${colors.green}help${colors.reset} (or ${colors.dim}--help, -h${colors.reset})      Display this parameter and command reference
 
 ${colors.bold}SETUP & BOOTSTRAP OPTIONS:${colors.reset}
-  ${colors.yellow}--profile <name>${colors.reset}       Skill profile tier: full (71), minimal (18), security (12), design (14) [default: full]
+  ${colors.yellow}--profile <name>${colors.reset}       Skill profile tier: full (72), minimal (18), security (12), design (14) [default: full]
   ${colors.yellow}--auto-allow [preset]${colors.reset}  Apply autonomous command permissions after install (safe-dev | full-autonomous)
   ${colors.yellow}--agents <targets>${colors.reset}     Comma-separated harnesses: claude, gemini, codex, hermes, openclaw, vscode, desktop, all [default: all]
   ${colors.yellow}--profiles <ids>${colors.reset}       Comma-separated account profiles to sync (e.g. claude/work,agy/personal,all)

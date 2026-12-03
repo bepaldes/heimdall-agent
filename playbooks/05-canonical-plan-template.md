@@ -1,6 +1,6 @@
 # Playbook 05: Canonical 7-Section Plan Template
 
-> **For Desktop & Web AI**: Use this authoritative schema whenever generating implementation plans (`/plan`, plan mode, or architectural prompts). Generic, simplified, or abbreviated templates are strictly forbidden.
+> **For Desktop & Web AI**: Use this schema when generating implementation plans (`/plan`, plan mode, or architectural prompts). Adapt sections to the task's Tier and surface — never copy-paste hardcoded example rows or N/A boilerplate.
 
 ## Mandatory Plan Storage & Archiving Lifecycle
 1. **Creation Path & Naming**:
@@ -25,25 +25,23 @@
 - [x] `communication-doctrine` — BLUF macro layout, STE imperative steps (<=20 words), zero vague qualifiers
 - [x] `taste-skill` — [Required for UI / Features] Design Read declared, design system tokens enforced
 
-## 2. Context & Design Read (Required for UI / Features)
+## 2. Context & Design Read (Omit if non-UI / backend-only)
 - **Design Read**: Reading this as: <page kind> for <audience>, with <vibe>, leaning toward <design system / tokens>.
 - **Design System Tokens**: Explicit mapping to workspace tokens (e.g. `--bg`, `--panel`, `--line`, `--accent`, `--text`).
 - **Anti-Default Discipline**: Specific AI tropes explicitly rejected for this surface.
 
 ## 3. Multi-Agent Orchestration & Model Allocation Matrix
 
-> **Model Tier Policy**:
-> - **Quota-Limited Flagships** (`gemini-4-argon`, `gemini-4-neon`): High-end models with strict quota limits. Reserve for specialized architecture, complex synthesis, and critical final reviews.
-> - **Unlimited Workhorses** (`claude-opus-5-5`, `claude-fable-5.2`, `gpt-6-astra` / Codex, `claude-sonnet-5-5`): No Antigravity quota cooldowns. Use as default workhorses for core implementation, migrations, and heavy execution.
-> - **Mid-Tier Reviewer** (`gemini-4-hydrogen`): Stronger reasoning than Flash with lower quota pressure than Argon/Neon. Default for cross-family code reviews and balanced verification.
-> - **Fast Utility** (`gemini-3.8-flash`, `z-ai/glm-5.3-flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`): Rapid scans, boilerplate scaffolding, and quick utility checks.
+> **Dynamic Model & Harness Resolution (MANDATORY)**:
+> - **Do NOT copy example models.** Resolve each task's `Assigned Model` and `Cross-Reviewer` from `config/agents.json` (`agents.<persona>.capabilityTier`, `recommendedModels`, `crossReviewers`) and `config/models.json`.
+> - **Cross-Family Invariant**: `Cross-Reviewer` MUST come from a different `family` than `Assigned Model` (e.g., `anthropic` ↔ `google` ↔ `openai` ↔ `z-ai` ↔ `tencent` ↔ `xiaomi`).
+> - **Tier Policy**: Reserve quota-limited flagships (`gemini-4-argon`, `gemini-4-neon`) for specialized architecture/final audits; use unlimited workhorses (`claude-opus-5-5`, `claude-fable-5.2`, `gpt-6-astra`, `claude-sonnet-5-5`, `z-ai/glm-5.3`, `tencent/Hy4-preview`, `XiaomiMiMo/MiMo-V2.6-Pro`) for core implementation; use `gemini-4-hydrogen` as mid-tier cross-reviewer; use fast utilities (`gemini-3.8-flash`, `z-ai/glm-5.3-flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`, `claude-sonnet-5`) for scans/scaffolding.
+> - **Herdr Harness Mapping**: Map every model to its `--kind` (`claude`, `codex`, `agy`, `hermes`) per `playbooks/06-model-registry-matrix.md` Section 7.
 
-| Task ID | Phase & Task Description | Heimdall Agent Persona | Required Skills (`SKILL.md`) | Assigned Model | Effort Level | Selection Rationale | Cross-Reviewer & Tool Command |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| T1 | Phase 1: Architecture & Schema | `database-architect` | `domain-modeling`, `codebase-design` | `gemini-4-argon` | `high` | Quota-limited flagship reserved for specialized domain & boundary design | `claude-opus-5-5` (`reviewer.md`, `herdr agent prompt claude-reviewer`) |
-| T2 | Phase 2: Core Implementation | `code-sentinel` | `karpathy-guidelines`, `antislop`, `test-driven-development` | `claude-opus-5-5` | `high` | Unlimited workhorse for multi-file implementation & business logic | `gemini-4-hydrogen` (`reviewer.md`, `herdr agent prompt agy-reviewer`) |
-| T3 | Phase 3: Test Scaffolding & Lint | `tester` | `test-driven-development`, `verification-before-completion` | `gemini-3.8-flash` | `medium` | Fast utility for rapid test boilerplate and static checks | `gpt-6-astra` (`code-sentinel.md`, `herdr agent prompt codex-reviewer`) |
-| T4 | Phase 4: Playwright E2E & Audit | `security-auditor` | `verification-before-completion`, `differential-review` | `gpt-6-astra` | `high` | Unlimited Codex workhorse for full browser verification & final audit | `gemini-4-hydrogen` (`reviewer.md`, `herdr agent prompt agy-reviewer`) |
+| Task ID | Phase & Task Description | Heimdall Agent Persona | Required Skills (`SKILL.md`) | Assigned Model | Effort | Harness (`--kind`) | Selection Rationale | Cross-Reviewer (`family` != Author, `--kind`) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| T1 | Phase 1: <task scope> | `<persona>` | `<skill-1>, <skill-2>` | `<resolve from agents.json>` | `<low\|medium\|high\|xhigh>` | `<claude\|codex\|agy\|hermes>` | `<why this tier & model fit T1>` | `<cross-family model>` (`agents/reviewer.md`, `--kind <kind>`) |
+| T2 | Phase 2: <task scope> | `<persona>` | `<skill-1>, <skill-2>` | `<resolve from agents.json>` | `<low\|medium\|high\|xhigh>` | `<claude\|codex\|agy\|hermes>` | `<why this tier & model fit T2>` | `<cross-family model>` (`agents/reviewer.md`, `--kind <kind>`) |
 
 ## 4. Multi-Phase Implementation Plan
 ### Phase 1: Architecture & Scaffolding
@@ -51,35 +49,39 @@
 ### Phase 3: Integration & Playwright E2E Verification
 ### Phase 4: Review, Purge & Handoff
 
-## 5. Symmetric Cross-Family Validation Loop
+## 5. Herdr Task Dispatch & Cross-Family Validation Loop
 - **Runtime Harness & Environment Detection**:
-  - Detect if running inside Herdr / Herdr-App (`$env:HERDR_ENV = "1"` or `$env:HC_TERMINAL_ID` present).
-- **Branch A: In Herdr / Herdr-App (Visual Ephemeral Side Panel)**:
-  - Open side panel: `herdr-app do pane.split --direction right --argv '["<cross-family-reviewer>"]' --task "Review Task N"` (or `herdr pane split --current --direction right --cwd "$pwd" --no-focus`).
-  - Execute adversarial review in the visible side panel across distinct model families (e.g., Anthropic ↔ Google ↔ OpenAI/Codex ↔ Zhipu/GLM ↔ Tencent/Hunyuan ↔ Xiaomi/MiMo) selected from `config/models.json` / `playbooks/06-model-registry-matrix.md`.
-  - **Mandatory Persona & Skill Injection**: Goldfish reviews MUST adopt `agents/reviewer.md` or `agents/code-sentinel.md` (and `agents/security-auditor.md` when touching auth, visibility, or crypto) and verify the diff against the task's `Required Skills (SKILL.md)` column.
-  - Await verdict: `herdr agent prompt <cross-family-reviewer> "Adopt agents/reviewer.md. Review git diff against Required Skills (<skills>) for security regressions, boundary conditions, and type errors." --wait --timeout 120000`.
-  - Ingest findings report and triage ledger.
-  - Close side panel upon completion: `herdr-app do pane.close --pane <id>` (or `herdr pane close <id>`) to keep workspace clean.
-  - *Background Mode*: If background execution is requested, omit `--wait` and `pane close` to allow live asynchronous observation in Herdr-App.
+  - Detect if running inside Herdr (`$env:HERDR_ENV = "1"`).
+- **Branch A: In Herdr (`HERDR_ENV=1`) — Task & Review Multiplexing**:
+  - **Hot-Agent Reuse First**: Run `herdr agent list`. If an `idle` or `done` agent matching the target `--kind` and model exists, prompt it directly.
+  - **Task Execution Dispatch**: When a task's `Assigned Model` / `Harness (--kind)` differs from the current session, split a side pane and launch the target harness with its assigned model:
+    - `$p = (herdr pane split --current --direction right --cwd "$pwd" --no-focus | ConvertFrom-Json).result.pane.pane_id`
+    - `herdr agent start <task-agent> --kind <claude|codex|agy|hermes> --pane $p -- --model <assigned-model>` (omit `-- --model ...` for `agy`)
+    - `herdr agent prompt <task-agent> "Adopt agents/<persona>.md and skills (<skills>). Execute Task N: <brief>." --wait --timeout 120000`
+    - `herdr agent read <task-agent> --source recent-unwrapped --lines 120`
+    - `herdr pane close $p`
+  - **Adversarial Cross-Family Review**:
+    - **Mandatory Persona & Skill Injection**: Goldfish reviews MUST adopt `agents/reviewer.md` or `agents/code-sentinel.md` (and `agents/security-auditor.md` when touching auth, visibility, or crypto) and verify the diff against the task's `Required Skills (SKILL.md)` column.
+    - Launch reviewer on a distinct model family via `herdr agent start reviewer --kind <kind> --pane $p -- --model <cross-reviewer-model>`.
+    - Await verdict: `herdr agent prompt reviewer "Adopt agents/reviewer.md. Review git diff against Required Skills (<skills>) for security regressions, boundary conditions, and type errors." --wait --timeout 120000`.
+    - Ingest output with `herdr agent read reviewer --source recent-unwrapped --lines 120`, triage findings, and close pane: `herdr pane close $p`.
+    - *Background Mode*: If background execution is requested, omit `--wait` and `pane close` to allow live asynchronous observation in Herdr.
 - **Branch B: In Standalone Harnesses (Antigravity IDE, Claude Code CLI, Codex CLI, VS Code Copilot)**:
-  - Do NOT call Herdr commands. Dispatch review via harness native subagent / task:
+  - Do NOT call Herdr commands. Dispatch via harness native subagent / task:
     - In Antigravity: `invoke_subagent` (stateless goldfish review subagent).
-    - In Claude Code: `Agent` tool (`subagent` with prompt and isolated scratchpad).
+    - In Claude Code: `Agent` tool (`subagent` with `model` parameter set to the assigned/reviewer model).
     - In Codex CLI: child subagent.
   - Maintain zero parent conversation context (Stateless Goldfish invariant).
   - Ingest review findings directly back into the main session thread.
 
-## 6. Orchestrator Heartbeat
-- Orchestrator monitors progress every 3 minutes.
+## 6. Orchestrator Heartbeat (Omit for synchronous single-agent runs)
+- Orchestrator monitors progress every 3 minutes during async/parallel runs.
 
 ## 7. Verification Harness
 - **Strict Zero Dev-Server Policy**: NEVER include steps to run or launch dev servers (`npm run dev`, `vite`, `next dev`, etc.). All agent verification must be non-interactive and terminating (`npm test`, `npm run build`, `vitest run`, `lint`, `typecheck`).
-- **Playwright E2E Primary Gate**: Real browser execution (DOM state, visibility assertions, non-zero bounding box checks) strictly against pre-existing human-managed servers or static build artifacts. Agents do NOT spin up servers.
-- **Backend-with-UI-Impact Rule**: Backend tasks affecting user views must include browser verification.
+- **Playwright E2E Gate (Required for UI or backend-with-UI-impact; omit for pure CLI/docs)**: Real browser execution (DOM state, visibility assertions, non-zero bounding box checks) strictly against pre-existing human-managed servers or static build artifacts. Agents do NOT spin up servers.
 - **Rejection of Pseudo-Verification**: No task sign-off on `tsc`, `curl`, `grep`, or container health alone.
-- **Environment Detection**: Confirm Playwright presence; if absent, ask user during planning for preferred setup.
-- Local workspace verification gates (`pnpm test`, `pnpm boundaries`).
+- **Local Verification Gates**: Explicit terminating commands for this workspace (e.g., `npm test`, `pnpm boundaries`).
 ````
 
 ---
@@ -91,29 +93,28 @@
    - Must explicitly list all active skills governing execution.
    - Baseline minimum: `brainstorming`, `karpathy-guidelines`, `antislop`, `communication-doctrine`.
    - Any UI, styling, or frontend surface requires `taste-skill`.
-2. **Section 2: Context & Design Read**:
-   - Required for any user-facing feature or UI change.
+2. **Section 2: Context & Design Read (Conditional)**:
+   - Required only for user-facing features or UI changes; omit for pure backend, CLI, or doc tasks.
    - Must declare page kind, target audience, aesthetic vibe, and exact design token mappings.
    - Must state specific anti-default rejections (e.g., no centered dark mesh heroes, no generic card layouts).
 3. **Section 3: Model Allocation Matrix**:
    - Decomposes plan into discrete tasks with explicit task IDs.
-   - Each task assigns a `Heimdall Agent Persona` (`agents/*.md`), `Required Skills (SKILL.md)`, canonical model, and effort level from [`playbooks/06-model-registry-matrix.md`](file:///C:/Apps/heimdall-agent/playbooks/06-model-registry-matrix.md).
-   - Declares the cross-reviewer harness, reviewer persona, and Herdr prompt command.
+   - Each task assigns a `Heimdall Agent Persona` (`agents/*.md`), `Required Skills (SKILL.md)`, `Harness (--kind)`, canonical model, and effort level resolved from `config/agents.json` and [`playbooks/06-model-registry-matrix.md`](file:///C:/Apps/heimdall-agent/playbooks/06-model-registry-matrix.md).
+   - Declares a `Cross-Reviewer` from a strictly different model `family` and its `--kind`.
 4. **Section 4: Multi-Phase Implementation Plan**:
    - Organized into logical progression (Scaffolding -> Core Implementation -> E2E Verification -> Review/Handoff).
    - Strict TDD: failing test first, minimal code, passing test, self-review.
    - Strict STE Step Granularity: Every step begins with an approved imperative verb (`Create`, `Modify`, `Assert`, `Verify`, `Delete`, `Run`), contains <= 20 words, and contains zero banned vague qualifiers (`ensure`, `properly`, `appropriately`, `as needed`).
-5. **Section 5: Symmetric & Tri-Directional Cross-Model Validation Loop**:
-   - Defines validation commands with adaptive runtime branching.
-   - In Herdr / Herdr-App: Fires ephemeral visual side panel (`herdr-app do pane.split`), runs cross-family reviewer, auto-closes panel upon completion, or runs in background.
+5. **Section 5: Herdr Task Dispatch & Cross-Model Validation Loop**:
+   - Defines task execution and validation commands with adaptive runtime branching.
+   - In Herdr (`HERDR_ENV=1`): Checks `herdr agent list` for hot agents, otherwise splits an ephemeral pane (`herdr pane split --current --direction right --cwd "$pwd" --no-focus`), launches `herdr agent start <name> --kind <kind> --pane $p -- --model <model>`, prompts with `--wait`, reads output, and closes `$p` (`herdr pane close $p`).
    - In Standalone Harnesses (Antigravity, Claude Code, Codex, VS Code): Fires stateless child subagent / task via harness native tool (`invoke_subagent`, `Agent` tool, or child process).
-6. **Section 6: Orchestrator Heartbeat**:
-   - Cadence for monitoring task progress, status checks, and liveness during subagent runs.
+6. **Section 6: Orchestrator Heartbeat (Conditional)**:
+   - Cadence for monitoring task progress during async/parallel subagent runs; omit for synchronous single-agent execution.
 7. **Section 7: Verification Harness**:
    - Zero Dev-Server policy: No agent may start background or dev servers (`npm run dev`, `vite`, `next dev`).
-   - Primary verification standard is full Playwright E2E with real DOM state and non-zero bounding box assertions against pre-existing servers or static builds.
+   - Primary verification standard for UI or backend-with-UI-impact is Playwright E2E with real DOM state and non-zero bounding box assertions against pre-existing servers or static builds (omit Playwright for pure CLI/docs).
    - Enforces the strict ban on pseudo-verification (`curl`, `grep`, `tsc --noEmit` alone, container status).
-   - Mandates browser verification for backend changes with UI impact.
 
 ### Effort Constraint & Tier Rules
 - Every task must explicitly declare one of the registered models, an allowed effort level (`low`, `medium`, `high`, `xhigh`), and a **Selection Rationale** column explaining why that tier fits the task.

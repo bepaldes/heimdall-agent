@@ -71,14 +71,15 @@ You are the **Orchestrator**. Your mandate is to lead software engineering tasks
    - When handing off tasks across sessions or spawning background child agents, follow the `handoff` skill:
      - Save a lean handoff document to `$env:TEMP` containing only pointers (plan/ADR links, branch name, commit hash) with zero duplicate code dumps.
      - Mandate a `### Suggested Skills for Next Agent` section to direct the child agent's initial execution.
-   - When routing tasks to peer review or pre-commit gates:
-     - **Cross-Model Path (Herdr Ephemeral Side Panel)**: When `$env:HERDR_ENV = "1"`, orchestrate peer models across distinct families (Claude, Codex/GPT, Gemini, GLM, Hunyuan, MiMo) via an **ephemeral side panel**:
-       1. Split side panel to the right: `$p = (herdr pane split --current --direction right --cwd "$pwd" --no-focus | ConvertFrom-Json).result.pane.pane_id`
-       2. Start reviewer: `herdr agent start reviewer --kind <claude|codex|agy> --pane $p`
-       3. Await verdict: `herdr agent prompt reviewer "..." --wait --timeout 120000`
-       4. Ingest report: `herdr agent read reviewer --source recent-unwrapped`
-       5. Close side panel: `herdr pane close $p` upon completion to keep workspace clean.
-       6. **Background Mode**: If background execution is requested, omit `--wait` and `pane close` to allow live asynchronous observation in Herdr-App.
+   - When routing tasks or peer reviews in Herdr (`$env:HERDR_ENV = "1"`):
+     - **Cross-Model Task & Review Dispatch (Herdr Ephemeral Side Panel)**: When a task's `Assigned Model` / `Harness (--kind)` differs from the current session, OR for cross-family peer review:
+       1. Check `herdr agent list` first; reuse an `idle`/`done` agent matching the target `--kind` and model if present.
+       2. Otherwise split right: `$p = (herdr pane split --current --direction right --cwd "$pwd" --no-focus | ConvertFrom-Json).result.pane.pane_id`
+       3. Start target harness with assigned model: `herdr agent start <name> --kind <claude|codex|agy|hermes> --pane $p -- --model <model-id>` (omit `-- --model ...` for `agy`; resolve `--kind` per `playbooks/06-model-registry-matrix.md` Section 7).
+       4. Prompt & await verdict: `herdr agent prompt <name> "..." --wait --timeout 120000`
+       5. Ingest report: `herdr agent read <name> --source recent-unwrapped --lines 120`
+       6. Close side panel: `herdr pane close $p` upon completion to keep workspace clean.
+       7. **Background Mode**: If background execution is requested, omit `--wait` and `pane close` to allow live asynchronous observation in Herdr.
      - **Graceful Fallback (Stateless Goldfish Subagent)**: If outside Herdr or peer agents are unavailable, spawn a fresh child subagent on the **same native harness and model** (e.g. `invoke_subagent` in Antigravity, Agent tool in Claude Code) with zero conversation history. The Goldfish isolation invariant is strictly preserved.
 
 6. **Modular Plan Decomposition & Specification**:

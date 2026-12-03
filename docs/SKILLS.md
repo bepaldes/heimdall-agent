@@ -1,6 +1,6 @@
 # Heimdall Canonical Skills & Suites Directory
 
-This directory serves as the reference manual for Heimdall's **32 Primary Toolkits & Suites (71 modular capabilities)**.
+This directory serves the reference manual for Heimdall's **33 Primary Toolkits & Suites (72 modular capabilities)**.
 
 > **Architecture & Execution**: Each skill module is an isolated directory containing a YAML-frontmattered `SKILL.md`. AI agent harnesses (Google Antigravity, Claude Code, OpenAI Codex CLI) parse frontmatter on startup and dynamically activate instructions via progressive disclosure.
 
@@ -51,6 +51,7 @@ heimdall update-skill all
 - [⚡ MCP Template Resolver & Sync](#mcp-sync)
 - [⚡ Upstream Skill Sync & Triage](#upstream-skill-sync)
 - [⚡ Workspace Onboarding Interview](#onboard)
+- [⚡ Project Docs Scaffold Generator](#scaffold-docs)
 
 - [⚡ The Council Multi-Persona Debate](#council)
 
@@ -458,6 +459,17 @@ heimdall update-skill all
 - **Module Name**: `upstream-skill-sync`
 - **Description**: Audit upstream skill repositories in `config/skills.json` and classify updates via the 3-tier triage rubric (Safe 1:1, Defer/Selective Merge, Reject).
 - **Contract File**: [`skills/upstream-skill-sync/SKILL.md`](../skills/upstream-skill-sync/SKILL.md)
+
+[↑ Back to top](#toc)
+
+---
+
+<a id="scaffold-docs"></a>
+### ⚡ Project Docs Scaffold Generator
+
+- **Module Name**: `scaffold-docs`
+- **Description**: Generate the 14-document project baseline (PRD, APP_FLOW, DESIGN_SYSTEM, TRD, DATABASE, API, SECURITY, CODE_STYLE, AGENTS, IMPLEMENTATION_PLAN, TESTING, DEPLOYMENT, DECISIONS, PROGRESS) plus root AGENTS.md and CLAUDE.md from onboarding answers. Use when starting a new project, after /onboard completes, or when /scaffold-docs is invoked.
+- **Contract File**: [`skills/scaffold-docs/SKILL.md`](../skills/scaffold-docs/SKILL.md)
 
 [↑ Back to top](#toc)
 
