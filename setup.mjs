@@ -51,6 +51,7 @@ import {
   configureHermesContextLimit,
   syncHerdrAppConfig,
   runHerdrApp,
+  installHerdrWebBrowser,
   syncHud,
   syncModelsFromEndpoint,
   convergeModelAwareArtifacts,
@@ -265,6 +266,7 @@ function parseArgs() {
     syncModels: false,
     hud: false,
     herdr: false,
+    installHerdrBrowser: false,
     hudEnabled: true,
     hudOff: false,
     hudTheme: null,
@@ -781,6 +783,11 @@ async function main() {
     if (herdrUpdated) {
       console.log(`   ${colors.green}✔ Configured Herdr-App OS/GUI clipboard bindings, programs, and heimdall-auto-resume mod${colors.reset}`);
     }
+  }
+
+  if (options.installHerdrBrowser) {
+    console.log(`\n-> Installing Herdr-Web-Browser Plugin...`);
+    installHerdrWebBrowser(options);
   }
 
   if (options.autoAllow) {

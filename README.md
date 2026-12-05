@@ -62,7 +62,7 @@ Heimdall transforms unconstrained AI coding assistants into disciplined, multi-a
 - **High-Rigor Craft (`pstack-discipline`, `karpathy-guidelines`, `thermo`, `ponytail`):** Prove it works, fix root causes, subtract before adding, and keep diffs surgical.
 - **Self-Healing Context (`ruminate`, `handoff`, Context Sentinel):** Learns from session history and warns before context rot (`hooks/heimdall-hook.cjs`).
 - **Dynamic Cross-Family Routing (`heimdall sync-models`):** Routes personas across model families (`claude`, `gemini`, `codex`, `glm`, `hunyuan`, `mimo`) with zero lock-in.
-- **Native Herdr-App Suite (`heimdall herdr`) & Terminal HUD (`heimdall hud`):** Ships the `heimdall` Herdr layout (Golden Ratio Bifrost & Night-Blue light/dark themes, Sessions Cockpit + Auto-Resume, live Skills Monitor & Library, git-aware `All | Changed` file tree, and cross-platform clipboard fixes) plus a 2-line terminal HUD statusline.
+- **Native Herdr-App Suite (`heimdall herdr`) & Terminal HUD (`heimdall hud`):** Ships the `heimdall` Herdr layout (Golden Ratio Bifrost & Night-Blue light/dark themes, Sessions Cockpit + Auto-Resume, live Skills Monitor & Library, git-aware `All | Changed` file tree, and cross-platform clipboard fixes), optional `MattJColes/herdr-web-browser` Chrome side-panel setup, plus a 2-line terminal HUD statusline.
 
 ### Comparison: Vanilla AI Coding vs. Heimdall
 
@@ -295,7 +295,7 @@ heimdall uninstall
 | :--- | :---: | :--- | :--- |
 | `--profile <name>` | `full` | Skill profile tier: `full`, `minimal`, `security`, or `design`. | `heimdall --profile minimal` |
 | `--agents <targets>` | `all` | Comma-separated list of harnesses: `claude`, `gemini`, `codex`, `hermes`, `openclaw`, `vscode`, `desktop`, `all`. | `heimdall --agents claude,vscode` |
-| `herdr` / `--herdr` | `false` | Configure OS/GUI-aware Herdr-App clipboard bindings (Linux/Omarchy `Ctrl+Shift+C`/`V` + `Ctrl+C` SIGINT, Windows `Ctrl+V`, macOS `Cmd+V`), install the native `heimdall` layout (Golden Ratio Bifrost & Night-Blue light/dark themes, Cockpit + Auto-Resume, Skills Monitor & Library, and bundled file-tree/right-click mods), and register GhostCLI models in `+`. | `heimdall herdr` |
+| `herdr` / `--herdr` | `false` | Configure OS/GUI-aware Herdr-App clipboard bindings (Linux/Omarchy `Ctrl+Shift+C`/`V` + `Ctrl+C` SIGINT, Windows `Ctrl+V`, macOS `Cmd+V`), install the native `heimdall` layout (Golden Ratio Bifrost & Night-Blue light/dark themes, Cockpit + Auto-Resume, Skills Monitor & Library, and bundled file-tree/right-click mods), and register GhostCLI models in `+`. Guided Setup and the Hub's **Tools & Maintenance** menu also offer installing `MattJColes/herdr-web-browser` for a Chrome side panel. | `heimdall herdr` |
 | `--theme <name>` | `night-blue` | HUD color theme: `night-blue`, `heimdall`, `claude-warm`, or `titanium`. | `heimdall hud --theme claude-warm` |
 | `--no-hud` | `false` | Skip configuring the Heimdall HUD statusline during install or sync. | `heimdall --no-hud` |
 | `--link` | `true` (rec.) | Deploy skills using live NTFS junctions (Windows) or POSIX symlinks (macOS/Linux). | `heimdall --link` |
