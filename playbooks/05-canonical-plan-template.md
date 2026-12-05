@@ -78,8 +78,8 @@
 - Orchestrator monitors progress every 3 minutes during async/parallel runs.
 
 ## 7. Verification Harness
-- **Strict Zero Dev-Server Policy**: NEVER include steps to run or launch dev servers (`npm run dev`, `vite`, `next dev`, etc.). All agent verification must be non-interactive and terminating (`npm test`, `npm run build`, `vitest run`, `lint`, `typecheck`).
-- **Playwright E2E Gate (Required for UI or backend-with-UI-impact; omit for pure CLI/docs)**: Real browser execution (DOM state, visibility assertions, non-zero bounding box checks) strictly against pre-existing human-managed servers or static build artifacts. Agents do NOT spin up servers.
+- **Strict Zero Dev-Server Policy**: NEVER include steps to run or launch dev servers (`npm run dev`, `vite`, `next dev`, etc.) unless the user explicitly requests a live preview in a Herdr pane. All automated verification must be non-interactive and terminating (`npm test`, `npm run build`, `vitest run`, `lint`, `typecheck`).
+- **Playwright E2E Gate (Required for UI or backend-with-UI-impact; omit for pure CLI/docs)**: Real browser execution (DOM state, visibility assertions, non-zero bounding box checks) strictly against pre-existing human-managed servers or static build artifacts. When `HERDR_ENV=1` and `herdr-web-browser` is installed, a browser side panel may complement Playwright for interactive validation, mockups, or user-requested live previews (keep open for previews/mockups; close after quick checks).
 - **Rejection of Pseudo-Verification**: No task sign-off on `tsc`, `curl`, `grep`, or container health alone.
 - **Local Verification Gates**: Explicit terminating commands for this workspace (e.g., `npm test`, `pnpm boundaries`).
 ````
@@ -112,8 +112,8 @@
 6. **Section 6: Orchestrator Heartbeat (Conditional)**:
    - Cadence for monitoring task progress during async/parallel subagent runs; omit for synchronous single-agent execution.
 7. **Section 7: Verification Harness**:
-   - Zero Dev-Server policy: No agent may start background or dev servers (`npm run dev`, `vite`, `next dev`).
-   - Primary verification standard for UI or backend-with-UI-impact is Playwright E2E with real DOM state and non-zero bounding box assertions against pre-existing servers or static builds (omit Playwright for pure CLI/docs).
+   - Zero Dev-Server policy: No agent may start background or dev servers (`npm run dev`, `vite`, `next dev`) unless the user explicitly requests a live preview in a Herdr pane.
+   - Primary verification standard for UI or backend-with-UI-impact is Playwright E2E with real DOM state and non-zero bounding box assertions against pre-existing servers or static builds (omit Playwright for pure CLI/docs); `herdr-web-browser` side panels in `HERDR_ENV=1` complement Playwright for visual inspection and mockups.
    - Enforces the strict ban on pseudo-verification (`curl`, `grep`, `tsc --noEmit` alone, container status).
 
 ### Effort Constraint & Tier Rules

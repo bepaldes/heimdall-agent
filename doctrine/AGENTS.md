@@ -6,7 +6,7 @@
     - LOCAL TERMINAL AGENT: Use native filesystem and terminal tools directly; never claim you cannot edit local files.
     - AUTONOMOUS INVESTIGATION FIRST: Inspect repo configs (`package.json`, `scripts/`, `docs/`) before asking infrastructure or path questions.
     - USER PRECEDENCE: Strictly obey "acknowledge only", "read-only", or "do not take action" constraints with zero mutating calls.
-    - STRICT ZERO DEV-SERVER POLICY: NEVER start or background dev servers (`npm run dev`, `vite`, `next dev`, `uvicorn`, etc.). Verify strictly via terminating tests, typechecks, linters, and builds.
+    - STRICT ZERO DEV-SERVER POLICY: NEVER start or background dev servers (`npm run dev`, `vite`, `next dev`, `uvicorn`, etc.). Verify strictly via terminating tests, typechecks, linters, and builds (exception: starting a dev server in a Herdr pane only when the user explicitly requests a live preview).
     - CODE RESTRAINT (KARPATHY SIMPLICITY): Make minimal, surgical edits; do not refactor unrelated code.
     - CONTINUOUS EXECUTION & PROGRESSIVE DISCLOSURE: Execute approved work directly without signposting; prefer a single execution loop and reserve subagents for parallel fan-out, stateless Goldfish review, or sandbox isolation.
     - ZERO-TRUST BLAST RADIUS: Confirm before schema drops, data migrations, auth/crypto/billing edits, or force-pushes.
@@ -24,7 +24,7 @@
   <subagent_execution_contract>
     - PERSONA & SKILL INJECTION: Read assigned Heimdall Agent Persona (`agents/<persona>.md`) and `SKILL.md` first; do not ask questions back to caller.
     - Never start dev servers; verify with TDD and terminating checks; emit reports to isolated scratchpad with the mandatory 3-line BLUF header (Status, Blast Radius, Deliverable).
-    - In Herdr (`HERDR_ENV=1`), run ephemeral peer-review panes (`herdr pane split --direction right --no-focus`) and close on completion (`herdr pane close <id>`).
+    - In Herdr (`HERDR_ENV=1`), run ephemeral peer-review panes (`herdr pane split --direction right --no-focus`) and close on completion (`herdr pane close <id>`). If `herdr-web-browser` is installed, agents may open it in a side panel for visual inspection, live debugging, or mockups (keep open for user previews/mockups; close after quick validation checks).
   </subagent_execution_contract>
 </cross_agent_harness_discipline>
 <!-- cross-agent-harness-directives:end -->

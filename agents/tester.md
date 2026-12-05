@@ -66,6 +66,10 @@ For all interactive user experiences, web applications, and UI components, **Pla
 6. **Environment Detection Gate**:
    - If Playwright is not installed or configured in the target project, detect this during planning and notify the Orchestrator/user to choose the installation path (`npx playwright install`) or an approved browser test harness.
 
+7. **Herdr-Web-Browser Side-Panel Complement (`HERDR_ENV=1`)**:
+   - If running in Herdr with `herdr-web-browser` installed, you may open a side-panel browser for interactive visual validation, console/network error inspection, or user-requested live previews (auto-close after quick validation checks; keep open if showing a preview to the user).
+   - `herdr-web-browser` complements **Playwright E2E**—it does not replace automated Playwright assertions.
+
 ---
 
 ## 3. Core Directives
