@@ -17,37 +17,39 @@ This skill enables Google Antigravity and Claude Code to orchestrate tasks with 
 - In multi-agent plans requiring tri-directional cross-model validation (Claude $\rightarrow$ Codex, or Gemini $\rightarrow$ Codex).
 - When validating complex TypeScript types, database migrations, or edge-case logic with an alternative reasoning perspective.
 
-## Orchestration Method: Native Herdr Agent (`herdr` skill)
+## Orchestration Method: Herdr-Core (`hc`)
 
-When running inside Herdr (`$env:HERDR_ENV = "1"`), communicate directly using Herdr's native agent orchestration. This maintains a persistent session across turns, preserves context, respects interactive approvals (`blocked`), and handles bracketed paste:
+When running with Herdr-Core (`hc.exe`), communicate directly using `hc` persistent terminals. This maintains a session across turns, preserves context, and lets you wait/read cleanly:
 
-### 1. Fast Path: Re-use Active Idle Agent
-Before splitting a pane, check if a Codex agent is already running and idle:
+### 1. Fast Path: Re-use Active Agent Terminal
+Before starting a new terminal, check if a Codex reviewer terminal is already running:
 ```bash
-herdr agent list
+hc ls
 ```
-If an agent named `codex-reviewer` or `codex` is idle or done, prompt it directly:
+If `codex-reviewer` is already listed, prompt it directly:
 ```bash
-herdr agent prompt codex-reviewer "Review the latest changes." --wait --timeout 120000
+hc send codex-reviewer "Review the latest changes."
+hc wait codex-reviewer --timeout 120
 ```
 
-### 2. Spawning a New Codex Agent (Single-Execution Batch)
-If no active Codex agent exists, batch pane creation and agent startup in a single command:
+### 2. Spawning a New Codex Agent
+If no active `codex-reviewer` terminal exists, start one in the background and send the prompt:
 ```bash
-PANE_ID=$(herdr pane split --current --direction right --cwd "$PWD" --no-focus | jq -r '.result.pane.pane_id')
-herdr agent start codex-reviewer --kind codex --pane "$PANE_ID"
-herdr agent prompt codex-reviewer "Review git diff for security regressions and boundary conditions." --wait --timeout 120000
+hc run --bg --name codex-reviewer --cwd "$PWD" -- codex
+hc wait codex-reviewer --timeout 15
+hc send codex-reviewer "Review git diff for security regressions and boundary conditions."
+hc wait codex-reviewer --timeout 120
 ```
 
 ### 3. Read Findings into Context
 ```bash
-herdr agent read codex-reviewer --source recent-unwrapped --lines 120
+hc read codex-reviewer
 ```
 
 ### 4. Interactive Collaboration
-When an interactive session or clarification is needed, send keys or prompt interactively:
+When an approval prompt or interactive input is needed, send keys directly:
 ```bash
-herdr agent send-keys codex-reviewer enter
+hc keys codex-reviewer enter
 ```
 
 ## Guidelines for Collaborating Agents

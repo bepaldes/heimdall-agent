@@ -210,10 +210,10 @@ O Heimdall gerencia servidores Model Context Protocol (MCP) por meio de um resol
 
 2.  **Resolução de templates**: o template portátil em `config/mcp.template.json` declara definições de servidores com tokens `{{PLACEHOLDER}}` e hints de resolução. O script resolvedor (`scripts/resolve-mcp.mjs`) detecta caminhos locais em tempo de execução e gera `config/mcp.resolved.json` com entrypoints diretos via `node.exe`.
 
-3.  **Detecção dinâmica de harnesses**: o resolvedor sincroniza com cada harness instalado verificando a existência do arquivo de configuração. Ele não usa uma lista fixa de alvos:
-    *   Gemini escreve em `~/.gemini/config/mcp_config.json` (JSON)
+3.  **Sincronização não destrutiva por harness**: o resolvedor sincroniza com cada harness instalado verificando a existência do arquivo de configuração — mesclando os servidores do Heimdall sem remover MCPs manuais ou externos existentes (como `skiff`):
+    *   Gemini escreve em `~/.gemini/config/mcp_config.json` (JSON, incluindo `headers` para MCPs HTTP)
     *   Claude Code escreve em `~/.claude/settings.json` (JSON)
-    *   Codex CLI escreve em `~/.codex/config.toml` (TOML `[mcp_servers.*]`)
+    *   Codex CLI escreve em `~/.codex/config.toml` (TOML `[mcp_servers.*]`, stdio e HTTP `url`/`http_headers`)
     *   Hermes escreve em `%LOCALAPPDATA%\hermes\config.yaml` (YAML `mcp_servers:`)
     *   Qualquer harness futuro adicionado ao resolvedor é detectado automaticamente na próxima sincronização
 
@@ -368,7 +368,7 @@ Para manter a estabilidade da base de código e evitar deriva arquitetural, o He
 <a id="10-personas-de-agentes-predefinidas"></a>
 ### 10 Personas de Agentes Predefinidas
 
-Todas as personas declaram `model: inherit` para rodar em qualquer modelo ou provedor configurado na sua máquina, sem *vendor lock-in*.
+Os templates canônicos em `agents/*.md` declaram `model: inherit` para portabilidade, e o `heimdall sync` (`projectAgentModelsToHarnesses`) projeta os modelos roteados de `config/agents.json` diretamente nas configs nativas de cada harness (`~/.claude/agents/*.md` e blocos `[agents.<persona>]` no `~/.codex/config.toml`). O despacho multi-agente (`buildDispatchCommand` e skills colaboradoras) suporta `hc` (Herdr-Core), `herdr`, `opencode`, `hermes` e `cli` direto.
 
 | Persona | Nível de Capacidade | Papel e Responsabilidades | Skills Vinculadas |
 | :--- | :--- | :--- | :--- |

@@ -13,37 +13,39 @@ This skill enables Claude Code to orchestrate tasks with Google Antigravity / Ge
 - After making non-trivial code edits or architectural refactors, to verify there are no hidden regressions from Gemini's perspective.
 - When facing ambiguous design choices where Gemini's large context window and deep multi-perspective reasoning help pick the best approach.
 
-## Orchestration Method: Native Herdr Agent (`herdr` skill)
+## Orchestration Method: Herdr-Core (`hc`)
 
-When running inside Herdr (`$env:HERDR_ENV = "1"`), communicate directly using Herdr's native agent orchestration. This maintains a persistent session across turns, preserves context, respects interactive approvals (`blocked`), and handles bracketed paste:
+When running with Herdr-Core (`hc.exe`), communicate directly using `hc` persistent terminals. This maintains a session across turns, preserves context, and lets you wait/read cleanly:
 
-### 1. Fast Path: Re-use Active Idle Agent
-Before splitting a pane, check if a Gemini/Antigravity agent is already running and idle:
+### 1. Fast Path: Re-use Active Agent Terminal
+Before starting a new terminal, check if a Gemini/Antigravity reviewer terminal is already running:
 ```bash
-herdr agent list
+hc ls
 ```
-If an agent named `gemini-reviewer` or `agy` is idle or done, prompt it directly:
+If `gemini-reviewer` is already listed, prompt it directly:
 ```bash
-herdr agent prompt gemini-reviewer "Review the latest changes." --wait --timeout 120000
+hc send gemini-reviewer "Review the latest changes."
+hc wait gemini-reviewer --timeout 120
 ```
 
-### 2. Spawning a New Gemini Agent (Single-Execution Batch)
-If no active Gemini agent exists, batch pane creation and agent startup in a single command:
+### 2. Spawning a New Gemini Agent
+If no active `gemini-reviewer` terminal exists, start one in the background and send the prompt:
 ```bash
-PANE_ID=$(herdr pane split --current --direction right --cwd "$PWD" --no-focus | jq -r '.result.pane.pane_id')
-herdr agent start gemini-reviewer --kind agy --pane "$PANE_ID"
-herdr agent prompt gemini-reviewer "Review git diff for security regressions and type errors." --wait --timeout 120000
+hc run --bg --name gemini-reviewer --cwd "$PWD" -- agy
+hc wait gemini-reviewer --timeout 15
+hc send gemini-reviewer "Review git diff for security regressions and type errors."
+hc wait gemini-reviewer --timeout 120
 ```
 
 ### 3. Read Findings into Context
 ```bash
-herdr agent read gemini-reviewer --source recent-unwrapped --lines 120
+hc read gemini-reviewer
 ```
 
 ### 4. Interactive Collaboration
-When an interactive session or clarification is needed, send keys or prompt interactively:
+When an approval prompt or interactive input is needed, send keys directly:
 ```bash
-herdr agent send-keys gemini-reviewer enter
+hc keys gemini-reviewer enter
 ```
 
 ## Guidelines for Claude Code

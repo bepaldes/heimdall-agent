@@ -225,37 +225,60 @@ if (unresolved) {
 // ── Harness Sync ─────────────────────────────────────────────────
 
 if (SYNC) {
-  // Build Gemini-compatible config (flat mcpServers, no category/name/description/disabled wrapper)
-  const geminiConfig = { mcpServers: {} };
-  for (const [name, server] of Object.entries(resolved.mcpServers)) {
-    if (server.disabled) continue;
-    const entry = {};
-    if (server.config.serverUrl) {
-      entry.serverUrl = server.config.serverUrl;
-    } else {
-      entry.command = server.config.command;
-      entry.args = server.config.args;
-      if (server.config.env) entry.env = server.config.env;
-    }
-    geminiConfig.mcpServers[name] = entry;
-  }
+  const managedNames = new Set(Object.keys(resolved.mcpServers));
 
+  // Build Gemini-compatible config, preserving any non-Heimdall MCP servers
+  const geminiPath = path.join(process.env.GEMINI_CLI_HOME || path.join(os.homedir(), '.gemini'), 'config', 'mcp_config.json');
   if (isAgentAllowed('gemini')) {
-    const geminiPath = path.join(process.env.GEMINI_CLI_HOME || path.join(os.homedir(), '.gemini'), 'config', 'mcp_config.json');
+    let geminiConfig = { mcpServers: {} };
+    if (fs.existsSync(geminiPath)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(geminiPath, 'utf8'));
+        if (parsed && typeof parsed === 'object') geminiConfig = parsed;
+      } catch {}
+    }
+    if (!geminiConfig.mcpServers || typeof geminiConfig.mcpServers !== 'object') geminiConfig.mcpServers = {};
+
+    for (const [name, server] of Object.entries(resolved.mcpServers)) {
+      if (server.disabled) {
+        delete geminiConfig.mcpServers[name];
+        continue;
+      }
+      const entry = {};
+      if (server.config.serverUrl) {
+        entry.serverUrl = server.config.serverUrl;
+        if (server.config.headers) entry.headers = server.config.headers;
+      } else {
+        entry.command = server.config.command;
+        entry.args = server.config.args;
+        if (server.config.env) entry.env = server.config.env;
+      }
+      geminiConfig.mcpServers[name] = entry;
+    }
+
     fs.mkdirSync(path.dirname(geminiPath), { recursive: true });
     fs.writeFileSync(geminiPath, JSON.stringify(geminiConfig, null, 2) + '\n');
     console.log(`✓ Synced to ${geminiPath}`);
   }
 
-  // Claude Code uses settings.json mcpServers — same flat format
+  // Claude Code uses settings.json mcpServers — preserve non-Heimdall MCP servers
   const claudeSettingsPath = path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'), 'settings.json');
   if (isAgentAllowed('claude') && fs.existsSync(claudeSettingsPath)) {
     const claudeSettings = JSON.parse(fs.readFileSync(claudeSettingsPath, 'utf8'));
-    claudeSettings.mcpServers = {};
+    if (!claudeSettings.mcpServers || typeof claudeSettings.mcpServers !== 'object') {
+      claudeSettings.mcpServers = {};
+    }
     for (const [name, server] of Object.entries(resolved.mcpServers)) {
-      if (server.disabled) continue;
+      if (server.disabled) {
+        delete claudeSettings.mcpServers[name];
+        continue;
+      }
       if (server.config.serverUrl) {
-        claudeSettings.mcpServers[name] = { type: 'url', url: server.config.serverUrl };
+        claudeSettings.mcpServers[name] = {
+          type: 'url',
+          url: server.config.serverUrl,
+          ...(server.config.headers && { headers: server.config.headers }),
+        };
       } else {
         claudeSettings.mcpServers[name] = {
           command: server.config.command,
@@ -298,24 +321,40 @@ if (SYNC) {
   if (isAgentAllowed('codex') && fs.existsSync(codexConfigPath)) {
     const lines = fs.readFileSync(codexConfigPath, 'utf8').split(/\r?\n/);
     const keptLines = [];
-    let inMcpSection = false;
+    let inManagedMcpSection = false;
     for (const line of lines) {
       const trimmed = line.trim();
-      if (/^\[mcp_servers\.[^\]]*\]/.test(trimmed)) {
-        inMcpSection = true;
-        continue;
+      const mcpMatch = trimmed.match(/^\[mcp_servers\.([^.\]]+)(?:\.[^\]]+)?\]$/);
+      if (mcpMatch) {
+        inManagedMcpSection = managedNames.has(mcpMatch[1]);
+        if (inManagedMcpSection) continue;
+      } else if (inManagedMcpSection && /^\[/.test(trimmed)) {
+        inManagedMcpSection = false;
       }
-      if (inMcpSection && /^\[/.test(trimmed)) {
-        inMcpSection = false;
-      }
-      if (!inMcpSection) keptLines.push(line);
+      if (!inManagedMcpSection) keptLines.push(line);
     }
     let codexToml = keptLines.join('\n').trimEnd() + '\n';
-    // Append new mcp_servers sections for enabled non-URL servers
+    // Append new mcp_servers sections for enabled Heimdall servers
     for (const [name, server] of Object.entries(resolved.mcpServers)) {
-      if (server.disabled || server.config.serverUrl) continue;
-      const argsStr = server.config.args.map(a => ` "${escapeToml(a)}"`).join(',');
-      codexToml += `\n[mcp_servers.${name}]\ncommand = "${escapeToml(server.config.command)}"\nargs = [${argsStr} ]\nstartup_timeout_sec = 30\ntool_timeout_sec = 450\n`;
+      if (server.disabled) continue;
+      if (server.config.serverUrl) {
+        codexToml += `\n[mcp_servers.${name}]\nurl = "${escapeToml(server.config.serverUrl)}"\n`;
+        if (server.config.headers && typeof server.config.headers === 'object') {
+          const hdrs = Object.entries(server.config.headers)
+            .map(([k, v]) => `"${escapeToml(k)}" = "${escapeToml(v)}"`)
+            .join(', ');
+          if (hdrs) codexToml += `http_headers = { ${hdrs} }\n`;
+        }
+      } else {
+        const argsStr = server.config.args.map(a => ` "${escapeToml(a)}"`).join(',');
+        codexToml += `\n[mcp_servers.${name}]\ncommand = "${escapeToml(server.config.command)}"\nargs = [${argsStr} ]\nstartup_timeout_sec = 30\ntool_timeout_sec = 450\n`;
+        if (server.config.env && typeof server.config.env === 'object' && Object.keys(server.config.env).length > 0) {
+          codexToml += `\n[mcp_servers.${name}.env]\n`;
+          for (const [k, v] of Object.entries(server.config.env)) {
+            codexToml += `${k} = "${escapeToml(v)}"\n`;
+          }
+        }
+      }
     }
     fs.writeFileSync(codexConfigPath, codexToml.trimEnd() + '\n');
     console.log(`✓ Synced to ${codexConfigPath}`);

@@ -210,10 +210,10 @@ Heimdall manages Model Context Protocol (MCP) servers through a **template-based
 
 2. **Template Resolution**: The portable template at `config/mcp.template.json` declares server definitions with `{{PLACEHOLDER}}` tokens and `resolve` hints. The resolver script (`scripts/resolve-mcp.mjs`) detects local paths at runtime and generates `config/mcp.resolved.json` with direct `node.exe` entrypoints.
 
-3. **Dynamic Harness Detection**: The resolver syncs to **every installed harness** by checking for config file existence — it does not hardcode a fixed set of targets:
-   - Gemini → `~/.gemini/config/mcp_config.json` (JSON)
+3. **Non-Destructive Harness Sync**: The resolver syncs to **every installed harness** by checking for config file existence — merging Heimdall-managed servers while preserving any existing manual or external MCP entries (e.g., `skiff`):
+   - Gemini → `~/.gemini/config/mcp_config.json` (JSON, including `headers` for HTTP MCPs)
    - Claude Code → `~/.claude/settings.json` (JSON)
-   - Codex CLI → `~/.codex/config.toml` (TOML `[mcp_servers.*]`)
+   - Codex CLI → `~/.codex/config.toml` (TOML `[mcp_servers.*]`, both stdio and HTTP `url`/`http_headers`)
    - Hermes → `%LOCALAPPDATA%\hermes\config.yaml` (YAML `mcp_servers:`)
    - Any future harness added to the resolver is auto-detected on next sync
 
@@ -369,7 +369,7 @@ To preserve codebase stability and prevent architectural drift, Heimdall enforce
 <a id="10-predefined-agent-personas"></a>
 ### 10 Predefined Agent Personas
 
-All personas declare `model: inherit` to run on whichever active model or vendor is configured on your machine without vendor lock-in.
+Canonical `agents/*.md` templates declare `model: inherit` to remain portable, and `heimdall sync` (`projectAgentModelsToHarnesses`) projects dynamically routed models from `config/agents.json` into native per-harness configs (`~/.claude/agents/*.md` and Codex `[agents.<persona>]` in `~/.codex/config.toml`). Multi-agent dispatch (`buildDispatchCommand` & collaborator skills) supports `hc` (Herdr-Core), `herdr`, `opencode`, `hermes`, and direct `cli` runners.
 
 | Persona | Capability Tier | Role & Responsibilities | Bound Skills |
 | :--- | :--- | :--- | :--- |

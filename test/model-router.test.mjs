@@ -8,7 +8,8 @@ import {
   classifyModelCapabilities,
   rankModelsForCapabilityTier,
   syncAgentsWithModels,
-  syncModelRegistryPlaybook
+  syncModelRegistryPlaybook,
+  projectAgentModelsToHarnesses
 } from '../lib/model-router.cjs';
 
 describe('Dynamic Model Router & Capability Sync', () => {
@@ -90,5 +91,26 @@ describe('Dynamic Model Router & Capability Sync', () => {
     assert.ok(!updatedPlaybook.includes('There is no 5.5 release for Sonnet'), 'Playbook should not contain stale Sonnet 5.5 ban');
 
     fs.rmSync(tmpRoot, { recursive: true, force: true });
+  });
+
+  test('projectAgentModelsToHarnesses renders Claude agent models and Codex [agents.*] TOML', () => {
+    const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'heimdall-proj-test-'));
+    fs.mkdirSync(path.join(tmpHome, '.claude'), { recursive: true });
+    fs.mkdirSync(path.join(tmpHome, '.codex'), { recursive: true });
+    fs.writeFileSync(path.join(tmpHome, '.codex', 'config.toml'), 'model = "gpt-6-astra"\n\n[agents]\ndefault_subagent_model = "gpt-6-astra"\n', 'utf8');
+
+    const res = projectAgentModelsToHarnesses(path.resolve('.'), { homeDir: tmpHome });
+    assert.equal(res.claudeCount, 10);
+    assert.equal(res.codexCount, 10);
+
+    const reviewerMd = fs.readFileSync(path.join(tmpHome, '.claude', 'agents', 'reviewer.md'), 'utf8');
+    assert.doesNotMatch(reviewerMd, /^model:\s*inherit$/m, 'Claude reviewer.md should receive routed model');
+
+    const codexToml = fs.readFileSync(path.join(tmpHome, '.codex', 'config.toml'), 'utf8');
+    assert.match(codexToml, /\[agents\.reviewer\]/);
+    assert.match(codexToml, /\[agents\.cloud-engineer\]/);
+    assert.match(codexToml, /default_subagent_model = "gpt-6-astra"/);
+
+    fs.rmSync(tmpHome, { recursive: true, force: true });
   });
 });

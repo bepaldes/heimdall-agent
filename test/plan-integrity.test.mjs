@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   resolveHerdrKindForModel,
   buildHerdrLaunchCommand,
+  buildDispatchCommand,
   validatePlanAllocations
 } from '../lib/plan-validator.cjs';
 
@@ -62,6 +63,27 @@ test('Canonical Plan, Orchestrator, Reviewer & Doctrine Integrity', async (t) =>
       buildHerdrLaunchCommand('reviewer', 'gemini-4-hydrogen', '$p'),
       'herdr agent start reviewer --kind agy --pane $p'
     );
+
+    assert.equal(
+      buildDispatchCommand('reviewer', 'gpt-6-astra', { runner: 'hc' }),
+      'hc run --bg --name reviewer -- codex --model gpt-6-astra'
+    );
+    assert.equal(
+      buildDispatchCommand('reviewer', 'gemini-4-hydrogen', { runner: 'hc' }),
+      'hc run --bg --name reviewer -- agy'
+    );
+    assert.equal(
+      buildDispatchCommand('reviewer', 'claude-opus-5-5', { runner: 'opencode' }),
+      'opencode run -m claude-opus-5-5'
+    );
+    assert.equal(
+      buildDispatchCommand('reviewer', 'claude-opus-5-5', { runner: 'hermes' }),
+      'hermes --model claude-opus-5-5'
+    );
+    assert.equal(
+      buildDispatchCommand('reviewer', 'gpt-6-astra', { runner: 'cli' }),
+      'codex exec --model gpt-6-astra'
+    );
   });
 
   await t.test('plan-validator accepts valid cross-family plans and rejects same-family or mismatched-harness rows', () => {
@@ -69,7 +91,7 @@ test('Canonical Plan, Orchestrator, Reviewer & Doctrine Integrity', async (t) =>
 | Task ID | Phase & Task Description | Heimdall Agent Persona | Required Skills (\`SKILL.md\`) | Assigned Model | Effort | Harness (\`--kind\`) | Selection Rationale | Cross-Reviewer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | T1 | Core logic | \`code-sentinel\` | \`karpathy-guidelines\` | \`claude-opus-5-5\` | \`high\` | \`claude\` | Workhorse | \`gemini-4-hydrogen\` (\`agents/reviewer.md\`) |
-| T2 | E2E suite | \`tester\` | \`verification-before-completion\` | \`gpt-6-astra\` | \`high\` | \`codex\` | Long agentic run | \`z-ai/glm-5.3\` (\`agents/reviewer.md\`) |
+| T2 | E2E suite | \`tester\` | \`verification-before-completion\` | \`gpt-6-astra\` | \`high\` | \`codex\` | Long agentic run | \`claude-opus-5-5\` (\`agents/reviewer.md\`) |
 `;
     const ok = validatePlanAllocations(validPlan, ROOT);
     assert.equal(ok.valid, true, `Expected valid plan, got errors: ${ok.errors.join('; ')}`);
