@@ -232,6 +232,12 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
   await t.test('syncHerdrAppConfig installs native heimdall layout, 4 Golden Ratio themes, and unified mods without Roundup', () => {
     const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'herdr-native-suite-test-'));
     try {
+      const herdrDir = path.join(tmpHome, '.config', 'herdr-app');
+      const stateDir = path.join(herdrDir, 'layouts', '.state');
+      fs.mkdirSync(stateDir, { recursive: true });
+      fs.writeFileSync(path.join(stateDir, 'heimdall.json'), '{"id":"stale"}\n', 'utf8');
+      fs.writeFileSync(path.join(stateDir, 'win98.json'), '{"id":"keep"}\n', 'utf8');
+
       const ok = syncHerdrAppConfig(false, {
         platform: 'win32',
         homeDir: tmpHome,
@@ -239,9 +245,10 @@ test('Herdr-App CLI Support & Configuration', async (t) => {
       });
       assert.equal(ok, true);
 
-      const herdrDir = path.join(tmpHome, '.config', 'herdr-app');
       assert.ok(fs.existsSync(path.join(herdrDir, 'layouts', 'heimdall.json')));
       assert.ok(fs.existsSync(path.join(herdrDir, 'layouts', 'heimdall.svg')));
+      assert.equal(fs.existsSync(path.join(stateDir, 'heimdall.json')), false, 'stale layouts/.state/heimdall.json must be cleared on sync');
+      assert.equal(fs.existsSync(path.join(stateDir, 'win98.json')), true, 'other layout state files must be preserved');
       assert.equal(fs.existsSync(path.join(herdrDir, 'layouts', 'Herdr-Roundup.json')), false, 'Herdr-Roundup must not be installed');
 
       for (const themeFile of [
