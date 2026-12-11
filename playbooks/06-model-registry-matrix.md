@@ -31,6 +31,11 @@ All GhostCLI models are discovered dynamically via `heimdall sync` / `heimdall s
 | **Claude Sonnet 5** | `claude-sonnet-5` | anthropic | 1M | `low`, `medium`, `high` | O mais rápido sem abrir mão de qualidade |
 | **Claude Sonnet 5.5** | `claude-sonnet-5-5` | anthropic | 1M | `low`, `medium`, `high` | Rápido e mais capaz que o Sonnet 5 |
 | **Claude Fable 5.2** | `claude-fable-5.2` | anthropic | 1M | `low`, `medium`, `high`, `xhigh` | Máxima capacidade disponível |
+| **GLM 5.3** | `z-ai/glm-5.3` | z-ai | 1M | `low`, `medium`, `high`, `xhigh` | Código agêntico com contexto de 1M |
+| **GLM 5.3 Flash** | `z-ai/glm-5.3-flash` | z-ai | 1M | `low`, `medium`, `high` | Respostas rápidas para código |
+| **Hunyuan Hy4 Preview** | `tencent/Hy4-preview` | tencent | 1M | `low`, `medium`, `high`, `xhigh` | Raciocínio e código |
+| **DeepSeek V4.1 Flash** | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | deepseek-ai | 1M | `low`, `medium`, `high` | Respostas rápidas para código |
+| **MiMo V2.6 Pro** | `XiaomiMiMo/MiMo-V2.6-Pro` | xiaomi | 1M | `low`, `medium`, `high`, `xhigh` | Código e raciocínio |
 | **GPT-6 Astra** | `gpt-6-astra` | openai | 1M | `low`, `medium`, `high`, `xhigh` | Trabalho agêntico longo com janela de 1M |
 
 > [!NOTE]
@@ -46,7 +51,7 @@ Accessed natively via Google Antigravity / `agy` CLI (never through GhostCLI):
 | Model Name | Canonical Flag | Allowed Effort Levels | Tier & Optimal Specialization |
 | :--- | :--- | :--- | :--- |
 | **Gemini 4 Neon** | `gemini-4-neon-{effort}` (e.g. `gemini-4-neon-high`) | `low`, `medium`, `high`, `xhigh` | **Quota-Limited Flagship**. High-end Gemini 4 model; reserve for specialized architecture and critical reasoning tasks. |
-| **Gemini 4 Argon** | `gemini-4-argon-{effort}` (e.g. `gemini-4-argon-high`) | `low`, `medium`, `high` | **Quota-Limited Flagship**. High-end Gemini 4 frontier reasoning; reserve for specialized high-stakes tasks. Subject to quota cooldowns. |
+| **Gemini 4 Carbon** | `gemini-4-carbon-{effort}` (e.g. `gemini-4-carbon-high`) | `low`, `medium`, `high` | **Quota-Limited Flagship**. High-end Gemini 4 frontier reasoning; reserve for specialized high-stakes tasks. Subject to quota cooldowns. |
 | **Gemini 4 Hydrogen** | `gemini-4-hydrogen-{effort}` (e.g. `gemini-4-hydrogen-xhigh`) | `low`, `medium`, `high`, `xhigh` | **Mid-Tier Reviewer & Balanced Workhorse**. Stronger reasoning than Flash with lower quota pressure than Argon/Neon; default for cross-family review. |
 | **Orchestrator (Argon)** | N/A (model dropdown option in Antigravity) | Auto-managed | Dynamic mode that splits tasks between Carbon (planning/review) and Hydrogen (implementation) within one session. |
 | **Gemini 3.8 Flash** | `gemini-3.8-flash-{effort}` (e.g. `gemini-3.8-flash-high`) | `low`, `medium`, `high` | **Fast Utility**. Rapid scans, boilerplate scaffolding, and quick verification. Lower reasoning depth than Hydrogen. |
@@ -76,14 +81,14 @@ The `/model` picker in Claude Code shows a hardcoded list that may include model
 
 To dispatch any GhostCLI model — including those invisible in the picker — pass its canonical flag via the Agent tool's `model` parameter when spawning subagents (e.g. `model: "gpt-6-astra"`, `model: "z-ai/glm-5.3"`). The API call routes through GhostCLI regardless of what `/model` displays.
 
-Gemini models (`gemini-4-hydrogen`, `gemini-4-argon`, `gemini-3.8-flash`) are never reachable through GhostCLI; they are accessed natively via Google Antigravity (`agy` CLI in Herdr). `Orchestrator (Argon)` is a dynamic mode that splits tasks between planning and implementation within one session — it is not a standalone model. Gemini 4 Carbon exists but is unavailable on current plan tier.
+Gemini models (`gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-3.8-flash`) are never reachable through GhostCLI; they are accessed natively via Google Antigravity (`agy` CLI in Herdr).
 
 ---
 
 ## 6. Effort Constraint, Tier Policy & Fallback Rules
 
 - **Model Tier Policy**:
-  - **Quota-Limited Flagships** (`gemini-4-argon`, `gemini-4-neon`): Reserve strictly for specialized architecture, deep synthesis, and critical final reviews.
+  - **Quota-Limited Flagships** (`gemini-4-carbon`, `gemini-4-neon`): Reserve strictly for specialized architecture, deep synthesis, and critical final reviews.
   - **Unlimited Workhorses** (`claude-opus-5-5`, `claude-fable-5.2`, `gpt-6-astra` / Codex): No Antigravity quota limits; default for heavy implementation, migrations, and E2E verification.
   - **Mid-Tier Reviewer** (`gemini-4-hydrogen`): Stronger reasoning than Flash; default for cross-family reviews and balanced tasks.
   - **Fast Utility** (`gemini-3.8-flash`, `z-ai/glm-5.3-flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`): Rapid scans, scaffolding, and quick utility checks.
@@ -101,7 +106,7 @@ When `HERDR_ENV=1`, dispatch any task or cross-review whose assigned model belon
 | :--- | :--- | :--- | :--- |
 | **Anthropic & GhostCLI Proxies** (`anthropic`, `z-ai`, `tencent`, `deepseek-ai`, `xiaomi`) | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-fable-5.2`, `z-ai/glm-5.3`, `tencent/Hy4-preview`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`, `XiaomiMiMo/MiMo-V2.6-Pro` | `claude` (or `hermes`) | `herdr agent start <name> --kind claude --pane $p -- --model <model-id>` |
 | **OpenAI / Codex** (`openai`) | `gpt-6-astra` | `codex` (or `claude` via GhostCLI) | `herdr agent start <name> --kind codex --pane $p -- --model <model-id>` |
-| **Google Antigravity** (`google`) | `gemini-4-neon`, `gemini-4-argon`, `gemini-4-hydrogen`, `gemini-3.8-flash` | `agy` | `herdr agent start <name> --kind agy --pane $p` (or `invoke_subagent` when already inside Antigravity) |
+| **Google Antigravity** (`google`) | `gemini-4-neon`, `gemini-4-carbon`, `gemini-4-hydrogen`, `gemini-3.8-flash` | `agy` | `herdr agent start <name> --kind agy --pane $p` (or `invoke_subagent` when already inside Antigravity) |
 
 - **Hot-Agent Reuse First**: Run `herdr agent list` before splitting panes. If an `idle` or `done` agent of the target kind/model is already running, reuse it via `herdr agent prompt <name> "..." --wait --timeout 120000`.
 - **Cross-Family Invariant**: Never assign a `Cross-Reviewer` from the same `family` as the task's `Assigned Model` (resolve `recommendedModels` and `crossReviewers` per persona from `config/agents.json`).

@@ -8,6 +8,7 @@ hooks/herdr-agent-state.ps1
 Thumbs.db
 
 config/mcp.resolved.json
+config/mcp.json
 
 # Deprecated bridge scripts (superseded by setup.mjs native detection)
 tools/archive/

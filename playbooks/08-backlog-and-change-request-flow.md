@@ -1,6 +1,8 @@
 # Playbook 08: Backlog Governance, Change Request (CR) Analysis & Execution Flows
 
 > **For Desktop & Web AI**: Use this operational protocol to govern issue intake, feature backlogs, Change Request (CR) reviews, and implementation lifecycles.
+>
+> **Cross-Reference Resolution**: All relative links in this playbook resolve against your Heimdall installation root. Read the path from `~/.config/herdr-app/heimdall-root.txt` (written by `setup.mjs`). If the file is missing, fall back to `~/.heimdall`. Never resolve cross-references against the current project working directory.
 
 ---
 
@@ -56,7 +58,7 @@ flowchart TD
 * **Trigger**: New requirement, enhancement proposal, or architectural improvement.
 * **Protocol**:
   1. **Do not immediately implement.**
-  2. Log the item into [`docs/backlog.md`](file:///C:/Apps/heimdall-agent/docs/backlog.md) under `## Active Backlog`.
+  2. Log the item into [`docs/backlog.md`](../docs/backlog.md) under `## Active Backlog`.
   3. Capture:
      - **ID**: `FEAT-XXX` or `CR-XXX`
      - **Title**: Descriptive name
@@ -83,7 +85,7 @@ flowchart TD
      - **Step C**: Verify thoroughly with automated tests and Playwright E2E.
      - **Step D**: Archive the plan:
        Move `docs/designs/YYYY-MM-DD <feature-name>.md` to `docs/designs/old/YYYY-MM-DD <feature-name>.md`.
-     - **Step E**: Update [`docs/backlog.md`](file:///C:/Apps/heimdall-agent/docs/backlog.md), moving item to `## Completed`.
+     - **Step E**: Update [`docs/backlog.md`](../docs/backlog.md), moving item to `## Completed`.
 
 ### Flow 4: Rejection & Postponement
 * **Trigger**: CR Analysis concludes the feature is out of scope, premature, high risk, or user rejects proposal.
@@ -95,7 +97,7 @@ flowchart TD
 
 ## 3. Backlog Document Schema (`docs/backlog.md`)
 
-All projects governed by Heimdall must maintain [`docs/backlog.md`](file:///C:/Apps/heimdall-agent/docs/backlog.md) adhering to this authoritative structure:
+All projects governed by Heimdall must maintain [`docs/backlog.md`](../docs/backlog.md) adhering to this authoritative structure:
 
 ```markdown
 # Product & Engineering Backlog

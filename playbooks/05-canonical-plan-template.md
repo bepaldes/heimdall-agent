@@ -1,6 +1,8 @@
 # Playbook 05: Canonical 7-Section Plan Template
 
 > **For Desktop & Web AI**: Use this schema when generating implementation plans (`/plan`, plan mode, or architectural prompts). Adapt sections to the task's Tier and surface — never copy-paste hardcoded example rows or N/A boilerplate.
+>
+> **Cross-Reference Resolution**: All relative links in this playbook resolve against your Heimdall installation root. Read the path from `~/.config/herdr-app/heimdall-root.txt` (written by `setup.mjs`). If the file is missing, fall back to `~/.heimdall`. Never resolve cross-references against the current project working directory.
 
 ## Mandatory Plan Storage & Archiving Lifecycle
 1. **Creation Path & Naming**:
@@ -35,7 +37,7 @@
 > **Dynamic Model & Harness Resolution (MANDATORY)**:
 > - **Do NOT copy example models.** Resolve each task's `Assigned Model` and `Cross-Reviewer` from `config/agents.json` (`agents.<persona>.capabilityTier`, `recommendedModels`, `crossReviewers`) and `config/models.json`.
 > - **Cross-Family Invariant**: `Cross-Reviewer` MUST come from a different `family` than `Assigned Model` (e.g., `anthropic` ↔ `google` ↔ `openai` ↔ `z-ai` ↔ `tencent` ↔ `xiaomi`).
-> - **Tier Policy**: Reserve quota-limited flagships (`gemini-4-argon`, `gemini-4-neon`) for specialized architecture/final audits; use unlimited workhorses (`claude-opus-5-5`, `claude-fable-5.2`, `gpt-6-astra`, `claude-sonnet-5-5`, `z-ai/glm-5.3`, `tencent/Hy4-preview`, `XiaomiMiMo/MiMo-V2.6-Pro`) for core implementation; use `gemini-4-hydrogen` as mid-tier cross-reviewer; use fast utilities (`gemini-3.8-flash`, `z-ai/glm-5.3-flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`, `claude-sonnet-5`) for scans/scaffolding.
+> - **Tier Policy**: Reserve quota-limited flagships (`gemini-4-carbon`, `gemini-4-neon`) for specialized architecture/final audits; use unlimited workhorses (`claude-opus-5-5`, `claude-fable-5.2`, `gpt-6-astra`, `claude-sonnet-5-5`, `z-ai/glm-5.3`, `tencent/Hy4-preview`, `XiaomiMiMo/MiMo-V2.6-Pro`) for core implementation; use `gemini-4-hydrogen` as mid-tier cross-reviewer; use fast utilities (`gemini-3.8-flash`, `z-ai/glm-5.3-flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`, `claude-sonnet-5`) for scans/scaffolding.
 > - **Herdr Harness Mapping**: Map every model to its `--kind` (`claude`, `codex`, `agy`, `hermes`) per `playbooks/06-model-registry-matrix.md` Section 7.
 
 | Task ID | Phase & Task Description | Heimdall Agent Persona | Required Skills (`SKILL.md`) | Assigned Model | Effort | Harness (`--kind`) | Selection Rationale | Cross-Reviewer (`family` != Author, `--kind`) |
@@ -99,7 +101,7 @@
    - Must state specific anti-default rejections (e.g., no centered dark mesh heroes, no generic card layouts).
 3. **Section 3: Model Allocation Matrix**:
    - Decomposes plan into discrete tasks with explicit task IDs.
-   - Each task assigns a `Heimdall Agent Persona` (`agents/*.md`), `Required Skills (SKILL.md)`, `Harness (--kind)`, canonical model, and effort level resolved from `config/agents.json` and [`playbooks/06-model-registry-matrix.md`](file:///C:/Apps/heimdall-agent/playbooks/06-model-registry-matrix.md).
+   - Each task assigns a `Heimdall Agent Persona` (`agents/*.md`), `Required Skills (SKILL.md)`, `Harness (--kind)`, canonical model, and effort level resolved from `config/agents.json` and [`playbooks/06-model-registry-matrix.md`](./06-model-registry-matrix.md).
    - Declares a `Cross-Reviewer` from a strictly different model `family` and its `--kind`.
 4. **Section 4: Multi-Phase Implementation Plan**:
    - Organized into logical progression (Scaffolding -> Core Implementation -> E2E Verification -> Review/Handoff).

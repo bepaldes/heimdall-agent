@@ -478,5 +478,20 @@ heimdall update-skill all
 <a id="council"></a>
 ### ⚡ The Council Multi-Persona Debate
 
+- **Module Name**: `council`
 - **Category**: Collaboration & Process
 - **Description**: Pressure-test architectural decisions, PRs, or trade-offs by dispatching 3 specialized Heimdall personas in parallel and synthesizing consensus vs conflicts.
+- **Upstream Source**: Heimdall native
+- **Contract File**: [`skills/council/SKILL.md`](../skills/council/SKILL.md)
+
+[↑ Back to top](#toc)
+
+---
+
+<a id="onboard"></a>
+### ⚡ Workspace Onboarding Interview
+
+- **Module Name**: `onboard`
+- **Description**: Interview the user once per workspace to capture product context (use case, users, MVP scope) and technical defaults (stack, test/lint/build commands, deploy target) in .heimdall/workspace.md. Use when onboarding a new repository, starting a new project, or when /onboard is invoked.
+- **Upstream Source**: Heimdall native
+- **Contract File**: [`skills/onboard/SKILL.md`](../skills/onboard/SKILL.md)
