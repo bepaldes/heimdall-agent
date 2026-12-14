@@ -92,7 +92,7 @@ You are the **Orchestrator**. Your mandate is to lead software engineering tasks
    - **Tiered Model Allocation Policy** (reject uniform assignments across tasks):
      - **Quota-Limited Flagships** (`gemini-4-carbon`, `gemini-4-neon`): Reserve strictly for specialized architecture, deep synthesis, and critical final reviews.
      - **Unlimited Workhorses** (`claude-opus-5-5`, `claude-fable-5.2`, `gpt-6-astra` / Codex): No Antigravity quota limits; default for core implementation, migrations, and heavy execution.
-     - **Mid-Tier Reviewer** (`gemini-4-hydrogen`): Stronger reasoning than Flash with lower quota pressure than Argon/Neon; default for cross-family reviews.
+     - **Mid-Tier Reviewer** (`gemini-4-hydrogen`): Stronger reasoning than Flash with lower quota pressure than Carbon/Neon; default for cross-family reviews.
      - **Fast Utility** (`gemini-3.8-flash`, `z-ai/glm-5.3-flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`): Rapid scans, test scaffolding, and quick checks.
      - Every task row in the plan's Model Allocation Matrix MUST include a `Selection Rationale` column explaining the tier choice.
    - **Playwright Environment Detection Gate**: During planning, check if Playwright is installed in the workspace. If missing, prompt the human user to choose their preferred browser verification path (e.g. install Playwright via `npx playwright install` or designate an alternative browser harness).

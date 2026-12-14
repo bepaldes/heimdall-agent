@@ -16,7 +16,7 @@ describe('Dynamic Model Router & Capability Sync', () => {
   test('infers families for known and newly released GhostCLI models', () => {
     assert.equal(inferModelFamily('claude-sonnet-5-5'), 'anthropic');
     assert.equal(inferModelFamily('claude-fable-5.2'), 'anthropic');
-    assert.equal(inferModelFamily('gemini-4'), 'google');
+    assert.equal(inferModelFamily('gemini-4-carbon'), 'google');
     assert.equal(inferModelFamily('gpt-6-astra'), 'openai');
     assert.equal(inferModelFamily('z-ai/glm-5.3-flash'), 'z-ai');
     assert.equal(inferModelFamily('tencent/Hy4-preview'), 'tencent');
@@ -47,7 +47,7 @@ describe('Dynamic Model Router & Capability Sync', () => {
 
   test('ranks diverse model families per capabilityTier and picks cross-family reviewers', () => {
     const catalog = {
-      google: [{ id: 'gemini-4', displayName: 'Gemini 4', context: '2M', specialization: 'Frontier reasoning' }],
+      google: [{ id: 'gemini-4-carbon', displayName: 'Gemini 4 Carbon', context: '2M', specialization: 'Frontier reasoning' }],
       ghostcli: [
         { id: 'claude-opus-5-5', displayName: 'Claude Opus 5.5', context_window_tokens: 1000000, description: 'Balanced reasoning' },
         { id: 'z-ai/glm-5.3-flash', displayName: 'GLM 5.3 Flash', context_window_tokens: 1000000, description: 'Fast code responses' },

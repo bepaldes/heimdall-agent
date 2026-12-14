@@ -123,4 +123,4 @@
 - Avoid uniform model assignments across all rows; match each task to its tier (`Quota-Limited Flagship`, `Unlimited Workhorse`, `Mid-Tier Reviewer`, or `Fast Utility`).
 - Tasks requiring deep architectural reasoning, type safety, or complex algorithms must use `high` or `xhigh`.
 - Fast scans, boilerplate scaffolding, or rapid audits may use `low` or `medium`.
-- When Gemini 4 Argon or Neon reaches quota cooldown, fallback in order: `Gemini 4 Hydrogen` → `Gemini 3.8 Flash` → GhostCLI unlimited workhorses (`Claude Opus 5.5` / `GPT-6 Astra`).
+- When Gemini 4 Carbon or Neon reaches quota cooldown, fallback in order: `Gemini 4 Hydrogen` → `Gemini 3.8 Flash` → GhostCLI unlimited workhorses (`Claude Opus 5.5` / `GPT-6 Astra`).

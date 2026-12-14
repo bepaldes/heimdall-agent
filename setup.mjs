@@ -151,7 +151,7 @@ async function checkForUpdates() {
     console.log(`${colors.yellow}╭────────────────────────────────────────────────────────────╮
 │  ${colors.bold}Update available:${colors.reset}${colors.yellow} ${currentVersion} → ${colors.green}${colors.bold}${latestVersion}${colors.reset}${colors.yellow}                              │
 │  Run: ${colors.cyan}npm install -g heimdall-agent${colors.reset}${colors.yellow}                         │
-│  Or:  ${colors.cyan}npx heimdall-agent@latest${colors.reset}${colors.yellow}                             │
+│  Or:  ${colors.cyan}npx heimdall-agent@${latestVersion}${colors.reset}${colors.yellow}                             │
 ╰────────────────────────────────────────────────────────────╯${colors.reset}`);
   }
 }

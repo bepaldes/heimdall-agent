@@ -201,7 +201,7 @@ function formatQuotaWindow(label, windowObj, theme, compact, now) {
 function resolveAgyQuotaPair(quotaObj, modelName = '') {
   const lower = String(modelName).toLowerCase();
   const isThirdParty = /claude|opus|sonnet|haiku|gpt|oss|3p/.test(lower);
-  const isArgon = /argon/.test(lower);
+  const isCarbon = /carbon/.test(lower);
 
   const fiveKey = isThirdParty
     ? (quotaObj['3p-5h'] ? '3p-5h' : 'gemini-5h')
@@ -210,8 +210,8 @@ function resolveAgyQuotaPair(quotaObj, modelName = '') {
   let weekKey;
   if (isThirdParty) {
     weekKey = quotaObj['3p-weekly'] ? '3p-weekly' : 'gemini-weekly';
-  } else if (isArgon && quotaObj['gemini-argon-wtu-weekly']) {
-    weekKey = 'gemini-argon-wtu-weekly';
+  } else if (isCarbon && quotaObj['gemini-carbon-wtu-weekly']) {
+    weekKey = 'gemini-carbon-wtu-weekly';
   } else {
     weekKey = quotaObj['gemini-weekly'] ? 'gemini-weekly' : '3p-weekly';
   }

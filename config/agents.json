@@ -164,7 +164,7 @@
       "capabilityTier": "deep_assurance_audit",
       "description": "Performs dynamic differential HTTP probing across unprivileged/admin roles, audits OWASP Top 10 vulnerabilities, and detects insecure default configurations.",
       "vendorPreferences": {
-        "gemini": "gemini-4",
+        "gemini": "gemini-4-carbon",
         "claude": "claude-opus-5-5",
         "codex": "gpt-6-astra",
         "tencent": "tencent/Hy4-preview",
@@ -187,14 +187,14 @@
         "claude-opus-5-5",
         "gpt-6-astra",
         "tencent/Hy4-preview",
-        "gemini-4",
+        "gemini-4-carbon",
         "XiaomiMiMo/MiMo-V2.6-Pro",
         "z-ai/glm-5.3"
       ],
       "crossReviewers": [
         "gpt-6-astra",
         "tencent/Hy4-preview",
-        "gemini-4",
+        "gemini-4-carbon",
         "XiaomiMiMo/MiMo-V2.6-Pro"
       ]
     },
@@ -408,7 +408,7 @@
       "models": [
         "gemini-4-hydrogen"
       ],
-      "rule": "Stronger reasoning than Flash with lower quota pressure than Argon/Neon. Default for cross-family reviews."
+      "rule": "Stronger reasoning than Flash with lower quota pressure than Carbon/Neon. Default for cross-family reviews."
     },
     "fast_utility": {
       "models": [

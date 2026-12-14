@@ -46,6 +46,7 @@
       "resolve": {
         "type": "npm-global",
         "package": "chrome-devtools-mcp",
+        "pinnedVersion": "1.16.0",
         "entrypoint": "out/Default/gen/src/bin/chrome-devtools-mcp.js"
       },
       "config": {

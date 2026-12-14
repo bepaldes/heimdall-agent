@@ -165,6 +165,36 @@ const npmRoot = findNpmGlobalRoot();
 const nodeExe = findNodeExe();
 const od = detectOpenDesign();
 
+// ── Supply-chain guard: enforce pinned versions from template resolve blocks ──
+
+function getInstalledVersion(pkg) {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(path.join(npmRoot, pkg, 'package.json'), 'utf8'));
+    return manifest.version || null;
+  } catch {
+    return null;
+  }
+}
+
+const versionMismatches = [];
+for (const [name, server] of Object.entries(template.mcpServers)) {
+  const resolve = server.resolve || {};
+  if (resolve.type === 'npm-global' && resolve.pinnedVersion) {
+    const installed = getInstalledVersion(resolve.package);
+    if (installed && installed !== resolve.pinnedVersion) {
+      versionMismatches.push({ name, package: resolve.package, expected: resolve.pinnedVersion, installed, disabled: !!server.disabled });
+    }
+  }
+}
+for (const m of versionMismatches) {
+  console.error(`${m.disabled ? '⚠' : '✗'} ${m.name}: installed ${m.package}@${m.installed}, template pins ${m.expected}`);
+}
+const blockingMismatches = versionMismatches.filter(m => !m.disabled);
+if (blockingMismatches.length > 0) {
+  console.error('\nSupply-chain guard: enabled server version mismatch. Install the pinned version (npm install -g <pkg>@<version>) or bump pinnedVersion in config/mcp.template.json.');
+  process.exit(1);
+}
+
 const vars = {
   NODE_EXE: nodeExe,
   CONTEXT7_ENTRYPOINT: resolveEntrypoint(npmRoot, '@upstash/context7-mcp', 'dist/index.js') || '{{CONTEXT7_ENTRYPOINT_UNRESOLVED}}',

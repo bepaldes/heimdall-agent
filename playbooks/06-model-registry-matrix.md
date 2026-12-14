@@ -52,7 +52,7 @@ Accessed natively via Google Antigravity / `agy` CLI (never through GhostCLI):
 | :--- | :--- | :--- | :--- |
 | **Gemini 4 Neon** | `gemini-4-neon-{effort}` (e.g. `gemini-4-neon-high`) | `low`, `medium`, `high`, `xhigh` | **Quota-Limited Flagship**. High-end Gemini 4 model; reserve for specialized architecture and critical reasoning tasks. |
 | **Gemini 4 Carbon** | `gemini-4-carbon-{effort}` (e.g. `gemini-4-carbon-high`) | `low`, `medium`, `high` | **Quota-Limited Flagship**. High-end Gemini 4 frontier reasoning; reserve for specialized high-stakes tasks. Subject to quota cooldowns. |
-| **Gemini 4 Hydrogen** | `gemini-4-hydrogen-{effort}` (e.g. `gemini-4-hydrogen-xhigh`) | `low`, `medium`, `high`, `xhigh` | **Mid-Tier Reviewer & Balanced Workhorse**. Stronger reasoning than Flash with lower quota pressure than Argon/Neon; default for cross-family review. |
+| **Gemini 4 Hydrogen** | `gemini-4-hydrogen-{effort}` (e.g. `gemini-4-hydrogen-xhigh`) | `low`, `medium`, `high`, `xhigh` | **Mid-Tier Reviewer & Balanced Workhorse**. Stronger reasoning than Flash with lower quota pressure than Carbon/Neon; default for cross-family review. |
 | **Orchestrator (Argon)** | N/A (model dropdown option in Antigravity) | Auto-managed | Dynamic mode that splits tasks between Carbon (planning/review) and Hydrogen (implementation) within one session. |
 | **Gemini 3.8 Flash** | `gemini-3.8-flash-{effort}` (e.g. `gemini-3.8-flash-high`) | `low`, `medium`, `high` | **Fast Utility**. Rapid scans, boilerplate scaffolding, and quick verification. Lower reasoning depth than Hydrogen. |
 
@@ -93,7 +93,7 @@ Gemini models (`gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-
   - **Mid-Tier Reviewer** (`gemini-4-hydrogen`): Stronger reasoning than Flash; default for cross-family reviews and balanced tasks.
   - **Fast Utility** (`gemini-3.8-flash`, `z-ai/glm-5.3-flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`): Rapid scans, scaffolding, and quick utility checks.
 - **Effort Constraint Rule**: Each task in a plan must explicitly declare a registered model, an allowed effort level, and a Selection Rationale.
-- **Quota Fallback Rule**: When Gemini 4 Argon or Neon reaches quota cooldown, fallback in order: `Gemini 4 Hydrogen` → `Gemini 3.8 Flash` → GhostCLI unlimited workhorses (`Claude Opus 5.5` / `GPT-6 Astra`).
+- **Quota Fallback Rule**: When Gemini 4 Carbon or Neon reaches quota cooldown, fallback in order: `Gemini 4 Hydrogen` → `Gemini 3.8 Flash` → GhostCLI unlimited workhorses (`Claude Opus 5.5` / `GPT-6 Astra`).
 - **Headless Execution Limitation**: The `agy` CLI requires a TTY for all execution modes including `--print`. Non-interactive/headless invocations from scripts, CI, or piped environments will hang indefinitely. Use Herdr split/tab/window modes instead, or run `agy` interactively.
 
 ---

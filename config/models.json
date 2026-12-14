@@ -64,20 +64,6 @@
         "high",
         "xhigh"
       ]
-    },
-    {
-      "id": "gemini-4",
-      "displayName": "Gemini 4 (Argon)",
-      "family": "google",
-      "specialization": "Next-generation flagship Gemini reasoning, complex multi-file architecture, deep cross-workspace synthesis.",
-      "context": "1M / 2M",
-      "context_window_tokens": 2097152,
-      "effort": [
-        "low",
-        "medium",
-        "high",
-        "xhigh"
-      ]
     }
   ],
   "custom_proxies": [
