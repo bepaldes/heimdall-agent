@@ -12,7 +12,6 @@ Dispatch a code reviewer subagent to catch issues before they cascade. The revie
 ## When to Request Review
 
 **Mandatory:**
-- After each task in subagent-driven development
 - After completing major feature
 - Before merge to main
 
@@ -20,6 +19,8 @@ Dispatch a code reviewer subagent to catch issues before they cascade. The revie
 - When stuck (fresh perspective)
 - Before refactoring (baseline check)
 - After fixing complex bug
+
+**Executing a plan?** `superpowers:subagent-driven-development` reviews each task with its own task reviewer, and both it and `superpowers:executing-plans` end with one whole-branch review using [code-reviewer.md](code-reviewer.md). Follow their review steps; do not add a separate review after each task.
 
 ## How to Request
 

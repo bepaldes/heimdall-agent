@@ -337,7 +337,7 @@
       "category": "Anti-Slop & Token Efficiency",
       "description": "\"Anti Slop: Rules for AI Coding Agents. The core filter. Load always to stop generic AI slop.\"",
       "upstream": "https://github.com/miqdadbadjuber/anti-slop",
-      "sourceRevision": "f07c572",
+      "sourceRevision": "823aa67",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -346,7 +346,7 @@
       "category": "Anti-Slop & Token Efficiency",
       "description": "\"Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code.\"",
       "upstream": "https://github.com/miqdadbadjuber/anti-slop",
-      "sourceRevision": "f07c572",
+      "sourceRevision": "823aa67",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -355,16 +355,16 @@
       "category": "Anti-Slop & Token Efficiency",
       "description": "\"Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core.\"",
       "upstream": "https://github.com/miqdadbadjuber/anti-slop",
-      "sourceRevision": "f07c572",
+      "sourceRevision": "823aa67",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
-      "integrationMode": "mirror"
+      "integrationMode": "adapted"
     },
     "antislop-human": {
       "name": "antislop-human",
       "category": "Anti-Slop & Token Efficiency",
       "description": "\"Human and accessibility skill for antislop. Contrast, keyboard, focus, and states for real people. Includes the contrast checker.\"",
       "upstream": "https://github.com/miqdadbadjuber/anti-slop",
-      "sourceRevision": "f07c572",
+      "sourceRevision": "823aa67",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -373,7 +373,7 @@
       "category": "Anti-Slop & Token Efficiency",
       "description": "\"Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core.\"",
       "upstream": "https://github.com/miqdadbadjuber/anti-slop",
-      "sourceRevision": "f07c572",
+      "sourceRevision": "823aa67",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -382,7 +382,7 @@
       "category": "Anti-Slop & Token Efficiency",
       "description": "\"UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion. Load with the core.\"",
       "upstream": "https://github.com/miqdadbadjuber/anti-slop",
-      "sourceRevision": "f07c572",
+      "sourceRevision": "823aa67",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -391,7 +391,7 @@
       "category": "Planning & Verification",
       "description": "\"You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.\"",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -436,7 +436,7 @@
       "category": "Security & Probing",
       "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
       "upstream": "https://github.com/cloudflare/security-audit-skill",
-      "sourceRevision": "c1c8a8c",
+      "sourceRevision": "8304034",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -445,7 +445,7 @@
       "category": "Multi-Agent & Review",
       "description": "Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -454,7 +454,7 @@
       "category": "Multi-Agent & Review",
       "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -463,7 +463,7 @@
       "category": "Planning & Verification",
       "description": "Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -472,7 +472,7 @@
       "category": "Planning & Verification",
       "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -553,7 +553,7 @@
       "category": "Code Quality & YAGNI Restraint",
       "description": "Forces AI coding agents to think like a pragmatic, lazy senior developer. Enforces the Decision Ladder: YAGNI checks, codebase reuse, standard library first, native platform features, and zero premature abstractions while strictly preserving security and error handling.",
       "upstream": "https://github.com/DietrichGebert/ponytail",
-      "sourceRevision": "96608e0",
+      "sourceRevision": "c018488",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "adapted"
     },
@@ -580,7 +580,7 @@
       "category": "Multi-Agent & Review",
       "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -598,9 +598,9 @@
       "category": "Multi-Agent & Review",
       "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
-      "integrationMode": "mirror"
+      "integrationMode": "adapted"
     },
     "security-audit-sweep": {
       "name": "security-audit-sweep",
@@ -661,7 +661,7 @@
       "category": "Security & Probing",
       "description": "Autonomous AI penetration testing and dynamic HTTP differential probing methodology (based on usestrix/strix). Never trust code comments alone; verify every mounted route, static asset prefix, reverse-proxy rule, and Host-header boundary with concrete Proof-of-Concept (PoC) HTTP probes across Anonymous, Unprivileged, Cross-Tenant/Venue, and Authorized principals.",
       "upstream": "https://github.com/usestrix/strix",
-      "sourceRevision": "1152d53",
+      "sourceRevision": "394a652",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -670,7 +670,7 @@
       "category": "Multi-Agent & Review",
       "description": "Use when executing implementation plans with independent tasks in the current session",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -679,9 +679,9 @@
       "category": "Planning & Verification",
       "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
-      "integrationMode": "mirror"
+      "integrationMode": "adapted"
     },
     "taste-skill": {
       "name": "taste-skill",
@@ -697,9 +697,9 @@
       "category": "Planning & Verification",
       "description": "Use when implementing any feature or bugfix, before writing implementation code",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
-      "integrationMode": "mirror"
+      "integrationMode": "adapted"
     },
     "trailofbits-audit-context": {
       "name": "trailofbits-audit-context",
@@ -733,7 +733,7 @@
       "category": "Planning & Verification",
       "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -742,7 +742,7 @@
       "category": "Multi-Agent & Review",
       "description": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -751,7 +751,7 @@
       "category": "Planning & Verification",
       "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -760,7 +760,7 @@
       "category": "Planning & Verification",
       "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "adapted"
     },
@@ -769,9 +769,9 @@
       "category": "Multi-Agent & Review",
       "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
       "upstream": "https://github.com/obra/superpowers",
-      "sourceRevision": "22f0b46",
+      "sourceRevision": "522986d",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
-      "integrationMode": "mirror"
+      "integrationMode": "adapted"
     },
     "codex-collaborator": {
       "name": "codex-collaborator",
@@ -859,7 +859,7 @@
       "category": "Architecture & Design",
       "description": "Shared vocabulary for designing deep modules. Use when designing interfaces, finding deepening opportunities, deciding where a seam goes, and making code more testable.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "bbadaa6",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -868,7 +868,7 @@
       "category": "Architecture & Design",
       "description": "Build and sharpen a project domain model. Use when discussing codebase terminology, writing or editing GLOSSARY.md, or recording ADRs.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "bbadaa6",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -877,7 +877,7 @@
       "category": "Architecture & Design",
       "description": "Scan a codebase for deepening opportunities, detect coupling and cycles, present visual HTML reports, and systematically refactor modules.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "bbadaa6",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -886,7 +886,7 @@
       "category": "Planning & Verification",
       "description": "Turn conversation and requirements into a formal specification with invariants, user journeys, and error handling matrices.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "bbadaa6",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -895,7 +895,7 @@
       "category": "Planning & Verification",
       "description": "Break a specification into atomic, dependency-ordered tracer-bullet task tickets formatted for subagent task queues.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "bbadaa6",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -904,7 +904,7 @@
       "category": "Planning & Verification",
       "description": "Map complex feature frontiers across large codebases, tracking settled decisions, active frontier tickets, and unexplored fog.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "bbadaa6",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -913,7 +913,7 @@
       "category": "Planning & Verification",
       "description": "Relentlessly interview the user using the Design Tree Frontier, autonomous fact-finding, and Yes-to-Approve format before implementation.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "bbadaa6",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -922,7 +922,7 @@
       "category": "Collaboration & Process",
       "description": "Compact session context into pointer-first handoff documents in temp directory with mandatory Suggested Skills contracts to prevent drift.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "bbadaa6",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "adapted"
     },
@@ -931,7 +931,7 @@
       "category": "Collaboration & Process",
       "description": "Write visual, high-signal Pull Request bodies with diagram/diff summaries, before-and-after evidence, and one-way/two-way merge danger assessments.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "main",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -940,7 +940,7 @@
       "category": "Collaboration & Process",
       "description": "Move GitHub issues and external PRs through a triage state machine, verify reproductions, check redundancy, and author durable agent-ready briefs.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "main",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "adapted"
     },
@@ -949,7 +949,7 @@
       "category": "Infrastructure & Setup",
       "description": "Generate an interactive bash wizard that walks a human stage-by-stage through manual credential, dashboard, CI secret, and cutover procedures.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "main",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -958,7 +958,7 @@
       "category": "Design & Architecture",
       "description": "Build fast throwaway logic or UI prototypes to validate a state model or interface before committing to production code.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "main",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -967,7 +967,7 @@
       "category": "Collaboration & Process",
       "description": "Turn an open decision you cannot answer alone into a structured async Markdown discovery questionnaire for stakeholders.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "main",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -976,7 +976,7 @@
       "category": "Design & Architecture",
       "description": "Wire dependency-cruiser into TypeScript repos so packages enforce deep-module entry points, hide internals in subfolders, and block circular dependencies.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "main",
+      "sourceRevision": "4cf254e",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -985,7 +985,7 @@
       "category": "Frontend & Web Platform",
       "description": "Search and retrieve Google Chrome Modern Web Guidance (Baseline-safe native HTML/CSS/JS APIs, Core Web Vitals, accessibility, and legacy-scan modernization).",
       "upstream": "https://github.com/GoogleChrome/modern-web-guidance",
-      "sourceRevision": "2b4aa13",
+      "sourceRevision": "f86bda7",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "adapted"
     },
