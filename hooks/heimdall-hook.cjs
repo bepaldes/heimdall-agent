@@ -569,7 +569,7 @@ async function main() {
     }
 
     case 'user-prompt': {
-      process.stdout.write('[Heimdall Communication Doctrine] Lead with BLUF (conclusion in first 1-2 sentences). Use ASD-STE100 for procedural steps: active imperative verb first, <=20 words/step, zero banned words (ensure, properly, appropriately, gracefully, as needed, etc.).\n');
+      process.stdout.write('[Heimdall Communication Doctrine] Lead with BLUF (conclusion in first 1-2 sentences). Use ASD-STE100 for procedural steps: active imperative verb first, <=20 words/step, zero banned words (ensure, properly, appropriately, gracefully, as needed, etc.). Apply antislop-copywriting to all written text (READMEs, docs, plans, HTML, UI, translations): zero em dashes, zero AI buzzwords, zero unsourced stats, plain human phrasing.\n');
       const promptText = String(payload.prompt || payload.user_prompt || toolInput.prompt || '');
       const isPlanCommand = /(^|\s)\/(plan|orchestrate|grill-me)\b/i.test(promptText);
       const isNaturalPlan = /\b(make|create|write|build|draft)\s+(a|an|the)?\s*(implementation\s+)?plan\b|\bplan\s+(format|template)\b/i.test(promptText);

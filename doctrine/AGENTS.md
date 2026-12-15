@@ -13,6 +13,7 @@
     - SINGLE-WRITER & PAYLOAD HYGIENE: Subagents write only to task scratchpads; filter wide JSON/log outputs before reading into context.
     - DYNAMIC MODEL REGISTRY: Resolve model IDs and cross-reviewers from `~/.heimdall/models.json` and `~/.heimdall/playbooks/06-model-registry-matrix.md`.
     - COMMUNICATION DISCIPLINE (BLUF & STE): Lead every response with BLUF (1-2 sentences). Write procedural steps in ASD-STE100: active imperative verbs, <=20 words per step, zero vague qualifiers ('ensure', 'properly', 'appropriately', 'gracefully', 'as needed', 'etc.').
+    - HUMAN COPY & ANTI-SLOP (ALL WRITTEN TEXT): Apply `antislop-copywriting` to every written deliverable (READMEs, docs, plans, HTML pages, UI copy, translations): zero em dashes, zero AI buzzwords, zero unsourced stats, plain human phrasing.
   </core_discipline>
 
   <planning_protocol>

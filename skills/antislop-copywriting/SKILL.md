@@ -1,6 +1,6 @@
 ---
 name: antislop-copywriting
-description: "Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core."
+description: "Copy and text skill for antislop. Use when writing or editing ANY human-readable text: READMEs, docs, plans, HTML pages, UI copy, translations, headlines, CTAs, and prose. Load with the core."
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---
 # antislop-copywriting
