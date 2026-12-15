@@ -345,110 +345,110 @@ O Heimdall organiza todas as **68 skills modulares** em **7 Domínios de Uso** a
 <details open>
 <summary><b>1. Onboarding, Descoberta e Planejamento (11 módulos)</b></summary>
 
-- `onboard`: Faz uma entrevista rápida por projeto para salvar stack, comandos de teste/build e deploy em `.heimdall/workspace.md`.
-- `scaffold-docs`: Gera a documentação base de 14 arquivos do projeto mais `AGENTS.md` e `CLAUDE.md` a partir do `/onboard`.
-- `wayfinder`: Mapeia estrutura, pontos de entrada e fronteiras de dependência do repositório antes de editar.
-- `brainstorming`: Levanta premissas escondidas e compara opções antes de fechar o design.
-- `grill-me`: Entrevista interativa de requisitos que resolve trade-offs antes de escrever código.
-- `to-questionnaire`: Transforma decisões que dependem de terceiros em questionários assíncronos em Markdown.
-- `to-spec`: Transforma a conversa em uma spec formal com histórias de usuário, *seams* e estratégia de testes.
-- `to-tickets`: Divide a spec em tickets ordenados e autocontidos para implementação.
-- `writing-plans`: Quebra o trabalho em tarefas pequenas com critérios claros de conclusão.
-- `prototype`: Cria protótipos descartáveis rápidos (HTML único ou rota mínima) para testar uma ideia antes do código final.
-- `wizard`: Gera scripts bash interativos para tarefas manuais (chaves de API, dashboards, segredos de CI, cutovers).
+- [`onboard`](skills/onboard/SKILL.md): Faz uma entrevista rápida por projeto para salvar stack, comandos de teste/build e deploy em `.heimdall/workspace.md`.
+- [`scaffold-docs`](skills/scaffold-docs/SKILL.md): Gera a documentação base de 14 arquivos do projeto mais `AGENTS.md` e `CLAUDE.md` a partir do `/onboard`.
+- [`wayfinder`](skills/wayfinder/SKILL.md): Mapeia estrutura, pontos de entrada e fronteiras de dependência do repositório antes de editar.
+- [`brainstorming`](skills/brainstorming/SKILL.md): Levanta premissas escondidas e compara opções antes de fechar o design.
+- [`grill-me`](skills/grill-me/SKILL.md): Entrevista interativa de requisitos que resolve trade-offs antes de escrever código.
+- [`to-questionnaire`](skills/to-questionnaire/SKILL.md): Transforma decisões que dependem de terceiros em questionários assíncronos em Markdown.
+- [`to-spec`](skills/to-spec/SKILL.md): Transforma a conversa em uma spec formal com histórias de usuário, *seams* e estratégia de testes.
+- [`to-tickets`](skills/to-tickets/SKILL.md): Divide a spec em tickets ordenados e autocontidos para implementação.
+- [`writing-plans`](skills/writing-plans/SKILL.md): Quebra o trabalho em tarefas pequenas com critérios claros de conclusão.
+- [`prototype`](skills/prototype/SKILL.md): Cria protótipos descartáveis rápidos (HTML único ou rota mínima) para testar uma ideia antes do código final.
+- [`wizard`](skills/wizard/SKILL.md): Gera scripts bash interativos para tarefas manuais (chaves de API, dashboards, segredos de CI, cutovers).
 
 </details>
 
 <details>
 <summary><b>2. Arquitetura, Qualidade de Código e Restrição (10 módulos)</b></summary>
 
-- `domain-modeling`: Modelagem de domínio, manutenção de `GLOSSARY.md` e ADRs.
-- `codebase-design`: Vocabulário comum para módulos profundos, interfaces, *seams*, adaptadores e localidade.
-- `improve-codebase-architecture`: Encontra módulos rasos para aprofundar e gera relatórios visuais em HTML.
-- `setup-ts-deep-modules`: Configura `dependency-cruiser` em projetos TypeScript para exigir imports apenas pelos entry points e bloquear ciclos.
-- `postgres-best-practices`: Guia da Supabase para schemas PostgreSQL, índices, connection pooling e políticas RLS.
-- `clean-code` (`ub-mode`): Práticas de Clean Code do Uncle Bob com TDD e limites claros de complexidade.
-- `karpathy-guidelines`: Código mínimo, sem opções especulativas, deixando claro o que foi assumido e sem mexer no que não foi pedido.
-- `ponytail`: Ordem prática de decisão: YAGNI, reuso no próprio repo, biblioteca padrão e recursos nativos antes de instalar dependências.
-- `pstack-discipline`: Quatro regras práticas: provar que funciona, corrigir a causa raiz, testar comportamento (não internos) e subtrair antes de adicionar.
-- `project-hygiene`: Acha código morto, exports sem uso, dependências circulares e caches velhos.
+- [`domain-modeling`](skills/domain-modeling/SKILL.md): Modelagem de domínio, manutenção de `GLOSSARY.md` e ADRs.
+- [`codebase-design`](skills/codebase-design/SKILL.md): Vocabulário comum para módulos profundos, interfaces, *seams*, adaptadores e localidade.
+- [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md): Encontra módulos rasos para aprofundar e gera relatórios visuais em HTML.
+- [`setup-ts-deep-modules`](skills/setup-ts-deep-modules/SKILL.md): Configura `dependency-cruiser` em projetos TypeScript para exigir imports apenas pelos entry points e bloquear ciclos.
+- [`postgres-best-practices`](skills/postgres-best-practices/SKILL.md): Guia da Supabase para schemas PostgreSQL, índices, connection pooling e políticas RLS.
+- [`clean-code`](skills/clean-code/SKILL.md) (`ub-mode`): Práticas de Clean Code do Uncle Bob com TDD e limites claros de complexidade.
+- [`karpathy-guidelines`](skills/karpathy-guidelines/SKILL.md): Código mínimo, sem opções especulativas, deixando claro o que foi assumido e sem mexer no que não foi pedido.
+- [`ponytail`](skills/ponytail/SKILL.md): Ordem prática de decisão: YAGNI, reuso no próprio repo, biblioteca padrão e recursos nativos antes de instalar dependências.
+- [`pstack-discipline`](skills/pstack-discipline/SKILL.md): Quatro regras práticas: provar que funciona, corrigir a causa raiz, testar comportamento (não internos) e subtrair antes de adicionar.
+- [`project-hygiene`](skills/project-hygiene/SKILL.md): Acha código morto, exports sem uso, dependências circulares e caches velhos.
 
 </details>
 
 <details>
 <summary><b>3. Execução, Testes e Entrega (9 módulos)</b></summary>
 
-- `executing-plans`: Executa o plano passo a passo e para se algum comando der resultado inesperado.
-- `subagent-driven-development`: Divide tarefas grandes entre subagentes isolados com escopo fechado.
-- `dispatching-parallel-agents`: Roda subagentes independentes em paralelo em branches separadas.
-- `using-git-worktrees`: Isola trabalho paralelo em worktrees sem sujar a árvore principal.
-- `test-driven-development`: Exige teste falhando antes do código, testes na interface pública e proteção contra testes acoplados ou tautológicos.
-- `systematic-debugging`: Monta um loop rápido de reprodução, lista 3 a 5 hipóteses falsificáveis, marca logs temporários e limpa tudo ao final.
-- `verification-before-completion`: Exige testes passando e checagem real antes de dar a tarefa por encerrada.
-- `finishing-a-development-branch`: Revisa branch, testes e documentação antes do merge.
-- `pr`: Escreve descrições visuais de PR com diagramas ou diffs, evidência Antes/Depois e risco de merge.
+- [`executing-plans`](skills/executing-plans/SKILL.md): Executa o plano passo a passo e para se algum comando der resultado inesperado.
+- [`subagent-driven-development`](skills/subagent-driven-development/SKILL.md): Divide tarefas grandes entre subagentes isolados com escopo fechado.
+- [`dispatching-parallel-agents`](skills/dispatching-parallel-agents/SKILL.md): Roda subagentes independentes em paralelo em branches separadas.
+- [`using-git-worktrees`](skills/using-git-worktrees/SKILL.md): Isola trabalho paralelo em worktrees sem sujar a árvore principal.
+- [`test-driven-development`](skills/test-driven-development/SKILL.md): Exige teste falhando antes do código, testes na interface pública e proteção contra testes acoplados ou tautológicos.
+- [`systematic-debugging`](skills/systematic-debugging/SKILL.md): Monta um loop rápido de reprodução, lista 3 a 5 hipóteses falsificáveis, marca logs temporários e limpa tudo ao final.
+- [`verification-before-completion`](skills/verification-before-completion/SKILL.md): Exige testes passando e checagem real antes de dar a tarefa por encerrada.
+- [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md): Revisa branch, testes e documentação antes do merge.
+- [`pr`](skills/pr/SKILL.md): Escreve descrições visuais de PR com diagramas ou diffs, evidência Antes/Depois e risco de merge.
 
 </details>
 
 <details>
 <summary><b>4. Frontend, UI/UX e Acessibilidade (5 módulos)</b></summary>
 
-- `impeccable`: Skill principal de design de frontend, direção visual (`/typeset`, `/layout`, `/colorize`, `/distill`, `/bolder`, `/quieter`), extração de `DESIGN.md` e revisão pré-entrega (`/critique`, `/audit`, `/polish`, `/harden`).
-- `ui-ux-pro-max`: Base local pesquisável de sistemas de design (paletas, fontes, gráficos, diretrizes UX e 23 stacks) para semear `DESIGN.md` em projetos novos.
-- `modern-web-guidance`: Pacote do Google Chrome para APIs web Baseline, Core Web Vitals e modernização de frontend.
-- `antislop-human`: Garante contraste WCAG, navegação por teclado, foco visível e HTML semântico.
-- `antislop-layoutmobile`: Evita scroll horizontal, texto cortado e botões pequenos demais no celular.
+- [`impeccable`](skills/impeccable/SKILL.md): Skill principal de design de frontend, direção visual (`/typeset`, `/layout`, `/colorize`, `/distill`, `/bolder`, `/quieter`), extração de `DESIGN.md` e revisão pré-entrega (`/critique`, `/audit`, `/polish`, `/harden`).
+- [`ui-ux-pro-max`](skills/ui-ux-pro-max/SKILL.md): Base local pesquisável de sistemas de design (paletas, fontes, gráficos, diretrizes UX e 23 stacks) para semear `DESIGN.md` em projetos novos.
+- [`modern-web-guidance`](skills/modern-web-guidance/SKILL.md): Pacote do Google Chrome para APIs web Baseline, Core Web Vitals e modernização de frontend.
+- [`antislop-human`](skills/antislop-human/SKILL.md): Garante contraste WCAG, navegação por teclado, foco visível e HTML semântico.
+- [`antislop-layoutmobile`](skills/antislop-layoutmobile/SKILL.md): Evita scroll horizontal, texto cortado e botões pequenos demais no celular.
 
 </details>
 
 <details>
 <summary><b>5. Revisão, Qualidade e Comunicação (11 módulos)</b></summary>
 
-- `requesting-code-review`: Prepara o diff (incluindo arquivos untracked) e separa o review nos eixos Standards e Spec.
-- `receiving-code-review`: Avalia comentários de review com objetividade e verifica cada ajuste.
-- `council`: Roda 3 personas do Heimdall em paralelo sobre uma proposta ou PR e resume onde concordam e onde divergem.
-- `thermo`: Revisão de manutenibilidade focada em cortar camadas inúteis, achatar `if/else` aninhados e manter módulos saudáveis.
-- `triage`: Organiza issues e PRs externos no GitHub, reproduz bugs e escreve briefs prontos para agentes.
-- `antislop`: Filtro principal contra layouts genéricos de IA, efeitos sem propósito e números inventados.
-- `antislop-code`: Remove comentários óbvios, código morto e abstrações especulativas.
-- `antislop-copywriting`: Corta travessões, chavões de IA, enrolação e números sem fonte em textos e READMEs.
-- `communication-doctrine`: Respostas com conclusão no início (BLUF) e passos curtos no imperativo sem termos vagos.
-- `caveman`: Corta enrolação na conversa mantendo código, comandos e diffs completos.
-- `output-skill`: Evita saídas cortadas com `...` ou blocos de código incompletos.
+- [`requesting-code-review`](skills/requesting-code-review/SKILL.md): Prepara o diff (incluindo arquivos untracked) e separa o review nos eixos Standards e Spec.
+- [`receiving-code-review`](skills/receiving-code-review/SKILL.md): Avalia comentários de review com objetividade e verifica cada ajuste.
+- [`council`](skills/council/SKILL.md): Roda 3 personas do Heimdall em paralelo sobre uma proposta ou PR e resume onde concordam e onde divergem.
+- [`thermo`](skills/thermo/SKILL.md): Revisão de manutenibilidade focada em cortar camadas inúteis, achatar `if/else` aninhados e manter módulos saudáveis.
+- [`triage`](skills/triage/SKILL.md): Organiza issues e PRs externos no GitHub, reproduz bugs e escreve briefs prontos para agentes.
+- [`antislop`](skills/antislop/SKILL.md): Filtro principal contra layouts genéricos de IA, efeitos sem propósito e números inventados.
+- [`antislop-code`](skills/antislop-code/SKILL.md): Remove comentários óbvios, código morto e abstrações especulativas.
+- [`antislop-copywriting`](skills/antislop-copywriting/SKILL.md): Corta travessões, chavões de IA, enrolação e números sem fonte em textos e READMEs.
+- [`communication-doctrine`](skills/communication-doctrine/SKILL.md): Respostas com conclusão no início (BLUF) e passos curtos no imperativo sem termos vagos.
+- [`caveman`](skills/caveman/SKILL.md): Corta enrolação na conversa mantendo código, comandos e diffs completos.
+- [`output-skill`](skills/output-skill/SKILL.md): Evita saídas cortadas com `...` ou blocos de código incompletos.
 
 </details>
 
 <details>
 <summary><b>6. Segurança e Auditoria AppSec (10 módulos)</b></summary>
 
-- `owasp-security`: Checagens baseadas no OWASP Top 10:2025, ASVS 5.0, LLM Top 10 e riscos em agentes.
-- `threat-modeling`: Modelagem STRIDE, mapa de fronteiras de confiança e checagem de mitigações em APIs e infra.
-- `security-audit-sweep`: Auditoria em 4 etapas cobrindo rotas, permissões IAM, dependências e vazamento de segredos.
-- `strix-security`: Testa endpoints HTTP com perfis anônimo, comum e admin para achar falhas de autorização.
-- `cloudflare-security-audit`: Revisa regras de borda, WAF e CORS na Cloudflare.
-- `trailofbits-audit-context`: Mapeia premissas de segurança, invariantes e dependências críticas.
-- `trailofbits-insecure-defaults`: Encontra configurações *fail-open* e permissões abertas demais.
-- `trailofbits-triage-brocards`: Avalia relatos de vulnerabilidade com 7 critérios objetivos.
-- `agentshield`: Scanner local de configurações de agentes, hooks, permissões, servidores MCP e `SKILL.md` (segredos, tool poisoning, taint flows, persistência).
-- `agent-security-hardening`: Reforça fronteiras de confiança (`origem -> parser -> validador -> efeito colateral`) em runtimes próprios de agentes e gateways MCP.
+- [`owasp-security`](skills/owasp-security/SKILL.md): Checagens baseadas no OWASP Top 10:2025, ASVS 5.0, LLM Top 10 e riscos em agentes.
+- [`threat-modeling`](skills/threat-modeling/SKILL.md): Modelagem STRIDE, mapa de fronteiras de confiança e checagem de mitigações em APIs e infra.
+- [`security-audit-sweep`](skills/security-audit-sweep/SKILL.md): Auditoria em 4 etapas cobrindo rotas, permissões IAM, dependências e vazamento de segredos.
+- [`strix-security`](skills/strix-security/SKILL.md): Testa endpoints HTTP com perfis anônimo, comum e admin para achar falhas de autorização.
+- [`cloudflare-security-audit`](skills/cloudflare-security-audit/SKILL.md): Revisa regras de borda, WAF e CORS na Cloudflare.
+- [`trailofbits-audit-context`](skills/trailofbits-audit-context/SKILL.md): Mapeia premissas de segurança, invariantes e dependências críticas.
+- [`trailofbits-insecure-defaults`](skills/trailofbits-insecure-defaults/SKILL.md): Encontra configurações *fail-open* e permissões abertas demais.
+- [`trailofbits-triage-brocards`](skills/trailofbits-triage-brocards/SKILL.md): Avalia relatos de vulnerabilidade com 7 critérios objetivos.
+- [`agentshield`](skills/agentshield/SKILL.md): Scanner local de configurações de agentes, hooks, permissões, servidores MCP e `SKILL.md` (segredos, tool poisoning, taint flows, persistência).
+- [`agent-security-hardening`](skills/agent-security-hardening/SKILL.md): Reforça fronteiras de confiança (`origem -> parser -> validador -> efeito colateral`) em runtimes próprios de agentes e gateways MCP.
 
 </details>
 
 <details>
 <summary><b>7. Multi-Agente, MCP e Operação de Skills (12 módulos)</b></summary>
 
-- `herdr`: Controla painéis, abas, workspaces e agentes persistentes no Herdr (`herdr` CLI e `herdr-app`).
-- `handoff`: Escreve um resumo curto de passagem de bastão para uma nova sessão continuar sem perder contexto.
-- `ruminate`: Minera históricos do Claude e Gemini mais telemetria de hooks para achar correções repetidas, instintos por repositório e guardrails desligados.
-- `progressive-disclosure`: Carrega instruções de skills sob demanda em vez de jogar tudo no prompt inicial e evita abrir subagentes à toa.
-- `using-superpowers`: Coordena fluxos multiagente em tarefas maiores.
-- `diagnosing-superpowers`: Diagnostica problemas de carregamento de skills e setup de harnesses.
-- `writing-skills`: Cria e testa skills com escrita direta, palavras-âncora e remoção de instruções inúteis.
-- `skill-stocktake`: Auditoria determinística de frontmatter, nomes duplicados, drift de catálogo, colisões de gatilho e duplicação com `AGENTS.md` via `heimdall stocktake`.
-- `upstream-skill-sync`: Audita repositórios upstream em `config/skills.json` e separa atualizações em 1:1 Seguro, Merge Seletivo ou Rejeitar.
-- `mcp-engineering`: Regras de JSON-RPC 2.0, validação de schemas e transporte stdio/SSE para servidores MCP.
-- `mcp-sync`: Resolve `config/mcp.template.json` para caminhos locais e sincroniza nos harnesses instalados.
-- `mcp-cleanup`: Encerra processos MCP órfãos de sessões encerradas à força.
+- [`herdr`](skills/herdr/SKILL.md): Controla painéis, abas, workspaces e agentes persistentes no Herdr (`herdr` CLI e `herdr-app`).
+- [`handoff`](skills/handoff/SKILL.md): Escreve um resumo curto de passagem de bastão para uma nova sessão continuar sem perder contexto.
+- [`ruminate`](skills/ruminate/SKILL.md): Minera históricos do Claude e Gemini mais telemetria de hooks para achar correções repetidas, instintos por repositório e guardrails desligados.
+- [`progressive-disclosure`](skills/progressive-disclosure/SKILL.md): Carrega instruções de skills sob demanda em vez de jogar tudo no prompt inicial e evita abrir subagentes à toa.
+- [`using-superpowers`](skills/using-superpowers/SKILL.md): Coordena fluxos multiagente em tarefas maiores.
+- [`diagnosing-superpowers`](skills/diagnosing-superpowers/SKILL.md): Diagnostica problemas de carregamento de skills e setup de harnesses.
+- [`writing-skills`](skills/writing-skills/SKILL.md): Cria e testa skills com escrita direta, palavras-âncora e remoção de instruções inúteis.
+- [`skill-stocktake`](skills/skill-stocktake/SKILL.md): Auditoria determinística de frontmatter, nomes duplicados, drift de catálogo, colisões de gatilho e duplicação com `AGENTS.md` via `heimdall stocktake`.
+- [`upstream-skill-sync`](skills/upstream-skill-sync/SKILL.md): Audita repositórios upstream em `config/skills.json` e separa atualizações em 1:1 Seguro, Merge Seletivo ou Rejeitar.
+- [`mcp-engineering`](skills/mcp-engineering/SKILL.md): Regras de JSON-RPC 2.0, validação de schemas e transporte stdio/SSE para servidores MCP.
+- [`mcp-sync`](skills/mcp-sync/SKILL.md): Resolve `config/mcp.template.json` para caminhos locais e sincroniza nos harnesses instalados.
+- [`mcp-cleanup`](skills/mcp-cleanup/SKILL.md): Encerra processos MCP órfãos de sessões encerradas à força.
 
 </details>
 
