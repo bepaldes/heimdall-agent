@@ -23,15 +23,20 @@ Dispatch a code reviewer subagent to catch issues before they cascade. The revie
 
 ## How to Request
 
-**1. Get git SHAs:**
+**1. Get git SHAs & untracked files:**
 ```bash
 BASE_SHA=$(git rev-parse HEAD~1)  # or: git merge-base origin/main HEAD
 HEAD_SHA=$(git rev-parse HEAD)
+git ls-files --others --exclude-standard  # include untracked files in scope
 ```
+Confirm `BASE_SHA` resolves and the diff is non-empty before dispatching reviewers.
 
-**2. Dispatch code reviewer subagent:**
+**2. Dispatch code reviewer subagent (Two-Axis Split for Spec-Driven Changes):**
 
-Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md)
+Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md). For multi-file or spec-driven changes, split into **two parallel reviewers** and report their findings under separate `## Standards` and `## Spec` headings without merging or reranking:
+- **Standards axis**: Repo coding standards (`REVIEW.md`, `CODING_STANDARDS.md`) + design smells (skip linter-enforced checks).
+- **Spec axis**: Missing requirements, scope creep, and wrong behavior — quoting exact spec lines.
+Keeping axes separate ensures clean code that built the wrong thing never masks a spec failure (and vice-versa).
 
 **Placeholders:**
 - `{DESCRIPTION}` - Brief summary of what you built

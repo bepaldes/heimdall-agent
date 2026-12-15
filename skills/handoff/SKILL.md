@@ -48,6 +48,7 @@ A handoff document must follow this template:
 
 ```markdown
 # Session Handoff: <Feature or Task Name>
+> **Written**: YYYY-MM-DD HH:MM UTC — Every claim below was true at this timestamp but may have drifted. Verify git branches, PRs, issues, and working-tree state before acting.
 
 ### 1. Status & Blast Radius
 - **Current State**: [WIP / Blocked / Ready for Verification / Awaiting Review]

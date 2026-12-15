@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+If the project configures an issue tracker (GitHub, Linear, Jira), publish the spec there. Otherwise save it as a local spec under `docs/designs/YYYY-MM-DD-<feature-slug>.md` (or `.scratch/<feature-slug>/spec.md`).
 
 ## Process
 

@@ -65,7 +65,7 @@ Check if running inside Herdr (`$env:HERDR_ENV = "1"`):
 ### Step 3: Stateless Context Blinding
 - Never inspect conversational trajectory, thought histories, or author justifications.
 - Evaluate ONLY:
-  a) The raw git diff (`git status`, `git diff HEAD~1..HEAD`, `git diff --cached`, or unstaged changes) or design specification.
+  a) The raw git diff (`git status`, `git diff HEAD~1..HEAD`, `git diff --cached`, unstaged changes, and untracked files via `git ls-files --others --exclude-standard`) or design specification.
   b) Touched source files read in full to understand complete surrounding context.
   c) Explicit acceptance criteria / goal definitions.
 
@@ -79,6 +79,9 @@ Scrutinize diffs for:
   - *Code Judo*: Identify opportunities to eliminate entire indirection layers or redundant wrappers.
   - *Spaghetti Branching*: Flag nested conditional ladders that could be reframed into cleaner state representations.
   - *Modularity Health*: Check if modified files exhibit runaway bloat or mixed responsibilities (exempting migrations, test fixtures, and generated files).
+- **Fowler Smell Baseline (Judgement Calls Only)**:
+  - Repo standards override this baseline; skip anything linters/typecheckers already enforce; label smells as Warnings/Nits, never hard violations unless verified defective:
+    *Mysterious Name*, *Duplicated Code*, *Feature Envy*, *Data Clumps*, *Primitive Obsession*, *Repeated Switches*, *Shotgun Surgery*, *Divergent Change*, *Speculative Generality*, *Message Chains*, *Middle Man*, *Refused Bequest*.
 - Violations of the project's design system or doctrine.
 - **Persona & Skill Compliance Gate**: Verify the diff against every `Required Skills (SKILL.md)` entry assigned to the task in the plan (and confirm `security-auditor.md` criteria when touching auth, visibility, or crypto). Log an explicit Blocker if required skill invariants were bypassed.
 - **Documentation Drift**: When diffs alter public function signatures, API route contracts, CLI commands, or environment variables, verify corresponding Markdown pages (`README.md`, `docs/`, `SKILL.md`) reflect the change. If contracts drifted without doc updates, log an explicit review Blocker.

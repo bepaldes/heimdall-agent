@@ -94,6 +94,13 @@ Mine each dimension independently. For every finding, record: source file, times
 
 **Output**: Codify winning pattern into shared skills or AGENTS.md.
 
+### 3.7 Environment, Guardrail & No-Op Triage
+Before adding any prose rule to `AGENTS.md`, `CLAUDE.md`, or a skill, classify the fix along four levers:
+1. **Mechanical-first rule**: If the recurring mistake is syntactic or deterministic (banned API, import shape, file path, missing test), build a linter rule, pre-commit hook, or CI check instead of a prose rule. Reserve prose rules strictly for judgement calls.
+2. **Unwired-guardrail check**: Inspect `package.json` scripts, CI workflows, and `.git/hooks/` first. A check that exists but sits unwired (or a repo with zero pre-commit/CI checks) is a high-severity finding itself.
+3. **Implementation vs. Review routing**: Route coding-standard rules to the **review** agent (`REVIEW.md` / `CODING_STANDARDS.md`, low context pressure) rather than bloating always-loaded `AGENTS.md` on the **implementation** agent.
+4. **No-op & sediment pruning**: Flag instructions in steering files that the model already obeys by default (zero behavior change) and propose deleting the whole sentence.
+
 ---
 
 ## 4. Execution Protocol

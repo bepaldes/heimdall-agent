@@ -102,6 +102,16 @@ need to cut its size, read [references/discovery.md](references/discovery.md):
 the SKILL.md template, description and keyword guidance, naming, token
 budgets, and cross-referencing other skills.
 
+### Authoring Levers for Agent Documents
+
+Apply these five levers to every `SKILL.md`, `AGENTS.md`, or pointer doc:
+
+1. **Positive framing over negation**: Prohibitions activate the forbidden concept ("don't think of an elephant"). State the target behavior positively; reserve bans for hard guardrails paired with the positive target.
+2. **Leading words**: Collapse repeated multi-word concepts into one pretrained anchor token (e.g., `"fast, deterministic, low-overhead"` → *tight*; `"verifiable failure"` → *red*).
+3. **Environment as source of truth**: Never cache `package.json` scripts, directory trees, or `--help` output in docs. Document only what lookup cannot reveal (unwritten conventions, rationale, gotchas).
+4. **Checkable completion criteria**: End every step with a clear, exhaustive done-condition so visible downstream steps do not trigger premature completion.
+5. **Model-relative no-op deletion**: If an instruction does not change default model behavior, delete the whole sentence rather than trimming words.
+
 ## Flowcharts
 
 When you add or change a flowchart in a skill, read

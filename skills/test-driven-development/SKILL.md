@@ -219,6 +219,15 @@ When writing or changing any test, read [writing-good-tests.md](writing-good-tes
 - Keep test-only code in test utilities, out of production classes
 - Understand a dependency's side effects before mocking it
 
+### Seams & Four Named Test Anti-Patterns
+
+Test through public **seams** (see `codebase-design`), never internals. Reject these four anti-patterns:
+
+1. **Implementation-coupled**: Mocks internal collaborators, tests private methods, or asserts via a side channel — breaks on refactors when behavior is unchanged.
+2. **Tautological**: Recomputes expected values using the same logic as the code under test (`expect(add(a, b)).toBe(a + b)`). Expected values must come from an independent source of truth (worked literal, spec, known-good fixture).
+3. **Mock drift**: Boundary mocks return or throw values the real dependency never would. Anchor mocks to recorded responses, types, or contract tests.
+4. **Horizontal slicing**: Writing all tests up front before any implementation verifies imagined shape instead of real behavior. Work in **vertical tracer-bullet slices**: one test → one minimal implementation → repeat.
+
 ## Common Rationalizations
 
 | Excuse | Reality |

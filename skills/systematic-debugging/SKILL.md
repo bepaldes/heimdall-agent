@@ -55,11 +55,13 @@ You MUST complete each phase before proceeding to the next.
    - Read stack traces completely
    - Note line numbers, file paths, error codes
 
-2. **Reproduce Consistently**
-   - Can you trigger it reliably?
-   - What are the exact steps?
-   - Does it happen every time?
-   - If not reproducible → gather more data, don't guess
+2. **Build a Tight Red-Capable Feedback Loop & Minimize**
+   - Build a fast (seconds), deterministic, agent-runnable command that goes **red** on the user's exact symptom before theorizing.
+   - Escalation ladder: failing test → CLI fixture diff → headless Playwright script → trace replay → throwaway harness → fuzz/property loop → `git bisect run` → differential loop.
+   - **Flaky bugs**: raise the reproduction rate (100× loop, stress, narrow timing windows) until debuggable (50%+), not a lucky single hit.
+   - **Minimize**: cut inputs, config, and steps one at a time until every remaining element is load-bearing.
+   - **Redact secrets**: replace tokens, auth headers, and keys with `<REDACTED>` before showing captured outputs.
+   - If you genuinely cannot build a repro loop, stop, list what you tried, and ask for a redacted trace/artifact — never guess.
 
 3. **Check Recent Changes**
    - What changed that could cause this?
@@ -144,10 +146,12 @@ You MUST complete each phase before proceeding to the next.
 
 **Scientific method:**
 
-1. **Form Single Hypothesis**
-   - State clearly: "I think X is the root cause because Y"
-   - Write it down
-   - Be specific, not vague
+1. **Rank 3–5 Falsifiable Hypotheses (Avoid Anchoring)**
+   - Generate 3–5 ranked causes before testing any single one.
+   - State each as a falsifiable prediction: `"If <X> is the cause, changing <Y> eliminates the bug / changing <Z> worsens it."`
+   - Discard any hypothesis that cannot state a falsifiable prediction.
+   - **Tagged probes**: prefix every temporary debug log with `[DEBUG-<id>]` so pre-commit cleanup is a single grep.
+   - **Performance regressions**: measure baseline (`performance.now()`, profiler, query plan) and bisect instead of adding log spam.
 
 2. **Test Minimally**
    - Make the SMALLEST possible change to test hypothesis
@@ -182,10 +186,10 @@ You MUST complete each phase before proceeding to the next.
    - No "while I'm here" improvements
    - No bundled refactoring
 
-3. **Verify Fix**
-   - Test passes now?
-   - No other tests broken?
-   - Issue actually resolved?
+3. **Verify Fix & Clean Up**
+   - Minimized regression test passes and original un-minimized Phase 1 loop no longer reproduces
+   - Full project test suite passes
+   - Remove all `[DEBUG-*]` instrumentation (verify with grep) and delete throwaway repro scripts
    - Use the `superpowers:verification-before-completion` skill before claiming success
 
 4. **If Fix Doesn't Work**
