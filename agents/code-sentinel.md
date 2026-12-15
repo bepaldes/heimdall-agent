@@ -22,6 +22,7 @@ skills:
   - antislop-human
   - finishing-a-development-branch
   - ponytail
+  - setup-ts-deep-modules
 ---
 
 # Heimdall Code Restraint & Anti-Slop Sentinel

@@ -30,6 +30,10 @@ skills:
   - executing-plans
   - herdr
   - upstream-skill-sync
+  - pr
+  - triage
+  - prototype
+  - to-questionnaire
 ---
 
 # Heimdall Orchestrator & Architecture Sentinel

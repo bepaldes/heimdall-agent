@@ -23,6 +23,7 @@ skills:
   - output-skill
   - modern-web-guidance
   - upstream-skill-sync
+  - setup-ts-deep-modules
 ---
 
 # Heimdall Code Modernization Specialist

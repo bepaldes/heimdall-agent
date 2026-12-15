@@ -1,6 +1,6 @@
 # Heimdall Canonical Skills & Suites Directory
 
-This directory serves the reference manual for Heimdall's **35 Primary Toolkits & Suites (74 modular capabilities)**.
+This directory serves the reference manual for Heimdall's **35 Primary Toolkits & Suites (80 modular capabilities)**.
 
 > **Architecture & Execution**: Each skill module is an isolated directory containing a YAML-frontmattered `SKILL.md`. AI agent harnesses (Google Antigravity, Claude Code, OpenAI Codex CLI) parse frontmatter on startup and dynamically activate instructions via progressive disclosure.
 
@@ -24,7 +24,7 @@ heimdall update-skill all
 - [📦 Anti-Slop Quality & Token Efficiency Suite (6 modules)](#antislop)
 - [📦 Tri-Directional Cross-Model Bridges (3 modules)](#cross-model-bridges)
 - [📦 Trail of Bits High-Assurance AppSec Suite (3 modules)](#trailofbits-appsec)
-- [📦 Matt Pocock Real Engineering Suite (8 modules)](#mattpocock-suite)
+- [📦 Matt Pocock Real Engineering Suite (14 modules)](#mattpocock-suite)
 
 ### Standalone Power Toolkits
 - [⚡ Ponytail Code Restraint](#ponytail)
@@ -166,7 +166,7 @@ heimdall update-skill all
 ## Standalone Power Toolkits
 
 <a id="mattpocock-suite"></a>
-### 📦 Matt Pocock Real Engineering Suite (8 modules)
+### 📦 Matt Pocock Real Engineering Suite (14 modules)
 
 - **Upstream Source**: [https://github.com/mattpocock/skills](https://github.com/mattpocock/skills)
 - **Suite Type**: Multi-Skill Suite
@@ -181,6 +181,12 @@ heimdall update-skill all
 * **`wayfinder`**: Map problem frontiers across large codebases, separating settled decisions from active frontier tickets and unexplored fog. ([Contract File](../skills/wayfinder/SKILL.md))
 * **`grill-me`**: Relentless interview protocol using the Design Tree Frontier, autonomous fact-finding, and Yes-to-Approve recommendation format before implementation begins. ([Contract File](../skills/grill-me/SKILL.md))
 * **`handoff`**: Compact session context into pointer-first handoff documents saved to $env:TEMP with mandatory Suggested Skills contracts to eliminate context drift and skill blindness. ([Contract File](../skills/handoff/SKILL.md))
+* **`pr`**: Write visual, high-signal Pull Request bodies with diagram/diff summaries, before-and-after evidence, and one-way/two-way merge danger assessments. ([Contract File](../skills/pr/SKILL.md))
+* **`triage`**: Move GitHub issues and external PRs through a triage state machine, verify reproductions, check redundancy, and author durable agent-ready briefs. ([Contract File](../skills/triage/SKILL.md))
+* **`wizard`**: Generate interactive stage-by-stage bash wizards for manual human-only setup steps (API keys, dashboards, CI secrets, cutovers). ([Contract File](../skills/wizard/SKILL.md))
+* **`prototype`**: Build fast throwaway logic or UI prototypes to validate a state model or interface before committing to production code. ([Contract File](../skills/prototype/SKILL.md))
+* **`to-questionnaire`**: Turn an open decision you cannot answer alone into a structured async Markdown discovery questionnaire for stakeholders. ([Contract File](../skills/to-questionnaire/SKILL.md))
+* **`setup-ts-deep-modules`**: Wire `dependency-cruiser` into TypeScript repos so packages enforce deep-module entry points, hide internals in subfolders, and block cycles. ([Contract File](../skills/setup-ts-deep-modules/SKILL.md))
 
 [↑ Back to top](#toc)
 

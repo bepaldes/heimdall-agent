@@ -2,7 +2,7 @@
   "version": "1.3.0",
   "description": "Heimdall Canonical Skill Registry & 18-Suite Hierarchy",
   "totalSuites": 35,
-  "totalModules": 74,
+  "totalModules": 80,
   "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
   "suites": {
     "superpowers": {
@@ -257,7 +257,13 @@
         "to-tickets",
         "wayfinder",
         "grill-me",
-        "handoff"
+        "handoff",
+        "pr",
+        "triage",
+        "wizard",
+        "prototype",
+        "to-questionnaire",
+        "setup-ts-deep-modules"
       ]
     },
     "modern-web-guidance": {
@@ -919,6 +925,60 @@
       "sourceRevision": "bbadaa6",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "adapted"
+    },
+    "pr": {
+      "name": "pr",
+      "category": "Collaboration & Process",
+      "description": "Write visual, high-signal Pull Request bodies with diagram/diff summaries, before-and-after evidence, and one-way/two-way merge danger assessments.",
+      "upstream": "https://github.com/mattpocock/skills",
+      "sourceRevision": "main",
+      "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
+      "integrationMode": "mirror"
+    },
+    "triage": {
+      "name": "triage",
+      "category": "Collaboration & Process",
+      "description": "Move GitHub issues and external PRs through a triage state machine, verify reproductions, check redundancy, and author durable agent-ready briefs.",
+      "upstream": "https://github.com/mattpocock/skills",
+      "sourceRevision": "main",
+      "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
+      "integrationMode": "adapted"
+    },
+    "wizard": {
+      "name": "wizard",
+      "category": "Infrastructure & Setup",
+      "description": "Generate an interactive bash wizard that walks a human stage-by-stage through manual credential, dashboard, CI secret, and cutover procedures.",
+      "upstream": "https://github.com/mattpocock/skills",
+      "sourceRevision": "main",
+      "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
+      "integrationMode": "mirror"
+    },
+    "prototype": {
+      "name": "prototype",
+      "category": "Design & Architecture",
+      "description": "Build fast throwaway logic or UI prototypes to validate a state model or interface before committing to production code.",
+      "upstream": "https://github.com/mattpocock/skills",
+      "sourceRevision": "main",
+      "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
+      "integrationMode": "mirror"
+    },
+    "to-questionnaire": {
+      "name": "to-questionnaire",
+      "category": "Collaboration & Process",
+      "description": "Turn an open decision you cannot answer alone into a structured async Markdown discovery questionnaire for stakeholders.",
+      "upstream": "https://github.com/mattpocock/skills",
+      "sourceRevision": "main",
+      "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
+      "integrationMode": "mirror"
+    },
+    "setup-ts-deep-modules": {
+      "name": "setup-ts-deep-modules",
+      "category": "Design & Architecture",
+      "description": "Wire dependency-cruiser into TypeScript repos so packages enforce deep-module entry points, hide internals in subfolders, and block circular dependencies.",
+      "upstream": "https://github.com/mattpocock/skills",
+      "sourceRevision": "main",
+      "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
+      "integrationMode": "mirror"
     },
     "modern-web-guidance": {
       "name": "modern-web-guidance",

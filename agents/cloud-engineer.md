@@ -19,6 +19,7 @@ skills:
   - systematic-debugging
   - project-hygiene
   - progressive-disclosure
+  - wizard
 ---
 
 # Heimdall Cloud Infrastructure & DevOps Engineer

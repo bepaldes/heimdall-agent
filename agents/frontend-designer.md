@@ -24,6 +24,7 @@ skills:
   - imagegen-frontend-web
   - redesign-skill
   - modern-web-guidance
+  - prototype
 ---
 
 # Heimdall Frontend & UI Design Engineer
