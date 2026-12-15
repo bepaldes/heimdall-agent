@@ -1,6 +1,6 @@
 # Heimdall Agent — Claude Code Project Guidelines
 
-> **Universal Doctrine**: Inherits cross-agent protocols, 6-model registry, Playwright standards, and skills hierarchy from [C:/Apps/AGENTS.md](file:///C:/Apps/AGENTS.md).
+> **Universal Doctrine**: Inherits cross-agent protocols, dynamic model registry, Playwright standards, and skills hierarchy from [doctrine/AGENTS.md](doctrine/AGENTS.md).
 
 ## Repo Purpose
 
@@ -9,10 +9,13 @@ Curated toolkit of agent personas, skills, and playbooks for AI coding assistant
 ## Folder Taxonomy
 
 ```
-skills/           33 primary toolkits (72 modules), each with YAML-frontmattered SKILL.md
-playbooks/        Numbered operational runbooks (01-08+)
+skills/           Modular skills (canonical counts in config/skills.json), each with YAML-frontmattered SKILL.md
 agents/           10 Heimdall persona definitions (orchestrator, reviewer, tester, etc.)
-config/           models.json, skills.json (upstream provenance)
+hooks/            Cross-harness lifecycle hooks (Claude Code, Antigravity, Codex CLI) + git pre-push
+playbooks/        Numbered operational runbooks (01-08+)
+lib/              Installer engine, TUI, doctor, stocktake, catalog sync, MCP & model routers
+config/           models.json, agents.json, profiles.json, skills.json, mcp.template.json
+test/             Node native test suite (`npm test`)
 docs/designs/     Active plans; docs/designs/old/ for archived completed plans
 docs/SKILLS.md    Canonical skills & suites directory (human-readable index)
 ```
@@ -35,10 +38,10 @@ Or use the `/upstream-skill-sync` skill for interactive triage (Safe 1:1 / Defer
 
 ## Verification
 
-No build step. Verify via:
-- File structure validity (`git ls-files "skills/*/SKILL.md"`)
-- Frontmatter schema compliance (YAML parse check)
-- Cross-reference integrity (docs/SKILLS.md links resolve)
+No build step. Verify every change via:
+- `npm test` — Full integrity, hook, TUI, stocktake, doctor, and cross-reference test suite
+- `node setup.mjs stocktake` — Skill frontmatter, duplicate, catalog drift, and trigger-overlap audit
+- `node setup.mjs sync-docs` — Converges skill/suite counts across catalog and docs
 
 ## Plan Lifecycle
 

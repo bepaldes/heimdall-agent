@@ -1,6 +1,6 @@
 # Heimdall Agent — OpenAI Codex CLI Project Guidelines
 
-> **Universal Doctrine**: Inherits cross-agent protocols, 6-model registry, Playwright standards, and skills hierarchy from [C:/Apps/AGENTS.md](file:///C:/Apps/AGENTS.md).
+> **Universal Doctrine**: Inherits cross-agent protocols, dynamic model registry, Playwright standards, and skills hierarchy from [doctrine/AGENTS.md](doctrine/AGENTS.md).
 
 ## Repo Purpose
 
@@ -15,10 +15,13 @@ Curated toolkit of agent personas, skills, and playbooks for AI coding assistant
 ## Directory Architecture
 
 ```
-skills/           33 primary toolkits (72 modules), each with YAML-frontmattered SKILL.md
-playbooks/        Numbered operational runbooks (01-08+)
+skills/           Modular skills (canonical counts in config/skills.json), each with YAML-frontmattered SKILL.md
 agents/           10 Heimdall persona definitions
-config/           models.json, skills.json (upstream provenance)
+hooks/            Cross-harness lifecycle hooks (Claude Code, Antigravity, Codex CLI) + git pre-push
+playbooks/        Numbered operational runbooks (01-08+)
+lib/              Installer engine, TUI, doctor, stocktake, catalog sync, MCP & model routers
+config/           models.json, agents.json, profiles.json, skills.json, mcp.template.json
+test/             Node native test suite (`npm test`)
 docs/designs/     Active plans; docs/designs/old/ for archived
 docs/SKILLS.md    Canonical skills & suites directory
 ```
@@ -26,8 +29,7 @@ docs/SKILLS.md    Canonical skills & suites directory
 ## Editing Protocol
 
 - Use structured diff tools over shell string substitution for skill edits.
-- Verify frontmatter validity after every edit (YAML parse check).
-- No build step; verification is file structure and cross-reference integrity only.
+- Verify changes via `npm test`, `node setup.mjs stocktake`, and `node setup.mjs sync-docs`.
 
 ## Upstream Sync
 
