@@ -5,6 +5,13 @@ description: >
   and Browser E2E verification (Playwright). Rejects pseudo-verification (curl 200, grep, tsc, container healthy).
   Mandates visual DOM verification.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
+  - Bash
 skills:
   - test-driven-development
   - verification-before-completion

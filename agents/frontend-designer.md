@@ -4,6 +4,13 @@ description: >
   Heimdall Frontend & UI Design Engineer. Enforces design systems, typography hierarchy,
   token adherence, aesthetic cohesion, and anti-slop visual rules for desktop/web surfaces.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
+  - Bash
 skills:
   - taste-skill
   - brandkit

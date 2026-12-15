@@ -29,33 +29,141 @@ function recordTelemetryEvent(rule, action, detail = '') {
   } catch {}
 }
 
-function getSessionFilePath() {
-  const ppid = process.ppid || 'global';
-  return path.join(os.tmpdir(), `heimdall-session-${ppid}.json`);
+function resolveSessionKey(payload) {
+  const fromPayload = payload && (payload.session_id || payload.sessionId || payload.conversation_id || payload.conversationId);
+  const sessionId = String(fromPayload || process.env.HEIMDALL_SESSION_ID || process.ppid || 'global').trim();
+  return sessionId.replace(/[^a-zA-Z0-9._-]/g, '_') || 'global';
 }
 
-function loadSessionState() {
+function getSessionFilePath(payload) {
+  return path.join(os.tmpdir(), `heimdall-session-${resolveSessionKey(payload)}.json`);
+}
+
+function loadSessionState(payload) {
   try {
-    const p = getSessionFilePath();
+    const p = getSessionFilePath(payload);
     if (fs.existsSync(p)) {
-      return JSON.parse(fs.readFileSync(p, 'utf8'));
+      const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
+      if (!Array.isArray(parsed.readFiles)) parsed.readFiles = [];
+      return parsed;
     }
   } catch {}
-  return { turns: 0, estimatedTokens: 0, updatedAt: Date.now() };
+  return { turns: 0, estimatedTokens: 0, readFiles: [], updatedAt: Date.now() };
 }
 
-function saveSessionState(state) {
+function saveSessionState(state, payload) {
   try {
-    const p = getSessionFilePath();
+    const p = getSessionFilePath(payload);
     fs.writeFileSync(p, JSON.stringify(state), 'utf8');
   } catch {}
 }
 
-function clearSessionState() {
+function clearSessionState(payload) {
   try {
-    const p = getSessionFilePath();
+    const p = getSessionFilePath(payload);
     if (fs.existsSync(p)) fs.unlinkSync(p);
   } catch {}
+}
+
+function normalizeTrackedPath(filePath) {
+  if (!filePath) return '';
+  const resolved = path.resolve(String(filePath));
+  return os.platform() === 'win32' ? resolved.toLowerCase() : resolved;
+}
+
+function parseHarnessArg(argv) {
+  const idx = argv.indexOf('--harness');
+  if (idx >= 0 && argv[idx + 1]) {
+    return String(argv[idx + 1]).trim().toLowerCase();
+  }
+  return 'claude';
+}
+
+function emitBlock(harness, message) {
+  if (harness === 'antigravity') {
+    process.stdout.write(JSON.stringify({ decision: 'deny', reason: message }) + '\n');
+    process.exit(0);
+  }
+  process.stderr.write(message + '\n');
+  process.exit(2);
+}
+
+function emitAllow(harness, event) {
+  if (harness === 'antigravity' && (event === 'pre-bash' || event === 'pre-write' || event === 'pre-read')) {
+    process.stdout.write(JSON.stringify({ decision: 'allow' }) + '\n');
+  }
+  process.exit(0);
+}
+
+function normalizeCommandInput(rawCmd) {
+  if (Array.isArray(rawCmd)) {
+    // Handle Codex shell array form e.g. ["bash", "-lc", "npm run dev"]
+    if (rawCmd.length >= 3 && /^(ba|z|da|k|a)?sh$/i.test(commandBasename(String(rawCmd[0]))) && /^-[a-z]*c$/i.test(String(rawCmd[1]))) {
+      return String(rawCmd.slice(2).join(' ')).trim();
+    }
+    return rawCmd.map(x => String(x)).join(' ').trim();
+  }
+  return String(rawCmd || '').trim();
+}
+
+function isPipeToShellCommand(command) {
+  // Split only on unquoted pipes so quoted strings (e.g. git commit -m "curl | sh") are ignored
+  const pipeParts = [];
+  let cur = '';
+  let quote = null;
+  for (let i = 0; i < command.length; i++) {
+    const ch = command[i];
+    if (quote) {
+      if (ch === '\\' && quote === '"' && i + 1 < command.length) { cur += ch + command[++i]; continue; }
+      if (ch === quote) quote = null;
+      cur += ch;
+      continue;
+    }
+    if (ch === '"' || ch === "'") { quote = ch; cur += ch; continue; }
+    if (ch === '|' && command[i + 1] !== '|' && command[i - 1] !== '|') {
+      pipeParts.push(cur.trim());
+      cur = '';
+      continue;
+    }
+    cur += ch;
+  }
+  if (cur.trim()) pipeParts.push(cur.trim());
+  if (pipeParts.length < 2) return false;
+
+  const shells = new Set(['sh', 'bash', 'zsh', 'dash', 'ksh', 'ash']);
+  for (let i = 0; i < pipeParts.length - 1; i++) {
+    const leftTokens = tokenizeSegment(pipeParts[i]);
+    const rightTokens = tokenizeSegment(pipeParts[i + 1]);
+    if (leftTokens.length === 0 || rightTokens.length === 0) continue;
+    const leftCmd = commandBasename(leftTokens[0]);
+    const rightCmd = commandBasename(rightTokens[0]) === 'sudo' && rightTokens[1]
+      ? commandBasename(rightTokens[1])
+      : commandBasename(rightTokens[0]);
+    if ((leftCmd === 'curl' || leftCmd === 'wget') && shells.has(rightCmd)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function isGitNoVerifySegment(tokens) {
+  if (tokens.length < 2 || commandBasename(tokens[0]) !== 'git') return false;
+  // Skip global git flags like -C <dir>, -c key=val, --git-dir=<dir>
+  let i = 1;
+  while (i < tokens.length && tokens[i].startsWith('-')) {
+    if (tokens[i] === '-c' || tokens[i] === '--git-dir' || tokens[i] === '--work-tree') i += 2;
+    else i++;
+  }
+  const sub = tokens[i];
+  if (!sub || !['commit', 'push', 'merge', 'cherry-pick'].includes(sub)) return false;
+  const subArgs = tokens.slice(i + 1);
+  for (let j = 0; j < subArgs.length; j++) {
+    const t = subArgs[j];
+    if (t === '-m' || t === '--message' || t === '-f' || t === '--file') { j++; continue; }
+    if (t === '--no-verify') return true;
+    if (sub === 'commit' && /^-[a-z]*n[a-z]*$/.test(t) && !t.startsWith('--')) return true;
+  }
+  return false;
 }
 
 function getActiveContextLimit() {
@@ -75,14 +183,14 @@ function getActiveContextLimit() {
   return 1000000; // 1M default maximum
 }
 
-function trackContextUsage(payloadRaw) {
-  const session = loadSessionState();
+function trackContextUsage(payloadRaw, payload) {
+  const session = loadSessionState(payload);
   session.turns = (session.turns || 0) + 1;
   // Advisory-only heuristic (~3.8 chars/token); not a live tokenizer count
   const turnTokens = Math.round((payloadRaw ? payloadRaw.length : 0) / 3.8);
   session.estimatedTokens = (session.estimatedTokens || 0) + turnTokens;
   session.updatedAt = Date.now();
-  saveSessionState(session);
+  saveSessionState(session, payload);
 
   const limit = getActiveContextLimit();
   const warningTokens = Math.round(limit * 0.75);
@@ -319,6 +427,7 @@ function isDevServerSegment(tokens) {
 
 async function main() {
   const event = process.argv[2] || '';
+  const harness = parseHarnessArg(process.argv.slice(3));
   const raw = await readStdin();
 
   let payload = {};
@@ -330,26 +439,52 @@ async function main() {
     }
   }
 
-  const toolInput = payload.tool_input || payload.input || {};
+  const toolInput = payload.tool_input || payload.toolInput || payload.input || {};
 
   switch (event) {
+    case 'pre-read': {
+      const filePath = toolInput.file_path || toolInput.path || toolInput.Path || toolInput.AbsolutePath || '';
+      if (filePath) {
+        const session = loadSessionState(payload);
+        const norm = normalizeTrackedPath(filePath);
+        if (norm && !session.readFiles.includes(norm)) {
+          session.readFiles.push(norm);
+          if (session.readFiles.length > 500) session.readFiles.shift();
+          session.updatedAt = Date.now();
+          saveSessionState(session, payload);
+        }
+      }
+      break;
+    }
+
     case 'pre-bash': {
-      trackContextUsage(raw);
-      const command = (toolInput.command || '').trim();
+      trackContextUsage(raw, payload);
+      const command = normalizeCommandInput(toolInput.command || toolInput.CommandLine || '');
       const segments = splitShellSegments(command);
+      const tokenizedSegments = segments.map(seg => tokenizeSegment(seg));
 
       // Block destructive system commands
-      if (segments.some(seg => isDestructiveSegment(tokenizeSegment(seg)))) {
+      if (tokenizedSegments.some(tokens => isDestructiveSegment(tokens))) {
         recordTelemetryEvent('destructive-cmd', 'block', command);
-        process.stderr.write('[Heimdall Sentinel Guardrail] BLOCKED: Destructive root/system command detected.\n');
-        process.exit(2);
+        emitBlock(harness, '[Heimdall Sentinel Guardrail] BLOCKED: Destructive root/system command detected.');
+      }
+
+      // Block piping remote scripts directly to a shell (quote-aware)
+      if (isPipeToShellCommand(command)) {
+        recordTelemetryEvent('pipe-to-shell', 'block', command);
+        emitBlock(harness, `[Heimdall Sentinel Guardrail] BLOCKED: Piping remote script to shell detected ("${command}"). Download and inspect the script before executing.`);
+      }
+
+      // Block bypassing git verification hooks with --no-verify / -n (quote-aware)
+      if (tokenizedSegments.some(tokens => isGitNoVerifySegment(tokens))) {
+        recordTelemetryEvent('no-verify', 'block', command);
+        emitBlock(harness, `[Heimdall Sentinel Guardrail] BLOCKED: Bypassing Git hooks with --no-verify is forbidden ("${command}").`);
       }
 
       // Block dev server commands (STRICT ZERO DEV-SERVER POLICY)
-      if (segments.some(seg => isDevServerSegment(tokenizeSegment(seg)))) {
+      if (tokenizedSegments.some(tokens => isDevServerSegment(tokens))) {
         recordTelemetryEvent('zero-dev-server', 'block', command);
-        process.stderr.write(`[Heimdall Sentinel Guardrail] BLOCKED: Dev server execution detected ("${command}"). Running development servers is strictly prohibited by user doctrine. Use non-interactive terminating checks (npm test, npm run build, vitest run, lint, typecheck).\n`);
-        process.exit(2);
+        emitBlock(harness, `[Heimdall Sentinel Guardrail] BLOCKED: Dev server execution detected ("${command}"). Running development servers is strictly prohibited by user doctrine. Use non-interactive terminating checks (npm test, npm run build, vitest run, lint, typecheck).`);
       }
 
       // Branch-aware force push check
@@ -357,8 +492,7 @@ async function main() {
         // Explicit protected branch in command target
         if (/\b(origin\s+)?(main|master|release|production)\b/i.test(command)) {
           recordTelemetryEvent('force-push', 'block', command);
-          process.stderr.write('[Heimdall Sentinel Guardrail] BLOCKED: Force push to protected branch (main/master/release) is strictly forbidden.\n');
-          process.exit(2);
+          emitBlock(harness, '[Heimdall Sentinel Guardrail] BLOCKED: Force push to protected branch (main/master/release) is strictly forbidden.');
         }
 
         const tokens = command.trim().split(/\s+/);
@@ -375,8 +509,7 @@ async function main() {
 
         if (isExplicitProtected || (!hasExplicitFeature && isCurrentProtected)) {
           recordTelemetryEvent('force-push', 'block', command);
-          process.stderr.write(`[Heimdall Sentinel Guardrail] BLOCKED: Force push to protected branch '${currentBranch || 'main'}' is strictly forbidden.\n`);
-          process.exit(2);
+          emitBlock(harness, `[Heimdall Sentinel Guardrail] BLOCKED: Force push to protected branch '${currentBranch || 'main'}' is strictly forbidden.`);
         }
 
         // On feature/working branches, allow force push with an advisory
@@ -388,16 +521,15 @@ async function main() {
       // Warn on accidental secret commits
       if (/git\s+add\s+.*(\.env($|\.local)|id_rsa|.*\.pem)/i.test(command)) {
         recordTelemetryEvent('secret-staging', 'block', command);
-        process.stderr.write('[Heimdall Sentinel Guardrail] BLOCKED: Attempting to stage sensitive credential or secret files.\n');
-        process.exit(2);
+        emitBlock(harness, '[Heimdall Sentinel Guardrail] BLOCKED: Attempting to stage sensitive credential or secret files.');
       }
       break;
     }
 
     case 'pre-write': {
-      trackContextUsage(raw);
-      const filePath = toolInput.file_path || toolInput.path || '';
-      const content = toolInput.content || '';
+      trackContextUsage(raw, payload);
+      const filePath = toolInput.file_path || toolInput.path || toolInput.Path || toolInput.TargetFile || '';
+      const content = toolInput.content || toolInput.Content || toolInput.CodeContent || '';
       const lineCount = content ? content.split('\n').length : 0;
       const isCanvasArtifact = /\.(html?|svg)$/i.test(filePath) || content.includes('data-od-id') || Boolean(process.env.OPENDESIGN);
       if (lineCount > 800 && !isCanvasArtifact) {
@@ -407,8 +539,7 @@ async function main() {
       const normPath = filePath.replace(/\\/g, '/');
       if (/(^|\/)(docs\/superpowers\/plans|\.claude\/plans)\/[^/]+\.md$/i.test(normPath)) {
         recordTelemetryEvent('plan-location', 'block', filePath);
-        process.stderr.write(`[Heimdall Plan Sentinel] BLOCKED: Do not save plans to '${filePath}'. Save all plans to 'docs/designs/YYYY-MM-DD <plan name>.md' strictly following ~/.heimdall/playbooks/05-canonical-plan-template.md.\n`);
-        process.exit(2);
+        emitBlock(harness, `[Heimdall Plan Sentinel] BLOCKED: Do not save plans to '${filePath}'. Save all plans to 'docs/designs/YYYY-MM-DD <plan name>.md' strictly following ~/.heimdall/playbooks/05-canonical-plan-template.md.`);
       }
       if (/(^|\/)docs\/designs\/[^/]+\.md$/i.test(normPath) && !normPath.includes('/old/')) {
         const missingCols = [];
@@ -416,6 +547,17 @@ async function main() {
         if (!/Required Skills/i.test(content)) missingCols.push('Required Skills (SKILL.md)');
         if (missingCols.length > 0) {
           process.stderr.write(`[Heimdall Plan Sentinel] Advisory: Plan '${filePath}' is missing required Section 3 columns: ${missingCols.join(', ')}. Follow ~/.heimdall/playbooks/05-canonical-plan-template.md.\n`);
+        }
+      }
+      if (process.env.HEIMDALL_GATEGUARD === '1' && filePath) {
+        const resolvedTarget = path.resolve(String(filePath));
+        if (fs.existsSync(resolvedTarget)) {
+          const session = loadSessionState(payload);
+          const tracked = normalizeTrackedPath(filePath);
+          if (!session.readFiles.includes(tracked)) {
+            recordTelemetryEvent('gateguard', 'block', filePath);
+            emitBlock(harness, `[Heimdall GateGuard] BLOCKED: Read '${filePath}' (and inspect callers/importers) before modifying it, then retry.`);
+          }
         }
       }
       break;
@@ -439,7 +581,7 @@ async function main() {
     }
 
     case 'pre-compact': {
-      clearSessionState();
+      clearSessionState(payload);
       process.stderr.write('[Heimdall Lifecycle Sentinel] Context compaction occurring. Verify active tasks, rulings, and pending ledger items are preserved on disk.\n');
       break;
     }
@@ -448,7 +590,7 @@ async function main() {
       break;
   }
 
-  process.exit(0);
+  emitAllow(harness, event);
 }
 
 main().catch((err) => {

@@ -4,6 +4,13 @@ description: >
   Heimdall Mobile & Responsive UI Engineer. Guarantees mobile layout integrity,
   touch-target sizing (48px+), zero-clipping overflow flex containers, and responsive viewport safety.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
+  - Bash
 skills:
   - antislop-layoutmobile
   - antislop-human

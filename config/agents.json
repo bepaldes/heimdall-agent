@@ -178,7 +178,8 @@
         "security-audit-sweep",
         "owasp-security",
         "cloudflare-security-audit",
-        "snyk-agent-scan",
+        "agentshield",
+        "agent-security-hardening",
         "trailofbits-audit-context",
         "trailofbits-insecure-defaults",
         "trailofbits-triage-brocards"

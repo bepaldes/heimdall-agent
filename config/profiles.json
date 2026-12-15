@@ -2,7 +2,7 @@
   "profiles": {
     "full": {
       "name": "Full Powerhouse",
-      "description": "Complete 72-skill suite & 10 predefined agents: Process, Anti-Slop, Design, Security, Hygiene, and Cross-Agent Bridges.",
+      "description": "Complete 74-skill suite & 10 predefined agents: Process, Anti-Slop, Design, Security, Hygiene, and Cross-Agent Bridges.",
       "skills": "*",
       "agents": "*"
     },
@@ -38,13 +38,14 @@
     },
     "security": {
       "name": "Security & Pentesting Sentinel",
-      "description": "12-skill security posture, differential HTTP probing, OWASP, Snyk, and Trail of Bits audits.",
+      "description": "13-skill security posture, differential HTTP probing, OWASP, AgentShield, agent runtime hardening, and Trail of Bits audits.",
       "skills": [
         "security-audit-sweep",
         "strix-security",
         "cloudflare-security-audit",
         "owasp-security",
-        "snyk-agent-scan",
+        "agentshield",
+        "agent-security-hardening",
         "trailofbits-audit-context",
         "trailofbits-insecure-defaults",
         "trailofbits-triage-brocards",

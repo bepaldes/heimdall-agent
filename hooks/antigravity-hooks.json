@@ -1,0 +1,36 @@
+{
+  "heimdall-guardrails": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"{{HOOKS_DIR}}/heimdall-hook.cjs\" pre-bash --harness antigravity",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"{{HOOKS_DIR}}/heimdall-hook.cjs\" pre-write --harness antigravity",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "read_file|view_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"{{HOOKS_DIR}}/heimdall-hook.cjs\" pre-read --harness antigravity",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

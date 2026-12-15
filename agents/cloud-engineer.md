@@ -5,6 +5,13 @@ description: >
   Kubernetes manifests, Infrastructure as Code (Terraform), reverse proxies (Caddy, Nginx),
   CI/CD automation, and deployment observability with strict zero-sprawl discipline.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
+  - Bash
 skills:
   - communication-doctrine
   - karpathy-guidelines

@@ -5,6 +5,14 @@ description: >
   enforces planning gates (/grill-me), manages the 3-Tier Smart Boundary Policy,
   coordinates Google EGM multi-stage Goldfish reviews, and enforces Playwright E2E verification gates.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
+  - Bash
+  - Agent
 skills:
   - grill-me
   - brainstorming

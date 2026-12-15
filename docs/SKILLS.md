@@ -1,6 +1,6 @@
 # Heimdall Canonical Skills & Suites Directory
 
-This directory serves the reference manual for Heimdall's **33 Primary Toolkits & Suites (72 modular capabilities)**.
+This directory serves the reference manual for Heimdall's **35 Primary Toolkits & Suites (74 modular capabilities)**.
 
 > **Architecture & Execution**: Each skill module is an isolated directory containing a YAML-frontmattered `SKILL.md`. AI agent harnesses (Google Antigravity, Claude Code, OpenAI Codex CLI) parse frontmatter on startup and dynamically activate instructions via progressive disclosure.
 
@@ -33,7 +33,9 @@ heimdall update-skill all
 - [⚡ Security Audit Sweep Sentinel](#security-audit-sweep)
 - [⚡ OWASP Top 10 Web Defense](#owasp-security)
 - [⚡ Cloudflare Edge & WAF Security](#cloudflare-security-audit)
-- [⚡ Snyk Dependency & Vulnerability Scan](#snyk-agent-scan)
+- [⚡ AgentShield AI Agent Security Scanner](#agentshield)
+- [⚡ Agent Runtime Security Hardening](#agent-security-hardening)
+- [⚡ Heimdall Skill Stocktake Auditor](#skill-stocktake)
 - [⚡ Supabase Postgres Best Practices](#postgres-best-practices)
 - [⚡ Progressive Disclosure & Skill Architecture](#progressive-disclosure)
 - [⚡ Project & Workspace Hygiene Sentinel](#project-hygiene)
@@ -256,13 +258,37 @@ heimdall update-skill all
 
 ---
 
-<a id="snyk-agent-scan"></a>
-### ⚡ Snyk Dependency & Vulnerability Scan
+<a id="agentshield"></a>
+### ⚡ AgentShield AI Agent Security Scanner
 
-- **Module Name**: `snyk-agent-scan`
-- **Description**: Scans AI agent skills, MCP configurations, prompts, and tooling environments for prompt injections, secret leakage, tool poisoning, and security vulnerabilities using Snyk Agent Scan CLI. Use when reviewing installed skills, testing agent security, auditing MCP servers, or auditing agent supply chain risks.
+- **Module Name**: `agentshield`
+- **Description**: Scans AI agent configurations, hooks, permissions, MCP servers, and SKILL.md supply chains for hardcoded secrets, hook injection, MCP tool poisoning, static taint flows, and persistence malware using AgentShield CLI.
+- **Upstream Source**: [https://github.com/affaan-m/agentshield](https://github.com/affaan-m/agentshield)
+- **Contract File**: [`skills/agentshield/SKILL.md`](../skills/agentshield/SKILL.md)
+
+[↑ Back to top](#toc)
+
+---
+
+<a id="agent-security-hardening"></a>
+### ⚡ Agent Runtime Security Hardening
+
+- **Module Name**: `agent-security-hardening`
+- **Description**: Hardens trust boundaries in custom AI agent runtimes, tool gateways, MCP servers, and memory services where untrusted data becomes filesystem, network, memory, or tool side effects.
 - **Upstream Source**: [https://github.com/bepaldes/heimdall-agent](https://github.com/bepaldes/heimdall-agent)
-- **Contract File**: [`skills/snyk-agent-scan/SKILL.md`](../skills/snyk-agent-scan/SKILL.md)
+- **Contract File**: [`skills/agent-security-hardening/SKILL.md`](../skills/agent-security-hardening/SKILL.md)
+
+[↑ Back to top](#toc)
+
+---
+
+<a id="skill-stocktake"></a>
+### ⚡ Heimdall Skill Stocktake Auditor
+
+- **Module Name**: `skill-stocktake`
+- **Description**: Audits installed Heimdall skills for frontmatter compliance, duplicate names, trigger-phrase collisions, AGENTS.md duplication, and config/skills.json catalog drift using deterministic CLI checks.
+- **Upstream Source**: [https://github.com/bepaldes/heimdall-agent](https://github.com/bepaldes/heimdall-agent)
+- **Contract File**: [`skills/skill-stocktake/SKILL.md`](../skills/skill-stocktake/SKILL.md)
 
 [↑ Back to top](#toc)
 

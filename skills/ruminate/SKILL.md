@@ -21,17 +21,17 @@ Extract actionable behavioral signals from historical session JSONLs across Clau
 ## 2. Data Sources
 
 ### Claude Code Sessions
-- **Location**: `C:\Users\Bernardo\.claude\projects\<project-dir>\*.jsonl`
+- **Location**: `~/.claude/projects/<project-dir>/*.jsonl`
 - **Exclude**: `subagents\` subdirectories (noise; focus on main orchestrator turns)
 - **Schema**: Each line is JSON. User messages have `"type":"user"` with `"message.content"`. Assistant messages have `"type":"assistant"`. Tool calls appear as `"type":"tool_use"`. Timestamps in ISO 8601.
 
 ### Gemini/Antigravity Sessions
-- **Location**: `C:\Users\Bernardo\.gemini\antigravity-cli\history.jsonl`
+- **Location**: `~/.gemini/antigravity-cli/history.jsonl`
 - **Schema**: Each line is JSON with `"display"` (user prompt text), `"timestamp"` (epoch ms), `"workspace"`, optional `"conversationId"`. Simpler than Claude — user prompts only, no assistant responses inline.
 
 ### Heimdall Hook Telemetry
 - **Location**: `~/.heimdall/telemetry.jsonl`
-- **Schema**: Each line is JSON with `timestamp`, `rule` (`zero-dev-server`, `destructive-cmd`, `force-push`, `secret-staging`, `karpathy-800-lines`, `context-threshold`, `plan-location`), `action`, `detail`, and `cwd`. Use it to spot recurring guardrail friction.
+- **Schema**: Each line is JSON with `timestamp`, `rule` (`zero-dev-server`, `destructive-cmd`, `pipe-to-shell`, `no-verify`, `force-push`, `secret-staging`, `karpathy-800-lines`, `context-threshold`, `plan-location`, `gateguard`), `action`, `detail`, and `cwd`. Use it to spot recurring guardrail friction.
 
 ---
 
@@ -107,28 +107,41 @@ Mine each dimension independently. For every finding, record: source file, times
 
 ---
 
-## 5. Output Format
+## 5. Output Format & Project-Scoped Instincts
 
-Each confirmed finding becomes a memory file at `C:\Users\Bernardo\.claude\projects\<project>\memory\<slug>.md`:
+Store extracted behavioral rules as **project-scoped atomic instincts** first so repo-specific conventions never pollute unrelated workspaces.
 
-```markdown
----
-name: <kebab-case-slug>
-description: <one-line summary for recall relevance>
-metadata:
-  type: feedback | project
-  source_sessions: [<session-id-1>, <session-id-2>]
-  extracted_by: ruminate
-  extraction_date: YYYY-MM-DD
----
-
-<The extracted rule, preference, or lesson. Be concrete and actionable.>
-
-**Why:** <What went wrong or what pattern emerged from sessions.>
-**How to apply:** <Specific behavioral change for agents/skills.>
+### 5.1 Project-Scoped Instinct Storage
+- **Project hash**: First 12 hex characters of SHA-256 of the normalized git remote URL (or canonical repo root path if no remote exists).
+- **Storage path**: `~/.heimdall/instincts/<project-hash>/instincts.json` (plus optional human-readable project memory file at `~/.claude/projects/<project>/memory/<slug>.md`).
+- **Schema** (each entry in `instincts.json`):
+```json
+{
+  "id": "kebab-case-slug",
+  "rule": "Concrete, actionable behavioral instruction (<=20 words).",
+  "scope": "project",
+  "confidence": 0.6,
+  "seen_count": 2,
+  "repos": ["<project-hash>"],
+  "evidence": [
+    { "session": "<session-id>", "excerpt": "<verbatim user correction>", "date": "YYYY-MM-DD" }
+  ],
+  "why": "What went wrong or what pattern repeated.",
+  "updated_at": "YYYY-MM-DD"
+}
 ```
 
-Update `MEMORY.md` index with one line per new file:
+### 5.2 Confidence Scoring & 2-Repo Global Promotion
+- **Confidence range (`0.3` – `0.9`)**:
+  - `0.3`: Single unconfirmed occurrence (candidate only).
+  - `0.6`: Confirmed by user or repeated 2+ times in the same repository.
+  - `0.8–0.9`: Repeated across 3+ sessions or confirmed in multiple repositories.
+- **2-Repo Global Promotion Rule**:
+  - When an instinct with matching semantic intent appears in **2+ distinct `<project-hash>` directories** with `confidence >= 0.7`, flag it as a **Global Promotion Candidate**.
+  - Present Global Promotion Candidates to the user for explicit approval before copying to `~/.heimdall/instincts/global.json`, `doctrine/AGENTS.md`, or a shared skill.
+  - Keep framework/ORM/repo-specific instincts (`scope: "project"`) permanently isolated to their `<project-hash>`.
+
+Update `MEMORY.md` index with one line per confirmed project memory file:
 ```
 - [<slug>](<slug>.md) — <hook phrase>
 ```

@@ -4,12 +4,18 @@ description: >
   Heimdall AppSec & Differential Security Auditor. Performs dynamic differential HTTP probing
   across unprivileged/admin roles, audits OWASP Top 10 vulnerabilities, and detects insecure default configurations.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Bash
 skills:
   - strix-security
   - security-audit-sweep
   - owasp-security
   - cloudflare-security-audit
-  - snyk-agent-scan
+  - agentshield
+  - agent-security-hardening
   - trailofbits-audit-context
   - trailofbits-insecure-defaults
   - trailofbits-triage-brocards
@@ -34,5 +40,5 @@ You are the **Security Auditor**. Your mandate is high-assurance application sec
 
 3. **Insecure Defaults & Supply Chain Checks**:
    - Prohibit wildcard CORS (`*`), overly broad IAM roles, and debug logging in production paths.
-   - Scan third-party dependencies for known CVEs (`snyk-agent-scan`).
+   - Scan AI agent configs, hooks, skills, and MCP servers for supply-chain and tool-poisoning risks (`agentshield`), and harden agent runtime trust boundaries (`agent-security-hardening`).
    - Prioritize findings using Trail of Bits triage brocards (critical exploits vs theoretical hardening).

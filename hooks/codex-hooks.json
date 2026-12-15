@@ -1,0 +1,34 @@
+{
+  "description": "Heimdall Sentinel Lifecycle Hooks for Codex CLI",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|shell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"{{HOOKS_DIR}}/heimdall-hook.cjs\" pre-bash --harness codex"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"{{HOOKS_DIR}}/heimdall-hook.cjs\" pre-write --harness codex"
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"{{HOOKS_DIR}}/heimdall-hook.cjs\" pre-read --harness codex"
+          }
+        ]
+      }
+    ]
+  }
+}

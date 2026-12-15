@@ -5,6 +5,13 @@ description: >
   dependency migrations, and architectural refactoring using Anthropic's Code Modernization Playbook,
   Golden Master characterization testing, and dual-run parity verification.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
+  - Bash
 skills:
   - test-driven-development
   - verification-before-completion

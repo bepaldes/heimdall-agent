@@ -23,7 +23,7 @@ Every skill declares an `integrationMode`:
 
 1. **Read Registry**: Open `config/skills.json`. Filter by target skill name, suite, or `all`. Detect whether `cwd` is the `heimdall-agent` repo.
 2. **Check Upstream**: Run `git ls-remote --tags <upstream>` and `git ls-remote <upstream> HEAD` (or inspect upstream commit log/releases) against `sourceRevision`. Prefer human-readable version tags (e.g. `v1.1 -> v1.2`); if untagged, report commit delta and date (e.g. `+4 commits, 2026-11-10`). Summarize the actual **Key Changes** in the changed skill files so the user can decide without opening GitHub. Record timeouts or non-git URLs as `Unchecked`.
-3. **Run Security Gate**: Scan fetched upstream diffs with `snyk-agent-scan` heuristics. Block prompt injection, credential harvesting, or unverified remote `curl | sh` commands.
+3. **Run Security Gate**: Scan fetched upstream diffs with `agentshield` (`npx --yes ecc-agentshield scan --path <staging>`). Block prompt injection, credential harvesting, or unverified remote `curl | sh` commands.
 4. **Classify Each Change (3-Tier Triage Rubric)**:
    - **Tier 1 — Safe (1:1 Replace)**: Apply directly to `mirror` skills when upstream fixes bugs, clarifies steps, or adds Baseline web rules without breaking Heimdall doctrine.
    - **Tier 2 — Defer / Selective Merge**: Apply to `adapted` skills or changes overlapping existing Heimdall agents. Extract non-conflicting improvements while preserving `/ruminate` rules, BLUF/STE headers, and Goldfish isolation.

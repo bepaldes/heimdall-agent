@@ -41,6 +41,8 @@ import {
 import { syncMcpServers } from './lib/mcp-installer.cjs';
 import {
   registerClaudeHooks,
+  registerAntigravityHooks,
+  registerCodexHooks,
   linkDirectory,
   copyDirectory,
   cleanTargetDirectory,
@@ -76,6 +78,7 @@ import {
   getProfileLaunchEnv
 } from './lib/profiles.cjs';
 import { runDoctor } from './lib/doctor.cjs';
+import { runStocktake } from './lib/stocktake.cjs';
 import { applyAutonomousPermissions } from './lib/permissions.cjs';
 import { generateDashboard } from './lib/dashboard.cjs';
 import { createSkill } from './lib/skill-scaffolder.cjs';
@@ -182,7 +185,8 @@ ${colors.bold}PRIMARY SUBCOMMANDS:${colors.reset}
   ${colors.green}sync${colors.reset} (or ${colors.dim}--sync${colors.reset})           Scan PATH for newly installed AI tools and link skills (1-sec zero-drift)
   ${colors.green}sync-docs${colors.reset} (or ${colors.dim}--sync-docs${colors.reset})      Synchronize documentation and config count references from Single Source of Truth
   ${colors.green}audit${colors.reset} (or ${colors.dim}--audit${colors.reset})         Audit installed harnesses, active API endpoints, and skill counts
-  ${colors.green}doctor${colors.reset} (or ${colors.dim}--doctor${colors.reset})       Run deterministic healthcheck on links, MCP entrypoints, and hooks
+  ${colors.green}doctor${colors.reset} (or ${colors.dim}--doctor${colors.reset})       Run deterministic healthcheck on links, MCP entrypoints, and hooks (${colors.dim}--security${colors.reset} for AgentShield)
+  ${colors.green}stocktake${colors.reset}                 Audit skills for frontmatter, duplicates, trigger collisions, and catalog drift (${colors.dim}--changed --json${colors.reset})
   ${colors.green}dashboard${colors.reset} (or ${colors.dim}--dashboard${colors.reset}) Generate static HTML diagnostic console (~/.heimdall/dashboard.html)
   ${colors.green}permissions${colors.reset}               Configure Cross-OS autonomous execution allowlists (safe-dev | full-autonomous | --reset)
   ${colors.green}create-skill <name>${colors.reset}       Scaffold a new skill, register catalog/profiles/docs, and sync counts
@@ -197,7 +201,7 @@ ${colors.bold}PRIMARY SUBCOMMANDS:${colors.reset}
   ${colors.green}help${colors.reset} (or ${colors.dim}--help, -h${colors.reset})      Display this parameter and command reference
 
 ${colors.bold}SETUP & BOOTSTRAP OPTIONS:${colors.reset}
-  ${colors.yellow}--profile <name>${colors.reset}       Skill profile tier: full (72), minimal (18), security (12), design (14) [default: full]
+  ${colors.yellow}--profile <name>${colors.reset}       Skill profile tier: full (74), minimal (18), security (13), design (14) [default: full]
   ${colors.yellow}--auto-allow [preset]${colors.reset}  Apply autonomous command permissions after install (safe-dev | full-autonomous)
   ${colors.yellow}--agents <targets>${colors.reset}     Comma-separated harnesses: claude, gemini, codex, hermes, openclaw, vscode, desktop, all [default: all]
   ${colors.yellow}--profiles <ids>${colors.reset}       Comma-separated account profiles to sync (e.g. claude/work,agy/personal,all)
@@ -250,6 +254,9 @@ function parseArgs() {
     dryRun: false,
     audit: false,
     doctor: false,
+    security: false,
+    stocktake: false,
+    changed: false,
     json: false,
     html: false,
     dashboard: false,
@@ -285,6 +292,9 @@ function parseArgs() {
     if (arg === 'help' || arg === '--help' || arg === '-h') options.help = true;
     else if (arg === 'audit' || arg === '--audit') options.audit = true;
     else if (arg === 'doctor' || arg === '--doctor') options.doctor = true;
+    else if (arg === '--security') options.security = true;
+    else if (arg === 'stocktake' || arg === '--stocktake') options.stocktake = true;
+    else if (arg === '--changed') options.changed = true;
     else if (arg === '--json') options.json = true;
     else if (arg === '--html') options.html = true;
     else if (arg === 'dashboard' || arg === '--dashboard') options.dashboard = true;
@@ -359,7 +369,7 @@ function parseArgs() {
 
 async function main() {
   const options = parseArgs();
-  if (!(options.doctor && options.json)) {
+  if (!((options.doctor || options.stocktake) && options.json)) {
     printBanner();
     await checkForUpdates();
   }
@@ -369,13 +379,32 @@ async function main() {
     process.exit(0);
   }
 
+  if (options.stocktake) {
+    const report = runStocktake({ rootDir: __dirname, changedOnly: options.changed });
+    if (options.json) {
+      console.log(JSON.stringify(report, null, 2));
+    } else {
+      console.log(`${colors.bold}${colors.cyan}=== Heimdall Skill Stocktake (${report.status.toUpperCase()} — ${report.scannedCount}/${report.totalSkills} skills) ===${colors.reset}\n`);
+      if (report.findings.length === 0) {
+        console.log(`  ${colors.green}✔${colors.reset} All audited skills passed frontmatter, catalog, doctrine, and trigger checks.\n`);
+      } else {
+        for (const f of report.findings) {
+          const icon = f.severity === 'fail' ? `${colors.red}✖${colors.reset}` : `${colors.yellow}⚠${colors.reset}`;
+          console.log(`  ${icon} ${colors.bold}[${f.rule}]${colors.reset} ${f.skill}: ${f.message}`);
+        }
+        console.log(`\n  Summary: ${report.summary.fail} fail, ${report.summary.warn} warn (${report.summary.total} findings)\n`);
+      }
+    }
+    process.exit(report.status === 'fail' ? 1 : 0);
+  }
+
   if (options.doctor) {
     if (options.html) {
       const dash = generateDashboard({ rootDir: __dirname, repoDir: process.cwd(), outPath: options.outPath, openBrowser: !options.noOpen });
       console.log(`${colors.green}✔ Dashboard generated at ${dash.outPath}${colors.reset}`);
       process.exit(dash.doctorStatus === 'fail' ? 1 : 0);
     }
-    const report = runDoctor({ rootDir: __dirname, repoDir: process.cwd() });
+    const report = runDoctor({ rootDir: __dirname, repoDir: process.cwd(), security: options.security });
     if (options.json) {
       console.log(JSON.stringify(report, null, 2));
     } else {
@@ -763,7 +792,11 @@ async function main() {
             }
             console.log(`   ${colors.green}✔ Synchronized lifecycle hooks to ${targetHookDir}${colors.reset}`);
             if (agent === 'claude') {
-              registerClaudeHooks(targetHookDir, options.dryRun);
+              registerClaudeHooks(targetHookDir, options.dryRun, parentDir);
+            } else if (agent === 'gemini') {
+              registerAntigravityHooks(targetHookDir, options.dryRun, parentDir);
+            } else if (agent === 'codex') {
+              registerCodexHooks(targetHookDir, options.dryRun, parentDir);
             }
           }
         }

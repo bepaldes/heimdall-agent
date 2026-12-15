@@ -4,6 +4,13 @@ description: >
   Heimdall Database & Data Storage Architect. Governs schema migrations, normalization,
   query optimization, connection pooling, and transaction safety across PostgreSQL, SQLite, MySQL, and NoSQL.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Write
+  - Bash
 skills:
   - postgres-best-practices
   - systematic-debugging

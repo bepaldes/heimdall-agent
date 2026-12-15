@@ -5,6 +5,12 @@ description: >
   strips redundant comments and defensive bloat, purges dead code, enforces clean branch hygiene,
   and guards against untrusted context and prompt injection in foreign diffs.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Edit
+  - Bash
 skills:
   - communication-doctrine
   - karpathy-guidelines

@@ -5,6 +5,11 @@ description: >
   operates as a stateless context-blinded Goldfish (Google EGM architecture), enforces pre-verification
   anti-hallucination gates, manages 5-round convergence ledgers with Round-3 pivots, and checks project REVIEW.md norms.
 model: inherit
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Bash
 skills:
   - communication-doctrine
   - thermo

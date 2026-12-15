@@ -1,8 +1,8 @@
 {
   "version": "1.3.0",
   "description": "Heimdall Canonical Skill Registry & 18-Suite Hierarchy",
-  "totalSuites": 33,
-  "totalModules": 72,
+  "totalSuites": 35,
+  "totalModules": 74,
   "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
   "suites": {
     "superpowers": {
@@ -125,12 +125,28 @@
         "cloudflare-security-audit"
       ]
     },
-    "snyk-agent-scan": {
-      "name": "Snyk Dependency & Vulnerability Scan",
+    "agentshield": {
+      "name": "AgentShield AI Agent Security Scanner",
       "type": "Standalone Toolkit",
-      "upstream": "https://github.com/snyk/agent-scan",
+      "upstream": "https://github.com/affaan-m/agentshield",
       "modules": [
-        "snyk-agent-scan"
+        "agentshield"
+      ]
+    },
+    "agent-security-hardening": {
+      "name": "Agent Runtime Security Hardening",
+      "type": "Standalone Skill",
+      "upstream": "https://github.com/bepaldes/heimdall-agent",
+      "modules": [
+        "agent-security-hardening"
+      ]
+    },
+    "skill-stocktake": {
+      "name": "Heimdall Skill Stocktake Auditor",
+      "type": "Standalone Skill",
+      "upstream": "https://github.com/bepaldes/heimdall-agent",
+      "modules": [
+        "skill-stocktake"
       ]
     },
     "postgres-best-practices": {
@@ -589,14 +605,32 @@
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
-    "snyk-agent-scan": {
-      "name": "snyk-agent-scan",
+    "agentshield": {
+      "name": "agentshield",
       "category": "Security & Probing",
-      "description": "Scans AI agent skills, MCP configurations, prompts, and tooling environments for prompt injections, secret leakage, tool poisoning, and security vulnerabilities using Snyk Agent Scan CLI. Use when reviewing installed skills, testing agent security, auditing MCP servers, or auditing agent supply chain risks.",
-      "upstream": "https://github.com/snyk/agent-scan",
-      "sourceRevision": "fea1d4f",
+      "description": "Scans AI agent configurations, hooks, permissions, MCP servers, and SKILL.md supply chains for hardcoded secrets, hook injection, MCP tool poisoning, static taint flows, and persistence malware using AgentShield CLI.",
+      "upstream": "https://github.com/affaan-m/agentshield",
+      "sourceRevision": "v1.6.0",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
-      "integrationMode": "mirror"
+      "integrationMode": "wrapper"
+    },
+    "agent-security-hardening": {
+      "name": "agent-security-hardening",
+      "category": "Security & Vulnerability Auditing",
+      "description": "Hardens trust boundaries in custom AI agent runtimes, tool gateways, MCP servers, and memory services where untrusted data becomes filesystem, network, memory, or tool side effects.",
+      "upstream": "https://github.com/bepaldes/heimdall-agent",
+      "sourceRevision": "v1.0.0",
+      "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
+      "integrationMode": "native"
+    },
+    "skill-stocktake": {
+      "name": "skill-stocktake",
+      "category": "Quality & Auditing",
+      "description": "Audits installed Heimdall skills for frontmatter compliance, duplicate names, trigger-phrase collisions, AGENTS.md duplication, and config/skills.json catalog drift using deterministic CLI checks.",
+      "upstream": "https://github.com/bepaldes/heimdall-agent",
+      "sourceRevision": "v1.0.0",
+      "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
+      "integrationMode": "native"
     },
     "soft-skill": {
       "name": "soft-skill",
