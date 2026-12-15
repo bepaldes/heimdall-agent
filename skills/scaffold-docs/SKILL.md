@@ -68,7 +68,7 @@ Embed these in relevant docs as "Related Heimdall Skills":
 - IMPLEMENTATION_PLAN.md → `writing-plans`, `executing-plans`
 - TESTING.md → `test-driven-development`, `verification-before-completion`
 - DEPLOYMENT.md → `finishing-a-development-branch`
-- DESIGN_SYSTEM.md → `taste-skill`, `antislop-ui`, `antislop-human`
+- DESIGN_SYSTEM.md → `impeccable`, `ui-ux-pro-max`, `antislop-human`
 
 ### Playbook Hooks
 Reference these playbooks where relevant:

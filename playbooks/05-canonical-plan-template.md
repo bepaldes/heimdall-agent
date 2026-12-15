@@ -25,7 +25,7 @@
 - [x] `karpathy-guidelines` — Simplicity first, surgical edits, no speculative bloat
 - [x] `antislop` — Clean comments, no AI boilerplate, accessible contrast
 - [x] `communication-doctrine` — BLUF macro layout, STE imperative steps (<=20 words), zero vague qualifiers
-- [x] `taste-skill` — [Required for UI / Features] Design Read declared, design system tokens enforced
+- [x] `impeccable` — [Required for UI / Features] Surface mode declared, design system tokens and pre-ship critique enforced
 
 ## 2. Context & Design Read (Omit if non-UI / backend-only)
 - **Design Read**: Reading this as: <page kind> for <audience>, with <vibe>, leaning toward <design system / tokens>.
@@ -94,7 +94,7 @@
 1. **Section 1: Active Skills & Directives Checklist**:
    - Must explicitly list all active skills governing execution.
    - Baseline minimum: `brainstorming`, `karpathy-guidelines`, `antislop`, `communication-doctrine`.
-   - Any UI, styling, or frontend surface requires `taste-skill`.
+   - Any UI, styling, or frontend surface requires `impeccable` (and `ui-ux-pro-max` when seeding a greenfield design system).
 2. **Section 2: Context & Design Read (Conditional)**:
    - Required only for user-facing features or UI changes; omit for pure backend, CLI, or doc tasks.
    - Must declare page kind, target audience, aesthetic vibe, and exact design token mappings.

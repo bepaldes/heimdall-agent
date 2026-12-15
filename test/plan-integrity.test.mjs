@@ -90,8 +90,8 @@ test('Canonical Plan, Orchestrator, Reviewer & Doctrine Integrity', async (t) =>
     const validPlan = `
 | Task ID | Phase & Task Description | Heimdall Agent Persona | Required Skills (\`SKILL.md\`) | Assigned Model | Effort | Harness (\`--kind\`) | Selection Rationale | Cross-Reviewer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| T1 | Core logic | \`code-sentinel\` | \`karpathy-guidelines\` | \`claude-opus-5-5\` | \`high\` | \`claude\` | Workhorse | \`gemini-4-hydrogen\` (\`agents/reviewer.md\`) |
-| T2 | E2E suite | \`tester\` | \`verification-before-completion\` | \`gpt-6-astra\` | \`high\` | \`codex\` | Long agentic run | \`claude-opus-5-5\` (\`agents/reviewer.md\`) |
+| T1 | Core logic | \`code-sentinel\` | \`karpathy-guidelines\` | \`z-ai/glm-5.3\` | \`high\` | \`claude\` | Workhorse | \`gemini-4-hydrogen\` (\`agents/reviewer.md\`) |
+| T2 | E2E suite | \`tester\` | \`verification-before-completion\` | \`tencent/Hy4-preview\` | \`high\` | \`claude\` | Long agentic run | \`z-ai/glm-5.3\` (\`agents/reviewer.md\`) |
 `;
     const ok = validatePlanAllocations(validPlan, ROOT);
     assert.equal(ok.valid, true, `Expected valid plan, got errors: ${ok.errors.join('; ')}`);
@@ -99,8 +99,8 @@ test('Canonical Plan, Orchestrator, Reviewer & Doctrine Integrity', async (t) =>
     const badPlan = `
 | Task ID | Phase & Task Description | Heimdall Agent Persona | Required Skills (\`SKILL.md\`) | Assigned Model | Effort | Harness (\`--kind\`) | Selection Rationale | Cross-Reviewer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| T1 | Same family review | \`code-sentinel\` | \`karpathy-guidelines\` | \`claude-sonnet-5-5\` | \`medium\` | \`claude\` | Fast | \`claude-opus-5-5\` |
-| T2 | Wrong harness | \`tester\` | \`verification-before-completion\` | \`gemini-4-hydrogen\` | \`medium\` | \`claude\` | Mismatch | \`gpt-6-astra\` |
+| T1 | Same family review | \`code-sentinel\` | \`karpathy-guidelines\` | \`z-ai/glm-5.3-flash\` | \`medium\` | \`claude\` | Fast | \`z-ai/glm-5.3\` |
+| T2 | Wrong harness | \`tester\` | \`verification-before-completion\` | \`gemini-4-hydrogen\` | \`medium\` | \`claude\` | Mismatch | \`z-ai/glm-5.3\` |
 | T3 | Unknown model | \`reviewer\` | \`antislop\` | \`nonexistent-model-99\` | \`low\` | \`claude\` | Invalid | \`gemini-4-hydrogen\` |
 `;
     const bad = validatePlanAllocations(badPlan, ROOT);

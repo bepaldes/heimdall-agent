@@ -4,13 +4,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT" /></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18.0.0-339933.svg?style=flat-square&logo=node.js&logoColor=white" alt="Node >= 18" /></a>
   <a href="#10-predefined-agent-personas"><img src="https://img.shields.io/badge/agents-10%20predefined-orange.svg?style=flat-square" alt="Agents: 10 Predefined" /></a>
-  <a href="#skill-inventory-80-modules-across-35-toolkits"><img src="https://img.shields.io/badge/skills-35%20toolkits%20%2880%20modules%29-blueviolet.svg?style=flat-square" alt="Skills: 35 Toolkits (80 Modules)" /></a>
+  <a href="#skill-inventory-68-modules-across-7-toolkits"><img src="https://img.shields.io/badge/skills-7%20toolkits%20%2868%20modules%29-blueviolet.svg?style=flat-square" alt="Skills: 7 Toolkits (68 Modules)" /></a>
   <a href="#supported-tools--runtimes"><img src="https://img.shields.io/badge/runtimes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Hermes%20%7C%20OpenClaw-black.svg?style=flat-square" alt="Runtimes" /></a>
 </p>
 
 Language / Idioma: **English** | [Português (Brasil)](README.pt-BR.md)
 
-Heimdall keeps your AI coding setup in one repo and synchronizes **10 specialized agent personas** and **80 modular skills** across Google Antigravity, Claude Code, OpenAI Codex CLI, Hermes Agent, OpenClaw, OpenDesign, and Claude Desktop using native junctions and symlinks.
+Heimdall keeps your AI coding setup in one repo and synchronizes **10 specialized agent personas** and **68 modular skills** across Google Antigravity, Claude Code, OpenAI Codex CLI, Hermes Agent, OpenClaw, OpenDesign, and Claude Desktop using native junctions and symlinks.
 
 ---
 
@@ -34,7 +34,7 @@ Heimdall keeps your AI coding setup in one repo and synchronizes **10 specialize
 If you use more than one AI coding client, your instructions, skills, and MCP configs drift apart fast. Heimdall holds one copy of everything in this repository and links it into each installed tool on Windows, macOS, and Linux.
 
 What gets linked:
-* **Modular Skills**: 80 task-activated capabilities (database design, security checks, design tokens, debugging, PR writing, issue triage) that load only when relevant instead of sitting in every prompt.
+* **Modular Skills**: 68 task-activated capabilities (database design, security checks, design tokens, debugging, PR writing, issue triage) that load only when relevant instead of sitting in every prompt.
 * **Specialized Agent Personas**: 10 predefined roles (`orchestrator`, `tester`, `frontend-designer`, `mobile-designer`, `reviewer`, `security-auditor`, `database-architect`, `code-sentinel`, `modernizer`, `cloud-engineer`) with scoped tool allowlists.
 * **Shared rules (`AGENTS.md`)**: One baseline across all harnesses for planning before coding, TDD, small diffs, and runtime safety hooks.
 
@@ -84,7 +84,7 @@ Running setup creates NTFS junctions on Windows or symlinks on macOS and Linux f
 
 | Source in repo | Target location | What it does |
 | :--- | :--- | :--- |
-| `skills/` | `~/.<tool>/skills/` | 80 domain toolkits loaded on demand. |
+| `skills/` | `~/.<tool>/skills/` | 68 domain toolkits loaded on demand. |
 | `agents/` | `~/.<tool>/agents/` | 10 specialized agent persona definitions. |
 | `hooks/` | `~/.claude/hooks/`<br>`~/.gemini/config/hooks.json`<br>`~/.codex/hooks.json` | Lifecycle hooks for Claude Code, Antigravity, and Codex CLI. |
 | `hooks/git/` | `.git/hooks/` (optional) | Native Git `pre-push` hook for any repo. |
@@ -159,7 +159,7 @@ Run `node setup.mjs` (or `heimdall`) with no flags to use the interactive menu.
 
 | Profile | Skills | Predefined Agents | Included | Good for |
 | :--- | :---: | :---: | :--- | :--- |
-| **`full`** *(Default)* | 80 | 10 | Everything: planning, architecture, design, security, database, hygiene. | Daily work across all tools |
+| **`full`** *(Default)* | 68 | 10 | Everything: planning, architecture, design, security, database, hygiene. | Daily work across all tools |
 | **`minimal`** | 18 | 4 | Core 4 personas (`orchestrator`, `tester`, `code-sentinel`, `reviewer`) and core skills. | Lighter setups or smaller context limits |
 | **`security`** | 13 | 4 | AppSec and agent-config security (`orchestrator`, `security-auditor`, `tester`, `reviewer`). | Security audits and hardening |
 | **`design`** | 13 | 4 | Web and mobile UI (`orchestrator`, `frontend-designer`, `mobile-designer`, `code-sentinel`). | Frontend and design-system work |
@@ -337,134 +337,118 @@ Templates in `agents/*.md` use `model: inherit` for portability. `heimdall sync`
 
 ---
 
-<a id="skill-inventory-80-modules-across-35-toolkits"></a>
-### Skill Inventory (80 Modules Across 35 Toolkits)
+<a id="skill-inventory-68-modules-across-7-toolkits"></a>
+### Skill Inventory (68 Modules Across 7 Toolkits)
 
-Heimdall organizes capabilities into **6 Core Multi-Skill Suites (51 modules)** and **29 Standalone Toolkits (29 modules)**:
-
-#### Core Multi-Skill Suites (6 Suites / 51 Modules)
+Heimdall organizes all **68 modular skills** into **7 Usage Domains** aligned with the engineering lifecycle (upstream sources are tracked per skill in [`config/skills.json`](config/skills.json)):
 
 <details open>
-<summary><b>1. Superpowers Engineering Suite (15 modules) (<a href="https://github.com/obra/superpowers">obra/superpowers</a>)</b></summary>
+<summary><b>1. Onboarding, Discovery &amp; Planning (11 modules)</b></summary>
 
+- `onboard`: Interviews you once per repo to record stack, test/build commands, and deploy targets in `.heimdall/workspace.md`.
+- `scaffold-docs`: Generates a 14-document project baseline plus root `AGENTS.md` and `CLAUDE.md` from `/onboard`.
+- `wayfinder`: Maps a repository's structure, entry points, and dependency boundaries before edits.
 - `brainstorming`: Surfaces hidden assumptions and compares options before locking a design.
+- `grill-me`: Interactive requirement interview that resolves trade-offs before writing code.
+- `to-questionnaire`: Turns open questions for a client or teammate into an async Markdown questionnaire.
+- `to-spec`: Turns conversation context into a formal spec with user stories, seams, and testing decisions.
+- `to-tickets`: Splits a spec into ordered, self-contained implementation tickets.
 - `writing-plans`: Breaks work into small tasks with checkable completion criteria.
+- `prototype`: Builds quick throwaway logic or UI spikes to test an idea before writing production code.
+- `wizard`: Generates interactive bash scripts for manual setup steps (API keys, dashboards, CI secrets, cutovers).
+
+</details>
+
+<details>
+<summary><b>2. Architecture, Code Craft &amp; Restraint (10 modules)</b></summary>
+
+- `domain-modeling`: Active domain modeling, `GLOSSARY.md` upkeep, and Architecture Decision Records (ADRs).
+- `codebase-design`: Shared vocabulary for deep modules, interfaces, seams, adapters, leverage, and locality.
+- `improve-codebase-architecture`: Finds shallow modules to deepen and writes visual HTML reports.
+- `setup-ts-deep-modules`: Wires `dependency-cruiser` into TypeScript repos to enforce entry-point boundaries and block cycles.
+- `postgres-best-practices`: Supabase PostgreSQL guidelines for schemas, indexing, connection pooling, and RLS policies.
+- `clean-code` (`ub-mode`): Uncle Bob Clean Code discipline with TDD cycles and complexity limits.
+- `karpathy-guidelines`: Write minimal code, avoid speculative options, state assumptions, and leave unrelated code alone.
+- `ponytail`: Pragmatic decision ladder: check YAGNI, existing codebase helpers, standard library, and native platform features before adding dependencies.
+- `pstack-discipline`: Four engineering rules: prove it works, fix root causes, test behavior instead of internals, and subtract before adding.
+- `project-hygiene`: Finds dead code, unused exports, circular dependencies, and stale build caches.
+
+</details>
+
+<details>
+<summary><b>3. Execution, Testing &amp; Delivery (9 modules)</b></summary>
+
 - `executing-plans`: Runs a plan step by step and stops when output does not match expectations.
 - `subagent-driven-development`: Splits large tasks across isolated subagents with focused briefs.
 - `dispatching-parallel-agents`: Runs independent subagents in parallel on separate branches.
+- `using-git-worktrees`: Isolates parallel branch work without dirtying the main working tree.
 - `test-driven-development`: Enforces failing tests before code, public-seam testing, and avoiding coupled or tautological tests.
 - `systematic-debugging`: Builds a fast red-capable repro loop, ranks 3 to 5 falsifiable hypotheses, tags temporary logs, and cleans up after fixing.
 - `verification-before-completion`: Requires passing tests and live checks before calling work done.
 - `finishing-a-development-branch`: Checks branch state, tests, and docs before merging.
-- `using-git-worktrees`: Isolates parallel branch work without dirtying the main working tree.
-- `requesting-code-review`: Packages diffs (including untracked files) and splits Standards vs. Spec review axes.
-- `receiving-code-review`: Evaluates review comments objectively and verifies each fix.
-- `using-superpowers`: Coordinates multi-agent workflows across complex tasks.
-- `diagnosing-superpowers`: Troubleshoots broken skill resolution and harness setup.
-- `writing-skills`: Authors and tests skills using positive framing, leading words, and no-op pruning.
+- `pr`: Writes visual PR bodies with diagrams or diff sketches, before/after evidence, and merge-danger notes.
 
 </details>
 
 <details>
-<summary><b>2. Taste Design Studio (10 modules) (<a href="https://github.com/Leonxlnx/taste-skill">Leonxlnx/taste-skill</a>)</b></summary>
+<summary><b>4. Frontend, UI/UX &amp; Accessibility (5 modules)</b></summary>
 
-- `taste-skill`: Keeps typography, spacing, and brand colors consistent across a UI.
-- `brandkit`: Manages design tokens, brand assets, and theme palettes.
-- `brutalist-skill`: High-contrast, grid-forward layouts with sharp borders.
-- `minimalist-skill`: Clean editorial layouts focused on type and whitespace.
-- `soft-skill`: Soft shadows, rounded surfaces, and subtle hover/press transitions.
-- `redesign-skill`: Reworks dated interfaces without breaking existing app logic.
-- `image-to-code-skill`: Translates wireframes and mockups into component code.
-- `stitch-skill`: Aligns layout spacing and responsive behavior across components.
-- `imagegen-frontend-web`: Generates web-sized visual assets and placeholders.
-- `imagegen-frontend-mobile`: Scaffolds mobile aspect ratios and responsive image assets.
-
-</details>
-
-<details>
-<summary><b>3. Anti-Slop Suite (6 modules) (<a href="https://github.com/miqdadbadjuber/anti-slop">miqdadbadjuber/anti-slop</a>)</b></summary>
-
-- `antislop`: Core filter against generic AI layouts, unmotivated visual trends, and fabricated claims.
-- `antislop-code`: Strips redundant comments, dead code, and speculative abstractions.
-- `antislop-copywriting`: Removes em dashes, AI buzzwords, filler phrases, and unsourced claims from prose and docs.
-- `antislop-ui`: Rejects default purple gradients, uniform pill radii, and unmotivated dark modes.
+- `impeccable`: Primary frontend craft, visual steering (`/typeset`, `/layout`, `/colorize`, `/distill`, `/bolder`, `/quieter`), `DESIGN.md` extraction, and pre-ship QA (`/critique`, `/audit`, `/polish`, `/harden`).
+- `ui-ux-pro-max`: Searchable local UI/UX design-system database (palettes, font pairings, chart types, UX guidelines, and 23 stacks) for greenfield `DESIGN.md` seeding.
+- `modern-web-guidance`: Google Chrome's skill pack for Baseline web APIs, Core Web Vitals, and frontend modernization.
 - `antislop-human`: Enforces WCAG contrast, keyboard navigation, visible focus states, and semantic HTML.
 - `antislop-layoutmobile`: Prevents horizontal overflow, clipped text, and undersized tap targets on mobile.
 
 </details>
 
 <details>
-<summary><b>4. Cross-Model Bridges (3 modules)</b></summary>
+<summary><b>5. Review, Quality &amp; Communication (11 modules)</b></summary>
 
-- `claude-collaborator`: Delegates deep architectural reviews to Claude Opus or Sonnet.
-- `gemini-collaborator`: Delegates large-context repo sweeps to Google Antigravity / Gemini.
-- `codex-collaborator`: Delegates adversarial diff reviews to OpenAI Codex CLI.
+- `requesting-code-review`: Packages diffs (including untracked files) and splits Standards vs. Spec review axes.
+- `receiving-code-review`: Evaluates review comments objectively and verifies each fix.
+- `council`: Runs 3 specialized Heimdall personas in parallel on a proposal or PR and summarizes agreements vs. conflicts.
+- `thermo`: Maintainability review focused on removing unnecessary layers, flattening nested conditionals, and checking module health.
+- `triage`: Runs a state machine on GitHub issues and external PRs, verifying repros and writing agent briefs.
+- `antislop`: Core filter against generic AI layouts, unmotivated visual trends, and fabricated claims.
+- `antislop-code`: Strips redundant comments, dead code, and speculative abstractions.
+- `antislop-copywriting`: Removes em dashes, AI buzzwords, filler phrases, and unsourced claims from prose and docs.
+- `communication-doctrine`: BLUF headers and Simplified Technical English (short imperative steps, zero vague qualifiers).
+- `caveman`: Cuts conversational filler while keeping code, commands, and diffs intact.
+- `output-skill`: Keeps code and file outputs complete without `...` placeholders or truncation.
 
 </details>
 
 <details>
-<summary><b>5. Trail of Bits AppSec Suite (3 modules) (<a href="https://github.com/trailofbits/skills">trailofbits/skills</a>)</b></summary>
+<summary><b>6. Security &amp; AppSec Auditing (10 modules)</b></summary>
 
+- `owasp-security`: Checks code against OWASP Top 10:2025, ASVS 5.0, LLM Top 10, and agentic risks.
+- `threat-modeling`: STRIDE threat modeling, trust-boundary mapping, and mitigation checks for APIs and infra.
+- `security-audit-sweep`: 4-phase audit covering route guards, IAM least-privilege, dependencies, and secret leaks.
+- `strix-security`: Runs differential HTTP requests across anonymous, regular-user, and admin identities to catch auth leaks.
+- `cloudflare-security-audit`: Audits Cloudflare edge rules, WAF policies, and CORS boundaries.
 - `trailofbits-audit-context`: Maps security assumptions, invariants, and trust dependencies.
 - `trailofbits-insecure-defaults`: Flags fail-open configurations and overly permissive defaults.
 - `trailofbits-triage-brocards`: Evaluates incoming vulnerability reports against 7 structured criteria.
+- `agentshield`: Local scanner for agent configs, hooks, permissions, MCP servers, and `SKILL.md` files (secrets, tool poisoning, taint flows, persistence).
+- `agent-security-hardening`: Hardens trust boundaries (`source -> parser -> validator -> side effect`) in custom agent runtimes and MCP gateways.
 
 </details>
 
 <details>
-<summary><b>6. Matt Pocock Engineering Suite (14 modules) (<a href="https://github.com/mattpocock/skills">mattpocock/skills</a>)</b></summary>
+<summary><b>7. Multi-Agent, MCP &amp; Skill Ops (12 modules)</b></summary>
 
-- `codebase-design`: Shared vocabulary for deep modules, interfaces, seams, adapters, leverage, and locality.
-- `domain-modeling`: Active domain modeling, `GLOSSARY.md` upkeep, and Architecture Decision Records (ADRs).
-- `improve-codebase-architecture`: Finds shallow modules to deepen and writes visual HTML reports.
-- `to-spec`: Turns conversation context into a formal spec with user stories, seams, and testing decisions.
-- `to-tickets`: Splits a spec into dependency-ordered vertical tracer-bullet tickets.
-- `wayfinder`: Charts multi-session work as decision maps separating settled choices from open fog.
-- `grill-me`: Round-by-round Design Tree Frontier interview with autonomous fact-finding before coding.
-- `handoff`: Writes timestamped, pointer-first temp handoff docs with Suggested Skills for the next agent.
-- `pr`: Writes visual PR bodies with diagrams or diff sketches, before/after evidence, and merge-danger notes.
-- `triage`: Runs a state machine on GitHub issues and external PRs, verifying repros and writing agent briefs.
-- `wizard`: Generates interactive bash scripts for manual setup steps (API keys, dashboards, CI secrets, cutovers).
-- `prototype`: Builds quick throwaway logic or UI spikes to test an idea before writing production code.
-- `to-questionnaire`: Turns open questions for a client or teammate into an async Markdown questionnaire.
-- `setup-ts-deep-modules`: Wires `dependency-cruiser` into TypeScript repos to enforce entry-point boundaries and block cycles.
-
-</details>
-
-#### Standalone Toolkits (29 Curated Toolkits / 29 Modules)
-
-<details open>
-<summary><b>Browse Standalone Toolkits</b></summary>
-
-- **`thermo`**: Maintainability review focused on removing unnecessary layers, flattening nested conditionals, and checking module health.
-- **`pstack-discipline`**: Four engineering rules: prove it works, fix root causes, test behavior instead of internals, and subtract before adding.
-- **`communication-doctrine`**: BLUF headers and Simplified Technical English (short imperative steps, zero vague qualifiers).
-- **`threat-modeling`**: STRIDE threat modeling, trust-boundary mapping, and mitigation checks for APIs and infra.
-- **`mcp-engineering`**: JSON-RPC 2.0 compliance, schema validation, and stdio/SSE transport rules for building MCP servers.
-- **`herdr`**: Controls Herdr panes, tabs, workspaces, and persistent peer agents (`herdr` CLI and `herdr-app`).
-- **`clean-code` (`ub-mode`)**: Uncle Bob Clean Code discipline with TDD cycles and complexity limits.
-- **`ponytail`**: Pragmatic decision ladder: check YAGNI, existing codebase helpers, standard library, and native platform features before adding dependencies.
-- **`karpathy-guidelines`**: Write minimal code, avoid speculative options, state assumptions, and leave unrelated code alone.
-- **`caveman`**: Cuts conversational filler while keeping code, commands, and diffs intact.
-- **`strix-security`**: Runs differential HTTP requests across anonymous, regular-user, and admin identities to catch auth leaks.
-- **`security-audit-sweep`**: 4-phase audit covering route guards, IAM least-privilege, dependencies, and secret leaks.
-- **`owasp-security`**: Checks code against OWASP Top 10:2025, ASVS 5.0, LLM Top 10, and agentic risks.
-- **`cloudflare-security-audit`**: Audits Cloudflare edge rules, WAF policies, and CORS boundaries.
-- **`agentshield`**: Local scanner for agent configs, hooks, permissions, MCP servers, and `SKILL.md` files (secrets, tool poisoning, taint flows, persistence).
-- **`agent-security-hardening`**: Hardens trust boundaries (`source -> parser -> validator -> side effect`) in custom agent runtimes and MCP gateways.
-- **`skill-stocktake`**: Deterministic audit of frontmatter, duplicate names, catalog drift, trigger collisions, and `AGENTS.md` duplication via `heimdall stocktake`.
-- **`postgres-best-practices`**: Supabase PostgreSQL guidelines for schemas, indexing, connection pooling, and RLS policies.
-- **`progressive-disclosure`**: Loads skill instructions on demand instead of dumping everything into the system prompt, and keeps subagent spawns minimal.
-- **`project-hygiene`**: Finds dead code, unused exports, circular dependencies, and stale build caches.
-- **`output-skill`**: Keeps code and file outputs complete without `...` placeholders or truncation.
-- **`ruminate`**: Mines Claude and Gemini session transcripts plus hook telemetry for recurring corrections, project-scoped instincts, and unwired guardrails.
-- **`modern-web-guidance`**: Google Chrome's skill pack for Baseline web APIs, Core Web Vitals, and frontend modernization.
-- **`mcp-cleanup`**: Kills orphaned MCP server processes left behind by crashed sessions.
-- **`mcp-sync`**: Resolves `config/mcp.template.json` to local paths and syncs across installed harnesses.
-- **`upstream-skill-sync`**: Audits upstream skill repos in `config/skills.json` and classifies updates (Safe 1:1, Selective Merge, or Reject).
-- **`onboard`**: Interviews you once per repo to record stack, test/build commands, and deploy targets in `.heimdall/workspace.md`.
-- **`scaffold-docs`**: Generates a 14-document project baseline plus root `AGENTS.md` and `CLAUDE.md` from `/onboard`.
-- **`council`**: Runs 3 specialized Heimdall personas in parallel on a proposal or PR and summarizes agreements vs. conflicts.
+- `herdr`: Controls Herdr panes, tabs, workspaces, and persistent peer agents (`herdr` CLI and `herdr-app`).
+- `handoff`: Writes a concise handoff summary so a fresh session picks up without losing context.
+- `ruminate`: Mines Claude and Gemini session transcripts plus hook telemetry for recurring corrections, project-scoped instincts, and unwired guardrails.
+- `progressive-disclosure`: Loads skill instructions on demand instead of dumping everything into the system prompt, and keeps subagent spawns minimal.
+- `using-superpowers`: Coordinates multi-agent workflows across complex tasks.
+- `diagnosing-superpowers`: Troubleshoots broken skill resolution and harness setup.
+- `writing-skills`: Authors and tests skills using positive framing, leading words, and no-op pruning.
+- `skill-stocktake`: Deterministic audit of frontmatter, duplicate names, catalog drift, trigger collisions, and `AGENTS.md` duplication via `heimdall stocktake`.
+- `upstream-skill-sync`: Audits upstream skill repos in `config/skills.json` and classifies updates (Safe 1:1, Selective Merge, or Reject).
+- `mcp-engineering`: JSON-RPC 2.0 compliance, schema validation, and stdio/SSE transport rules for building MCP servers.
+- `mcp-sync`: Resolves `config/mcp.template.json` to local paths and syncs across installed harnesses.
+- `mcp-cleanup`: Kills orphaned MCP server processes left behind by crashed sessions.
 
 </details>
 

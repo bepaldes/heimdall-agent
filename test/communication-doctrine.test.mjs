@@ -27,9 +27,10 @@ test('Communication Doctrine (BLUF & STE) Invariants', async (t) => {
     assert.equal(fs.existsSync(configPath), true, 'skills.json should exist');
     const data = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 
-    assert.ok(data.suites['communication-doctrine'], 'Should be listed in suites');
+    const inSuites = Object.values(data.suites || {}).some(s => Array.isArray(s.modules) && s.modules.includes('communication-doctrine'));
+    assert.ok(inSuites, 'Should be listed in a suite');
     assert.ok(data.skills['communication-doctrine'], 'Should be listed in skills');
-    assert.equal(data.skills['communication-doctrine'].category, 'Communication & Planning');
+    assert.match(data.skills['communication-doctrine'].category, /Communication/i);
     assert.equal(data.totalModules, Object.keys(data.skills).length, 'totalModules should match total skills');
   });
 

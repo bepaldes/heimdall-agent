@@ -14,9 +14,8 @@ tools:
 skills:
   - antislop-layoutmobile
   - antislop-human
-  - antislop-ui
-  - imagegen-frontend-mobile
-  - taste-skill
+  - impeccable
+  - ui-ux-pro-max
 ---
 
 # Heimdall Mobile & Responsive UI Engineer

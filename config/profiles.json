@@ -2,7 +2,7 @@
   "profiles": {
     "full": {
       "name": "Full Powerhouse",
-      "description": "Complete 80-skill suite & 10 predefined agents: Process, Anti-Slop, Design, Security, Hygiene, and Cross-Agent Bridges.",
+      "description": "Complete 68-skill suite & 10 predefined agents: Process, Anti-Slop, Design, Security, Hygiene, and Cross-Agent Bridges.",
       "skills": "*",
       "agents": "*"
     },
@@ -19,8 +19,8 @@
         "antislop",
         "antislop-code",
         "antislop-human",
-        "antislop-ui",
-        "taste-skill",
+        "antislop-copywriting",
+        "impeccable",
         "test-driven-development",
         "verification-before-completion",
         "systematic-debugging",
@@ -62,22 +62,17 @@
       ]
     },
     "design": {
-      "name": "Frontend & Taste Studio",
-      "description": "13-skill design engineering, modern web platform guidance, token systems, responsive mobile layouts, and aesthetic craftsmanship.",
+      "name": "Frontend & Design Craft",
+      "description": "8-skill design engineering: impeccable craft and audits, ui-ux-pro-max seeding, antislop accessibility/mobile/copy guardrails, and modern web guidance.",
       "skills": [
-        "taste-skill",
-        "brandkit",
-        "stitch-skill",
-        "soft-skill",
-        "minimalist-skill",
-        "brutalist-skill",
-        "redesign-skill",
-        "antislop-ui",
+        "impeccable",
+        "ui-ux-pro-max",
+        "antislop",
+        "antislop-copywriting",
+        "antislop-human",
         "antislop-layoutmobile",
-        "image-to-code-skill",
-        "imagegen-frontend-web",
-        "imagegen-frontend-mobile",
-        "modern-web-guidance"
+        "modern-web-guidance",
+        "prototype"
       ],
       "agents": [
         "orchestrator",

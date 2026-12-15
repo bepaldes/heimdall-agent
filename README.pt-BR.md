@@ -4,13 +4,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="Licença: MIT" /></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18.0.0-339933.svg?style=flat-square&logo=node.js&logoColor=white" alt="Node >= 18" /></a>
   <a href="#10-personas-de-agentes-predefinidas"><img src="https://img.shields.io/badge/agents-10%20predefinidos-orange.svg?style=flat-square" alt="Agentes: 10 Predefinidos" /></a>
-  <a href="#inventario-de-skills-80-modulos-em-35-toolkits"><img src="https://img.shields.io/badge/skills-35%20toolkits%20%2880%20m%C3%B3dulos%29-blueviolet.svg?style=flat-square" alt="Skills: 35 Toolkits (80 Módulos)" /></a>
+  <a href="#inventario-de-skills-68-modulos-em-7-toolkits"><img src="https://img.shields.io/badge/skills-7%20toolkits%20%2868%20m%C3%B3dulos%29-blueviolet.svg?style=flat-square" alt="Skills: 7 Toolkits (68 Módulos)" /></a>
   <a href="#ferramentas-e-runtimes-suportados"><img src="https://img.shields.io/badge/runtimes-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Hermes%20%7C%20OpenClaw-black.svg?style=flat-square" alt="Runtimes" /></a>
 </p>
 
 Idioma / Language: [English](README.md) | **Português (Brasil)**
 
-O Heimdall guarda toda a sua configuração de agentes de código em um único repositório e sincroniza **10 personas de agentes especializados** e **80 skills modulares** no Google Antigravity, Claude Code, OpenAI Codex CLI, Hermes Agent, OpenClaw, OpenDesign e Claude Desktop via junctions e symlinks, sem duplicar arquivos.
+O Heimdall guarda toda a sua configuração de agentes de código em um único repositório e sincroniza **10 personas de agentes especializados** e **68 skills modulares** no Google Antigravity, Claude Code, OpenAI Codex CLI, Hermes Agent, OpenClaw, OpenDesign e Claude Desktop via junctions e symlinks, sem duplicar arquivos.
 
 ---
 
@@ -34,7 +34,7 @@ O Heimdall guarda toda a sua configuração de agentes de código em um único r
 Quem usa mais de um cliente de IA no dia a dia acaba com prompts, skills e arquivos de MCP dessincronizados em várias pastas. O Heimdall mantém uma única cópia neste repositório e cria links nativos para cada ferramenta instalada no Windows, macOS e Linux.
 
 O que ele sincroniza:
-* **Skills Modulares**: 80 capacidades ativadas sob demanda (banco de dados, auditoria de segurança, design tokens, debugging, PRs, triagem de issues) que só carregam quando a tarefa pede, sem desperdiçar contexto.
+* **Skills Modulares**: 68 capacidades ativadas sob demanda (banco de dados, auditoria de segurança, design tokens, debugging, PRs, triagem de issues) que só carregam quando a tarefa pede, sem desperdiçar contexto.
 * **Personas de Agentes Especializados**: 10 papéis predefinidos (`orchestrator`, `tester`, `frontend-designer`, `mobile-designer`, `reviewer`, `security-auditor`, `database-architect`, `code-sentinel`, `modernizer`, `cloud-engineer`), cada um com suas próprias permissões de ferramentas.
 * **Regras compartilhadas (`AGENTS.md`)**: um padrão único em todos os harnesses para planejar antes de codar, exigir TDD, manter diffs pequenos e bloquear comandos perigosos.
 
@@ -84,7 +84,7 @@ A instalação cria junctions NTFS no Windows ou symlinks no macOS/Linux ligando
 
 | Origem no repo | Destino | Função |
 | :--- | :--- | :--- |
-| `skills/` | `~/.<ferramenta>/skills/` | 80 toolkits de domínio carregados sob demanda. |
+| `skills/` | `~/.<ferramenta>/skills/` | 68 toolkits de domínio carregados sob demanda. |
 | `agents/` | `~/.<ferramenta>/agents/` | 10 definições de personas de agentes especializados. |
 | `hooks/` | `~/.claude/hooks/`<br>`~/.gemini/config/hooks.json`<br>`~/.codex/hooks.json` | Hooks de ciclo de vida para Claude Code, Antigravity e Codex CLI. |
 | `hooks/git/` | `.git/hooks/` (opcional) | Hook nativo `pre-push` do Git para qualquer repositório. |
@@ -159,7 +159,7 @@ Rode `node setup.mjs` (ou `heimdall`) sem flags para abrir o menu interativo.
 
 | Perfil | Skills | Agentes Predefinidos | O que inclui | Bom para |
 | :--- | :---: | :---: | :--- | :--- |
-| **`full`** *(Padrão)* | 80 | 10 | Tudo: planejamento, arquitetura, design, segurança, banco e higiene. | Uso diário em todas as ferramentas |
+| **`full`** *(Padrão)* | 68 | 10 | Tudo: planejamento, arquitetura, design, segurança, banco e higiene. | Uso diário em todas as ferramentas |
 | **`minimal`** | 18 | 4 | 4 personas centrais (`orchestrator`, `tester`, `code-sentinel`, `reviewer`) e skills essenciais. | Máquinas mais leves ou limites menores de contexto |
 | **`security`** | 13 | 4 | AppSec e segurança de agentes (`orchestrator`, `security-auditor`, `tester`, `reviewer`). | Auditorias de segurança e hardening |
 | **`design`** | 13 | 4 | UI web e mobile (`orchestrator`, `frontend-designer`, `mobile-designer`, `code-sentinel`). | Frontend e design systems |
@@ -337,134 +337,118 @@ Os arquivos em `agents/*.md` usam `model: inherit` para continuarem portáteis. 
 
 ---
 
-<a id="inventario-de-skills-80-modulos-em-35-toolkits"></a>
-### Inventário de Skills (80 Módulos em 35 Toolkits)
+<a id="inventario-de-skills-68-modulos-em-7-toolkits"></a>
+### Inventário de Skills (68 Módulos em 7 Toolkits)
 
-O Heimdall organiza as capacidades em **6 Suítes Multi-Skill Principais (51 módulos)** e **29 Toolkits Independentes (29 módulos)**:
-
-#### Suítes Multi-Skill Principais (6 Suítes / 51 Módulos)
+O Heimdall organiza todas as **68 skills modulares** em **7 Domínios de Uso** alinhados ao ciclo de engenharia (os repositórios upstream continuam rastreados por skill em [`config/skills.json`](config/skills.json)):
 
 <details open>
-<summary><b>1. Suíte Superpowers (15 módulos) (<a href="https://github.com/obra/superpowers">obra/superpowers</a>)</b></summary>
+<summary><b>1. Onboarding, Descoberta e Planejamento (11 módulos)</b></summary>
 
+- `onboard`: Faz uma entrevista rápida por projeto para salvar stack, comandos de teste/build e deploy em `.heimdall/workspace.md`.
+- `scaffold-docs`: Gera a documentação base de 14 arquivos do projeto mais `AGENTS.md` e `CLAUDE.md` a partir do `/onboard`.
+- `wayfinder`: Mapeia estrutura, pontos de entrada e fronteiras de dependência do repositório antes de editar.
 - `brainstorming`: Levanta premissas escondidas e compara opções antes de fechar o design.
+- `grill-me`: Entrevista interativa de requisitos que resolve trade-offs antes de escrever código.
+- `to-questionnaire`: Transforma decisões que dependem de terceiros em questionários assíncronos em Markdown.
+- `to-spec`: Transforma a conversa em uma spec formal com histórias de usuário, *seams* e estratégia de testes.
+- `to-tickets`: Divide a spec em tickets ordenados e autocontidos para implementação.
 - `writing-plans`: Quebra o trabalho em tarefas pequenas com critérios claros de conclusão.
+- `prototype`: Cria protótipos descartáveis rápidos (HTML único ou rota mínima) para testar uma ideia antes do código final.
+- `wizard`: Gera scripts bash interativos para tarefas manuais (chaves de API, dashboards, segredos de CI, cutovers).
+
+</details>
+
+<details>
+<summary><b>2. Arquitetura, Qualidade de Código e Restrição (10 módulos)</b></summary>
+
+- `domain-modeling`: Modelagem de domínio, manutenção de `GLOSSARY.md` e ADRs.
+- `codebase-design`: Vocabulário comum para módulos profundos, interfaces, *seams*, adaptadores e localidade.
+- `improve-codebase-architecture`: Encontra módulos rasos para aprofundar e gera relatórios visuais em HTML.
+- `setup-ts-deep-modules`: Configura `dependency-cruiser` em projetos TypeScript para exigir imports apenas pelos entry points e bloquear ciclos.
+- `postgres-best-practices`: Guia da Supabase para schemas PostgreSQL, índices, connection pooling e políticas RLS.
+- `clean-code` (`ub-mode`): Práticas de Clean Code do Uncle Bob com TDD e limites claros de complexidade.
+- `karpathy-guidelines`: Código mínimo, sem opções especulativas, deixando claro o que foi assumido e sem mexer no que não foi pedido.
+- `ponytail`: Ordem prática de decisão: YAGNI, reuso no próprio repo, biblioteca padrão e recursos nativos antes de instalar dependências.
+- `pstack-discipline`: Quatro regras práticas: provar que funciona, corrigir a causa raiz, testar comportamento (não internos) e subtrair antes de adicionar.
+- `project-hygiene`: Acha código morto, exports sem uso, dependências circulares e caches velhos.
+
+</details>
+
+<details>
+<summary><b>3. Execução, Testes e Entrega (9 módulos)</b></summary>
+
 - `executing-plans`: Executa o plano passo a passo e para se algum comando der resultado inesperado.
 - `subagent-driven-development`: Divide tarefas grandes entre subagentes isolados com escopo fechado.
 - `dispatching-parallel-agents`: Roda subagentes independentes em paralelo em branches separadas.
+- `using-git-worktrees`: Isola trabalho paralelo em worktrees sem sujar a árvore principal.
 - `test-driven-development`: Exige teste falhando antes do código, testes na interface pública e proteção contra testes acoplados ou tautológicos.
 - `systematic-debugging`: Monta um loop rápido de reprodução, lista 3 a 5 hipóteses falsificáveis, marca logs temporários e limpa tudo ao final.
 - `verification-before-completion`: Exige testes passando e checagem real antes de dar a tarefa por encerrada.
 - `finishing-a-development-branch`: Revisa branch, testes e documentação antes do merge.
-- `using-git-worktrees`: Isola trabalho paralelo em worktrees sem sujar a árvore principal.
-- `requesting-code-review`: Prepara o diff (incluindo arquivos untracked) e separa o review nos eixos Standards e Spec.
-- `receiving-code-review`: Avalia comentários de review com objetividade e verifica cada ajuste.
-- `using-superpowers`: Coordena fluxos multiagente em tarefas maiores.
-- `diagnosing-superpowers`: Diagnostica problemas de carregamento de skills e setup de harnesses.
-- `writing-skills`: Cria e testa skills com escrita direta, palavras-âncora e remoção de instruções inúteis.
+- `pr`: Escreve descrições visuais de PR com diagramas ou diffs, evidência Antes/Depois e risco de merge.
 
 </details>
 
 <details>
-<summary><b>2. Estúdio de Design Taste (10 módulos) (<a href="https://github.com/Leonxlnx/taste-skill">Leonxlnx/taste-skill</a>)</b></summary>
+<summary><b>4. Frontend, UI/UX e Acessibilidade (5 módulos)</b></summary>
 
-- `taste-skill`: Mantém tipografia, espaçamento e cores da marca coerentes na interface.
-- `brandkit`: Organiza design tokens, assets da marca e paletas de temas.
-- `brutalist-skill`: Layouts de alto contraste, grid evidente e bordas marcadas.
-- `minimalist-skill`: Layouts editoriais limpos com foco em tipografia e respiro.
-- `soft-skill`: Sombras suaves, superfícies arredondadas e transições discretas de hover/clique.
-- `redesign-skill`: Atualiza telas antigas sem quebrar a lógica da aplicação.
-- `image-to-code-skill`: Converte wireframes e mockups em código de componentes.
-- `stitch-skill`: Alinha espaçamento e responsividade entre componentes.
-- `imagegen-frontend-web`: Gera assets visuais dimensionados para web.
-- `imagegen-frontend-mobile`: Gera assets nas proporções e resoluções certas para mobile.
-
-</details>
-
-<details>
-<summary><b>3. Suíte Anti-Slop (6 módulos) (<a href="https://github.com/miqdadbadjuber/anti-slop">miqdadbadjuber/anti-slop</a>)</b></summary>
-
-- `antislop`: Filtro principal contra layouts genéricos de IA, efeitos sem propósito e números inventados.
-- `antislop-code`: Remove comentários óbvios, código morto e abstrações especulativas.
-- `antislop-copywriting`: Corta travessões, chavões de IA, enrolação e números sem fonte em textos e READMEs.
-- `antislop-ui`: Evita gradientes roxos padrão, tudo arredondado igual e dark mode sem motivo.
+- `impeccable`: Skill principal de design de frontend, direção visual (`/typeset`, `/layout`, `/colorize`, `/distill`, `/bolder`, `/quieter`), extração de `DESIGN.md` e revisão pré-entrega (`/critique`, `/audit`, `/polish`, `/harden`).
+- `ui-ux-pro-max`: Base local pesquisável de sistemas de design (paletas, fontes, gráficos, diretrizes UX e 23 stacks) para semear `DESIGN.md` em projetos novos.
+- `modern-web-guidance`: Pacote do Google Chrome para APIs web Baseline, Core Web Vitals e modernização de frontend.
 - `antislop-human`: Garante contraste WCAG, navegação por teclado, foco visível e HTML semântico.
 - `antislop-layoutmobile`: Evita scroll horizontal, texto cortado e botões pequenos demais no celular.
 
 </details>
 
 <details>
-<summary><b>4. Pontes Cross-Model (3 módulos)</b></summary>
+<summary><b>5. Revisão, Qualidade e Comunicação (11 módulos)</b></summary>
 
-- `claude-collaborator`: Envia revisões arquiteturais profundas para Claude Opus ou Sonnet.
-- `gemini-collaborator`: Envia varreduras de repositório em contexto grande para Google Antigravity / Gemini.
-- `codex-collaborator`: Envia revisões adversariais de diff para OpenAI Codex CLI.
+- `requesting-code-review`: Prepara o diff (incluindo arquivos untracked) e separa o review nos eixos Standards e Spec.
+- `receiving-code-review`: Avalia comentários de review com objetividade e verifica cada ajuste.
+- `council`: Roda 3 personas do Heimdall em paralelo sobre uma proposta ou PR e resume onde concordam e onde divergem.
+- `thermo`: Revisão de manutenibilidade focada em cortar camadas inúteis, achatar `if/else` aninhados e manter módulos saudáveis.
+- `triage`: Organiza issues e PRs externos no GitHub, reproduz bugs e escreve briefs prontos para agentes.
+- `antislop`: Filtro principal contra layouts genéricos de IA, efeitos sem propósito e números inventados.
+- `antislop-code`: Remove comentários óbvios, código morto e abstrações especulativas.
+- `antislop-copywriting`: Corta travessões, chavões de IA, enrolação e números sem fonte em textos e READMEs.
+- `communication-doctrine`: Respostas com conclusão no início (BLUF) e passos curtos no imperativo sem termos vagos.
+- `caveman`: Corta enrolação na conversa mantendo código, comandos e diffs completos.
+- `output-skill`: Evita saídas cortadas com `...` ou blocos de código incompletos.
 
 </details>
 
 <details>
-<summary><b>5. Suíte AppSec Trail of Bits (3 módulos) (<a href="https://github.com/trailofbits/skills">trailofbits/skills</a>)</b></summary>
+<summary><b>6. Segurança e Auditoria AppSec (10 módulos)</b></summary>
 
+- `owasp-security`: Checagens baseadas no OWASP Top 10:2025, ASVS 5.0, LLM Top 10 e riscos em agentes.
+- `threat-modeling`: Modelagem STRIDE, mapa de fronteiras de confiança e checagem de mitigações em APIs e infra.
+- `security-audit-sweep`: Auditoria em 4 etapas cobrindo rotas, permissões IAM, dependências e vazamento de segredos.
+- `strix-security`: Testa endpoints HTTP com perfis anônimo, comum e admin para achar falhas de autorização.
+- `cloudflare-security-audit`: Revisa regras de borda, WAF e CORS na Cloudflare.
 - `trailofbits-audit-context`: Mapeia premissas de segurança, invariantes e dependências críticas.
 - `trailofbits-insecure-defaults`: Encontra configurações *fail-open* e permissões abertas demais.
 - `trailofbits-triage-brocards`: Avalia relatos de vulnerabilidade com 7 critérios objetivos.
+- `agentshield`: Scanner local de configurações de agentes, hooks, permissões, servidores MCP e `SKILL.md` (segredos, tool poisoning, taint flows, persistência).
+- `agent-security-hardening`: Reforça fronteiras de confiança (`origem -> parser -> validador -> efeito colateral`) em runtimes próprios de agentes e gateways MCP.
 
 </details>
 
 <details>
-<summary><b>6. Suíte Matt Pocock Engineering (14 módulos) (<a href="https://github.com/mattpocock/skills">mattpocock/skills</a>)</b></summary>
+<summary><b>7. Multi-Agente, MCP e Operação de Skills (12 módulos)</b></summary>
 
-- `codebase-design`: Vocabulário comum para módulos profundos, interfaces, *seams*, adaptadores e localidade.
-- `domain-modeling`: Modelagem de domínio, manutenção de `GLOSSARY.md` e ADRs.
-- `improve-codebase-architecture`: Encontra módulos rasos para aprofundar e gera relatórios visuais em HTML.
-- `to-spec`: Transforma a conversa em uma spec formal com histórias de usuário, *seams* e estratégia de testes.
-- `to-tickets`: Quebra uma spec em tickets verticais ordenados por dependência.
-- `wayfinder`: Mapeia iniciativas longas em mapas de decisões separando o que já foi fechado do que ainda está aberto.
-- `grill-me`: Entrevista em rodadas pela árvore de decisões, checando fatos no código antes de perguntar.
-- `handoff`: Gera resumos datados no diretório temporário com ponteiros e skills sugeridas para a próxima sessão.
-- `pr`: Escreve descrições visuais de PR com diagramas ou diffs, evidência Antes/Depois e risco de merge.
-- `triage`: Organiza issues e PRs externos no GitHub, reproduz bugs e escreve briefs prontos para agentes.
-- `wizard`: Gera scripts bash interativos para tarefas manuais (chaves de API, dashboards, segredos de CI, cutovers).
-- `prototype`: Cria protótipos descartáveis rápidos (HTML único ou rota mínima) para testar uma ideia antes do código final.
-- `to-questionnaire`: Transforma decisões que dependem de terceiros em questionários assíncronos em Markdown.
-- `setup-ts-deep-modules`: Configura `dependency-cruiser` em projetos TypeScript para exigir imports apenas pelos entry points e bloquear ciclos.
-
-</details>
-
-#### Toolkits Independentes (29 Toolkits Curados / 29 Módulos)
-
-<details open>
-<summary><b>Explorar Toolkits Independentes</b></summary>
-
-- **`thermo`**: Revisão de manutenibilidade focada em cortar camadas inúteis, achatar `if/else` aninhados e manter módulos saudáveis.
-- **`pstack-discipline`**: Quatro regras práticas: provar que funciona, corrigir a causa raiz, testar comportamento (não internos) e subtrair antes de adicionar.
-- **`communication-doctrine`**: Respostas com conclusão no início (BLUF) e passos curtos no imperativo sem termos vagos.
-- **`threat-modeling`**: Modelagem STRIDE, mapa de fronteiras de confiança e checagem de mitigações em APIs e infra.
-- **`mcp-engineering`**: Regras de JSON-RPC 2.0, validação de schemas e transporte stdio/SSE para servidores MCP.
-- **`herdr`**: Controla painéis, abas, workspaces e agentes persistentes no Herdr (`herdr` CLI e `herdr-app`).
-- **`clean-code` (`ub-mode`)**: Práticas de Clean Code do Uncle Bob com TDD e limites claros de complexidade.
-- **`ponytail`**: Ordem prática de decisão: YAGNI, reuso no próprio repo, biblioteca padrão e recursos nativos antes de instalar dependências.
-- **`karpathy-guidelines`**: Código mínimo, sem opções especulativas, deixando claro o que foi assumido e sem mexer no que não foi pedido.
-- **`caveman`**: Corta enrolação na conversa mantendo código, comandos e diffs completos.
-- **`strix-security`**: Testa endpoints HTTP com perfis anônimo, comum e admin para achar falhas de autorização.
-- **`security-audit-sweep`**: Auditoria em 4 etapas cobrindo rotas, permissões IAM, dependências e vazamento de segredos.
-- **`owasp-security`**: Checagens baseadas no OWASP Top 10:2025, ASVS 5.0, LLM Top 10 e riscos em agentes.
-- **`cloudflare-security-audit`**: Revisa regras de borda, WAF e CORS na Cloudflare.
-- **`agentshield`**: Scanner local de configurações de agentes, hooks, permissões, servidores MCP e `SKILL.md` (segredos, tool poisoning, taint flows, persistência).
-- **`agent-security-hardening`**: Reforça fronteiras de confiança (`origem -> parser -> validador -> efeito colateral`) em runtimes próprios de agentes e gateways MCP.
-- **`skill-stocktake`**: Auditoria determinística de frontmatter, nomes duplicados, drift de catálogo, colisões de gatilho e duplicação com `AGENTS.md` via `heimdall stocktake`.
-- **`postgres-best-practices`**: Guia da Supabase para schemas PostgreSQL, índices, connection pooling e políticas RLS.
-- **`progressive-disclosure`**: Carrega instruções de skills sob demanda em vez de jogar tudo no prompt inicial e evita abrir subagentes à toa.
-- **`project-hygiene`**: Acha código morto, exports sem uso, dependências circulares e caches velhos.
-- **`output-skill`**: Evita saídas cortadas com `...` ou blocos de código incompletos.
-- **`ruminate`**: Minera históricos do Claude e Gemini mais telemetria de hooks para achar correções repetidas, instintos por repositório e guardrails desligados.
-- **`modern-web-guidance`**: Pacote do Google Chrome para APIs web Baseline, Core Web Vitals e modernização de frontend.
-- **`mcp-cleanup`**: Encerra processos MCP órfãos de sessões encerradas à força.
-- **`mcp-sync`**: Resolve `config/mcp.template.json` para caminhos locais e sincroniza nos harnesses instalados.
-- **`upstream-skill-sync`**: Audita repositórios upstream em `config/skills.json` e separa atualizações em 1:1 Seguro, Merge Seletivo ou Rejeitar.
-- **`onboard`**: Faz uma entrevista rápida por projeto para salvar stack, comandos de teste/build e deploy em `.heimdall/workspace.md`.
-- **`scaffold-docs`**: Gera a documentação base de 14 arquivos do projeto mais `AGENTS.md` e `CLAUDE.md` a partir do `/onboard`.
-- **`council`**: Roda 3 personas do Heimdall em paralelo sobre uma proposta ou PR e resume onde concordam e onde divergem.
+- `herdr`: Controla painéis, abas, workspaces e agentes persistentes no Herdr (`herdr` CLI e `herdr-app`).
+- `handoff`: Escreve um resumo curto de passagem de bastão para uma nova sessão continuar sem perder contexto.
+- `ruminate`: Minera históricos do Claude e Gemini mais telemetria de hooks para achar correções repetidas, instintos por repositório e guardrails desligados.
+- `progressive-disclosure`: Carrega instruções de skills sob demanda em vez de jogar tudo no prompt inicial e evita abrir subagentes à toa.
+- `using-superpowers`: Coordena fluxos multiagente em tarefas maiores.
+- `diagnosing-superpowers`: Diagnostica problemas de carregamento de skills e setup de harnesses.
+- `writing-skills`: Cria e testa skills com escrita direta, palavras-âncora e remoção de instruções inúteis.
+- `skill-stocktake`: Auditoria determinística de frontmatter, nomes duplicados, drift de catálogo, colisões de gatilho e duplicação com `AGENTS.md` via `heimdall stocktake`.
+- `upstream-skill-sync`: Audita repositórios upstream em `config/skills.json` e separa atualizações em 1:1 Seguro, Merge Seletivo ou Rejeitar.
+- `mcp-engineering`: Regras de JSON-RPC 2.0, validação de schemas e transporte stdio/SSE para servidores MCP.
+- `mcp-sync`: Resolve `config/mcp.template.json` para caminhos locais e sincroniza nos harnesses instalados.
+- `mcp-cleanup`: Encerra processos MCP órfãos de sessões encerradas à força.
 
 </details>
 

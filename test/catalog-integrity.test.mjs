@@ -62,7 +62,9 @@ test('Catalog and Documentation Count Integrity Sentinel', async (t) => {
     assert.ok(readme.includes(`**${skillCount} modular skills**`), 'Summary text mismatch');
     assert.ok(readme.includes(`* **Modular Skills**: ${skillCount} task-activated capabilities`), 'Feature list mismatch');
     assert.ok(readme.includes(`### Skill Inventory (${skillCount} Modules Across ${suiteCount} Toolkits)`), 'Inventory heading mismatch');
-    assert.ok(readme.includes(`#### Standalone Toolkits (${standaloneCount} Curated Toolkits / ${standaloneCount} Modules)`), 'Standalone heading mismatch');
+    if (standaloneCount > 0) {
+      assert.ok(readme.includes(`#### Standalone Toolkits (${standaloneCount} Curated Toolkits / ${standaloneCount} Modules)`), 'Standalone heading mismatch');
+    }
 
     // Anti-drift check: ensure stale N-1 or N+1 counts do NOT appear
     assert.doesNotMatch(readme, new RegExp(`\\b${skillCount - 1}\\b\\s+(modules|skills)`, 'i'), 'README contains stale lower count');
@@ -77,7 +79,9 @@ test('Catalog and Documentation Count Integrity Sentinel', async (t) => {
     assert.ok(readmePt.includes(`**${skillCount} skills modulares**`), 'Summary text mismatch');
     assert.ok(readmePt.includes(`* **Skills Modulares**: ${skillCount} capacidades`), 'Feature list mismatch');
     assert.ok(readmePt.includes(`### Inventário de Skills (${skillCount} Módulos em ${suiteCount} Toolkits)`), 'Inventory heading mismatch');
-    assert.ok(readmePt.includes(`#### Toolkits Independentes (${standaloneCount} Toolkits Curados / ${standaloneCount} Módulos)`), 'Standalone heading mismatch');
+    if (standaloneCount > 0) {
+      assert.ok(readmePt.includes(`#### Toolkits Independentes (${standaloneCount} Toolkits Curados / ${standaloneCount} Módulos)`), 'Standalone heading mismatch');
+    }
 
     // Anti-drift check
     assert.doesNotMatch(readmePt, new RegExp(`\\b${skillCount - 1}\\b\\s+(módulos|skills)`, 'i'), 'README.pt-BR contains stale lower count');
