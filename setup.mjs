@@ -345,6 +345,7 @@ function parseArgs() {
       options.updateSkill = args[i + 1] && !args[i + 1].startsWith('-') ? args[++i] : 'all';
     }
     else if (arg === '--dry-run') options.dryRun = true;
+    else if (arg === '--fast') options.fast = true;
     else if (arg === '--link') options.link = true;
     else if (arg === '--no-link') options.link = false;
     else if (arg === '--clean') options.clean = true;
@@ -371,7 +372,7 @@ async function main() {
   const options = parseArgs();
   if (!((options.doctor || options.stocktake) && options.json)) {
     printBanner();
-    await checkForUpdates();
+    if (!options.fast) await checkForUpdates();
   }
 
   if (options.help) {

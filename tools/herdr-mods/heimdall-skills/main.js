@@ -87,7 +87,7 @@ export default class HeimdallSkillsPanel extends View {
       try {
         const repoDir = await this.ensureRepoDir();
         if (!repoDir) return;
-        const res = await exec("node", [`${repoDir}/setup.mjs`, "sync"], { timeout: 30000 }).catch(() => null);
+        const res = await exec("node", [`${repoDir}/setup.mjs`, "sync", "--fast"], { timeout: 30000 }).catch(() => null);
         this.statusMsg = res && res.code === 0 ? "All harnesses synced." : "Sync finished with warnings.";
       } finally {
         this.runningSync = false;
@@ -114,7 +114,7 @@ export default class HeimdallSkillsPanel extends View {
 
   renderOverview(cx, t) {
     const d = this.data;
-    const counts = d?.counts ?? { skills: 71, agents: 10, mcp: 5, hooks: 5 };
+    const counts = d?.counts ?? { skills: 68, agents: 10, mcp: 4, hooks: 7 };
     const targets = d?.targets ?? [];
     const needSync = d?.targetsNeedingSync ?? 0;
     const doc = d?.doctor ?? { pass: 0, warn: 0, fail: 0 };
@@ -264,7 +264,7 @@ export default class HeimdallSkillsPanel extends View {
 
   renderLibrary(cx, t) {
     const d = this.data;
-    const counts = d?.counts ?? { skills: 71, agents: 10, mcp: 5, hooks: 5 };
+    const counts = d?.counts ?? { skills: 68, agents: 10, mcp: 4, hooks: 7 };
     const sources = d?.sources ?? [];
     const items = d?.items ?? { skills: [], agents: [], mcp: [], hooks: [] };
 
@@ -352,7 +352,7 @@ export default class HeimdallSkillsPanel extends View {
 
   render(cx) {
     const t = theme();
-    const version = this.data?.version ? `v${this.data.version}` : "v2.0.0";
+    const version = this.data?.version ? `v${this.data.version}` : "v2.0.1";
 
     return v_flex()
       .size_full()

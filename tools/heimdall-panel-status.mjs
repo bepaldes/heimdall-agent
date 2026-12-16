@@ -6,14 +6,17 @@ import path from 'node:path';
 import os from 'node:os';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
+import { promisify } from 'node:util';
 
+const execFileAsync = promisify(execFile);
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
-const { targetPaths, targetAgentPaths, isAgentConfigurable } = require('../lib/harness-detection.cjs');
+const { targetPaths, targetAgentPaths, isAgentConfigurable, resolveSelectedAgents } = require('../lib/harness-detection.cjs');
 const { runDoctor } = require('../lib/doctor.cjs');
+const { loadHeimdallState } = require('../lib/profiles.cjs');
 
 function readJsonSafe(filePath, fallback) {
   try {
@@ -47,17 +50,21 @@ if (fs.existsSync(path.join(rootDir, 'hooks'))) {
   }
 }
 
-// Per-harness live sync status
+// Per-harness live sync status (scoped to configured harnesses when saved)
+const savedState = loadHeimdallState();
+const allowedAgents = resolveSelectedAgents({}, savedState);
+const isAllowed = (id) => allowedAgents.includes('all') || allowedAgents.includes(id);
+
 const targets = [];
 for (const [id, skillsDir] of Object.entries(targetPaths)) {
-  if (!isAgentConfigurable(id)) continue;
+  if (!isAllowed(id) || !isAgentConfigurable(id)) continue;
   const agentsDir = targetAgentPaths[id];
   const skillsOk = Boolean(skillsDir && fs.existsSync(skillsDir));
   const agentsOk = !agentsDir || fs.existsSync(agentsDir);
   let installedSkillCount = 0;
   if (skillsOk) {
     try {
-      installedSkillCount = fs.readdirSync(skillsDir).length;
+      installedSkillCount = skillNames.filter((s) => fs.existsSync(path.join(skillsDir, s))).length;
     } catch {}
   }
   const missingSkills = Math.max(0, skillNames.length - installedSkillCount);
@@ -65,29 +72,33 @@ for (const [id, skillsDir] of Object.entries(targetPaths)) {
   targets.push({ id, inSync, skillsOk, agentsOk, installedSkillCount, missingSkills });
 }
 
-// External upstream skill suites from config/skills.json
+// External upstream skill sources aggregated per skill from config/skills.json
 const sourcesMap = new Map();
-for (const [suiteId, suite] of Object.entries(skillsCatalog.suites || {})) {
-  const upstream = suite.upstream || 'heimdall-agent (local)';
-  const key = upstream.replace(/^https?:\/\/github\.com\//, '');
+for (const [skillName, skill] of Object.entries(skillsCatalog.skills || {})) {
+  const upstream = skill.upstream || 'heimdall-agent (local)';
+  const key = upstream.replace(/^https?:\/\/github\.com\//, '').replace(/^https?:\/\//, '');
   if (!sourcesMap.has(key)) {
-    sourcesMap.set(key, { source: key, upstream: suite.upstream || null, suites: [], count: 0, status: 'local' });
+    sourcesMap.set(key, { source: key, upstream: skill.upstream || null, skills: [], count: 0, status: 'local' });
   }
   const entry = sourcesMap.get(key);
-  entry.suites.push(suiteId);
-  entry.count += Array.isArray(suite.modules) ? suite.modules.length : 0;
+  entry.skills.push(skillName);
+  entry.count += 1;
 }
 
 const upstreamCachePath = path.join(os.homedir(), '.cache', 'heimdall', 'upstream-shas.json');
 const baselineShas = readJsonSafe(upstreamCachePath, {});
 let cacheDirty = false;
 
+const isGitRemote = (url) => Boolean(
+  url && (url.startsWith('https://github.com/') || url.startsWith('https://gitlab.com/') || url.endsWith('.git'))
+);
+
 if (checkUpstream) {
-  for (const entry of sourcesMap.values()) {
-    if (!entry.upstream || !entry.upstream.startsWith('http')) continue;
+  await Promise.all(Array.from(sourcesMap.values()).map(async (entry) => {
+    if (!isGitRemote(entry.upstream)) return;
     try {
-      const out = execFileSync('git', ['ls-remote', entry.upstream, 'HEAD'], { encoding: 'utf8', timeout: 4000 });
-      const remoteSha = out.trim().split(/\s+/)[0] || null;
+      const { stdout } = await execFileAsync('git', ['ls-remote', entry.upstream, 'HEAD'], { encoding: 'utf8', timeout: 5000 });
+      const remoteSha = stdout.trim().split(/\s+/)[0] || null;
       if (remoteSha) {
         if (!baselineShas[entry.source]) {
           baselineShas[entry.source] = remoteSha;
@@ -104,7 +115,7 @@ if (checkUpstream) {
     } catch {
       entry.status = 'unreachable';
     }
-  }
+  }));
   if (cacheDirty) {
     try {
       fs.mkdirSync(path.dirname(upstreamCachePath), { recursive: true });
