@@ -192,7 +192,7 @@
       "category": "Security & AppSec Auditing",
       "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
       "upstream": "https://github.com/cloudflare/security-audit-skill",
-      "sourceRevision": "8304034",
+      "sourceRevision": "0f8d276",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -345,7 +345,7 @@
       "category": "Security & AppSec Auditing",
       "description": "Autonomous AI penetration testing and dynamic HTTP differential probing methodology (based on usestrix/strix). Never trust code comments alone; verify every mounted route, static asset prefix, reverse-proxy rule, and Host-header boundary with concrete Proof-of-Concept (PoC) HTTP probes across Anonymous, Unprivileged, Cross-Tenant/Venue, and Authorized principals.",
       "upstream": "https://github.com/usestrix/strix",
-      "sourceRevision": "394a652",
+      "sourceRevision": "9ae36ac",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -507,7 +507,7 @@
       "category": "Review, Quality & Communication",
       "description": "Unusually strict architectural and maintainability review focusing on Code Judo structural simplification, spaghetti conditional elimination, and modularity health.",
       "upstream": "https://github.com/cursor/plugins",
-      "sourceRevision": "main",
+      "sourceRevision": "21fd23b",
       "updateProtocol": "Review upstream cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md and sync.",
       "integrationMode": "adapted"
     },
@@ -516,7 +516,7 @@
       "category": "Architecture, Code Craft & Restraint",
       "description": "High-rigor engineering discipline from the pstack / poteto framework: Prove It Works, Fix Root Causes, Test Behavior Not Implementation, and Subtract Before You Add.",
       "upstream": "https://github.com/cursor/plugins",
-      "sourceRevision": "main",
+      "sourceRevision": "21fd23b",
       "updateProtocol": "Review upstream plugins/pstack and sync.",
       "integrationMode": "adapted"
     },
@@ -525,7 +525,7 @@
       "category": "Architecture, Code Craft & Restraint",
       "description": "Shared vocabulary for designing deep modules. Use when designing interfaces, finding deepening opportunities, deciding where a seam goes, and making code more testable.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -534,7 +534,7 @@
       "category": "Architecture, Code Craft & Restraint",
       "description": "Build and sharpen a project domain model. Use when discussing codebase terminology, writing or editing GLOSSARY.md, or recording ADRs.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -543,7 +543,7 @@
       "category": "Architecture, Code Craft & Restraint",
       "description": "Scan a codebase for deepening opportunities, detect coupling and cycles, present visual HTML reports, and systematically refactor modules.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -552,7 +552,7 @@
       "category": "Onboarding, Discovery & Planning",
       "description": "Turn conversation and requirements into a formal specification with invariants, user journeys, and error handling matrices.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -561,7 +561,7 @@
       "category": "Onboarding, Discovery & Planning",
       "description": "Break a specification into atomic, dependency-ordered tracer-bullet task tickets formatted for subagent task queues.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -570,7 +570,7 @@
       "category": "Onboarding, Discovery & Planning",
       "description": "Map complex feature frontiers across large codebases, tracking settled decisions, active frontier tickets, and unexplored fog.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -579,7 +579,7 @@
       "category": "Onboarding, Discovery & Planning",
       "description": "Relentlessly interview the user using the Design Tree Frontier, autonomous fact-finding, and Yes-to-Approve format before implementation.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -588,7 +588,7 @@
       "category": "Multi-Agent, MCP & Skill Ops",
       "description": "Compact session context into pointer-first handoff documents in temp directory with mandatory Suggested Skills contracts to prevent drift.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "adapted"
     },
@@ -597,7 +597,7 @@
       "category": "Execution, Testing & Delivery",
       "description": "Write visual, high-signal Pull Request bodies with diagram/diff summaries, before-and-after evidence, and one-way/two-way merge danger assessments.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -606,7 +606,7 @@
       "category": "Review, Quality & Communication",
       "description": "Move GitHub issues and external PRs through a triage state machine, verify reproductions, check redundancy, and author durable agent-ready briefs.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "adapted"
     },
@@ -615,7 +615,7 @@
       "category": "Onboarding, Discovery & Planning",
       "description": "Generate an interactive bash wizard that walks a human stage-by-stage through manual credential, dashboard, CI secret, and cutover procedures.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -624,7 +624,7 @@
       "category": "Onboarding, Discovery & Planning",
       "description": "Build fast throwaway logic or UI prototypes to validate a state model or interface before committing to production code.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -633,7 +633,7 @@
       "category": "Onboarding, Discovery & Planning",
       "description": "Turn an open decision you cannot answer alone into a structured async Markdown discovery questionnaire for stakeholders.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -642,7 +642,7 @@
       "category": "Architecture, Code Craft & Restraint",
       "description": "Wire dependency-cruiser into TypeScript repos so packages enforce deep-module entry points, hide internals in subfolders, and block circular dependencies.",
       "upstream": "https://github.com/mattpocock/skills",
-      "sourceRevision": "4cf254e",
+      "sourceRevision": "0cf239c",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report.",
       "integrationMode": "mirror"
     },
@@ -723,7 +723,7 @@
       "category": "Frontend, UI/UX & Accessibility",
       "description": "Primary frontend design craft, visual steering (/typeset, /layout, /colorize, /distill, /bolder, /quieter), DESIGN.md documentation, and pre-ship QA (/critique, /audit, /polish, /harden).",
       "upstream": "https://github.com/pbakaus/impeccable",
-      "sourceRevision": "0e59f0d",
+      "sourceRevision": "e3f7ad851",
       "integrationMode": "vendored",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report."
     },
@@ -732,7 +732,7 @@
       "category": "Frontend, UI/UX & Accessibility",
       "description": "Searchable local UI/UX design-system database (palettes, font pairings, chart types, UX guidelines, and 23 technology stacks) for greenfield DESIGN.md seeding via scripts/search.py.",
       "upstream": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceRevision": "2fb3173",
+      "sourceRevision": "a998fdd",
       "integrationMode": "vendored",
       "updateProtocol": "Update the selected skill or plugin through its supported mechanism. Review changed instructions/references and repeat a bounded review after material updates. Record source revision, reviewed range, actual tests and remaining validation in the private report."
     }
