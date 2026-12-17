@@ -4,7 +4,7 @@
 
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, ScrollHandle } from "gpui-base";
-import { run, theme, exec, checking } from "herdr";
+import { run, theme, exec, checking, spaces, knownAgents } from "herdr";
 
 const RESOLVE_REPO_SCRIPT = [
   "const fs=require('fs'),path=require('path'),os=require('os');",
@@ -93,6 +93,52 @@ export default class HeimdallSkillsPanel extends View {
         this.runningSync = false;
         cx.notify();
         this.refresh(cx, false);
+      }
+    });
+  }
+
+  launchUpstreamUpdate(cx, label, skillsList, sourceNames) {
+    if (checking()) return;
+    this.statusMsg = `Opening ${label} update agent...`;
+    cx.notify();
+
+    cx.spawn(async (cx) => {
+      try {
+        const repoDir = await this.ensureRepoDir();
+        if (!repoDir) return;
+        const space = spaces().find((s) => s.active);
+        const agents = await knownAgents({ on: space?.machine ?? null }).catch(() => []);
+        const installed = agents.filter((a) => a.installed);
+        const preferred = installed.find((a) => a.key === "claude") || installed[0];
+        const argv = preferred?.run || ["claude"];
+
+        const skillNames = (skillsList || []).join(", ");
+        const ackList = (sourceNames || []).join(" ");
+        const scopeText = label === "all"
+          ? `all outdated upstream sources (${ackList})`
+          : `upstream source ${label} (skills: ${skillNames})`;
+
+        const task = [
+          `Run the /upstream-skill-sync skill for ${scopeText}.`,
+          `Inspect upstream git diff against config/skills.json, run agentshield security scan,`,
+          `apply Tier 1 (mirror) 1:1 updates and Tier 2 (adapted) selective merges while preserving Heimdall rules,`,
+          `then run node --test test/*.test.mjs, node setup.mjs stocktake, and`,
+          `acknowledge updated sources with: node tools/heimdall-panel-status.mjs --ack <source>.`
+        ].join(" ");
+
+        run("tab.new", {
+          name: label === "all" ? "Update All Skills" : `Update ${label}`,
+          space: space?.id,
+          folder: repoDir,
+          argv,
+          task,
+          focus: true
+        });
+        this.statusMsg = `Started upstream-skill-sync tab for ${label}.`;
+      } catch (e) {
+        this.statusMsg = `Update launch error: ${e.message || e}`;
+      } finally {
+        cx.notify();
       }
     });
   }
@@ -249,18 +295,43 @@ export default class HeimdallSkillsPanel extends View {
                   )
               )
               .child(
-                div()
-                  .id("check-upstream-btn")
-                  .px(8)
-                  .py(3)
-                  .rounded(5)
-                  .text_size(10.5)
-                  .cursor_pointer()
-                  .bg(t.raised)
-                  .text_color(t.accent)
-                  .hover((s) => s.bg(t.hover))
-                  .on_click((_e, cx) => this.refresh(cx, true))
-                  .child(this.checkingUpstream ? "Checking..." : "Check Upstream")
+                h_flex()
+                  .gap(4)
+                  .items_center()
+                  .when(attentionSources.length > 0, (el) =>
+                    el.child(
+                      div()
+                        .id("update-all-upstream-btn")
+                        .px(8)
+                        .py(3)
+                        .rounded(5)
+                        .text_size(10.5)
+                        .cursor_pointer()
+                        .bg(t.accent)
+                        .text_color(t.solid_foreground)
+                        .hover((s) => s.opacity(0.88))
+                        .on_click((_e, cx) => {
+                          const allSkills = attentionSources.flatMap((s) => s.skills || []);
+                          const allNames = attentionSources.map((s) => s.source);
+                          this.launchUpstreamUpdate(cx, "all", allSkills, allNames);
+                        })
+                        .child("Update All")
+                    )
+                  )
+                  .child(
+                    div()
+                      .id("check-upstream-btn")
+                      .px(8)
+                      .py(3)
+                      .rounded(5)
+                      .text_size(10.5)
+                      .cursor_pointer()
+                      .bg(t.raised)
+                      .text_color(t.accent)
+                      .hover((s) => s.bg(t.hover))
+                      .on_click((_e, cx) => this.refresh(cx, true))
+                      .child(this.checkingUpstream ? "Checking..." : "Check Upstream")
+                  )
               )
           )
           .when(attentionSources.length === 0 && attentionTargets.length === 0, (el) =>
@@ -281,22 +352,43 @@ export default class HeimdallSkillsPanel extends View {
                   .px(4)
                   .py(3)
                   .rounded(5)
-                  .cursor_pointer()
                   .hover((s) => s.bg(t.hover))
-                  .on_click((_e, cx) => {
-                    if (src.upstream) cx.open_url(src.upstream);
-                  })
-                  .child(div().text_size(11).text_color(t.foreground).child(src.source))
+                  .child(
+                    v_flex()
+                      .gap(1)
+                      .child(div().text_size(11).text_color(t.foreground).child(src.source))
+                      .child(
+                        div()
+                          .text_size(9.5)
+                          .text_color(t.muted)
+                          .child(`${src.tierLabel || "Tier 1"} · ${src.count} skill(s)`)
+                      )
+                  )
                   .child(
                     h_flex()
-                      .gap(6)
+                      .gap(4)
                       .items_center()
-                      .child(div().text_size(10.5).text_color(t.accent).child("Update available ↗"))
+                      .child(
+                        div()
+                          .id(`update-src-${src.source}`)
+                          .px(6)
+                          .py(2)
+                          .rounded(4)
+                          .text_size(10)
+                          .cursor_pointer()
+                          .bg(t.accent)
+                          .text_color(t.solid_foreground)
+                          .hover((s) => s.opacity(0.88))
+                          .on_click((_e, cx) => {
+                            this.launchUpstreamUpdate(cx, src.source, src.skills || [], [src.source]);
+                          })
+                          .child("Update")
+                      )
                       .child(
                         div()
                           .id(`ack-src-${src.source}`)
                           .px(5)
-                          .py(1)
+                          .py(2)
                           .rounded(4)
                           .text_size(10)
                           .cursor_pointer()
@@ -304,7 +396,6 @@ export default class HeimdallSkillsPanel extends View {
                           .text_color(t.muted)
                           .hover((s) => s.bg(t.hover).text_color(t.foreground))
                           .on_click((_e, cx) => {
-                            cx.stop_propagation();
                             this.ackSource(cx, src.source);
                           })
                           .child("Ack")
@@ -340,13 +431,31 @@ export default class HeimdallSkillsPanel extends View {
           .px(6)
           .py(4)
           .rounded(5)
-          .cursor_pointer()
           .hover((st) => st.bg(t.hover))
-          .on_click((_e, cx) => {
-            if (s.upstream) cx.open_url(s.upstream);
-          })
-          .child(div().text_size(11.5).text_color(t.foreground).child(s.source))
-          .child(div().text_size(10.5).text_color(s.status === "update_available" ? t.accent : t.muted).child(`${s.count} skills`))
+          .child(
+            v_flex()
+              .gap(1)
+              .child(div().text_size(11.5).text_color(t.foreground).child(s.source))
+              .child(div().text_size(9.5).text_color(t.muted).child(`${s.tierLabel || "Native"} · ${s.count} skills`))
+          )
+          .child(
+            s.status === "update_available"
+              ? div()
+                  .id(`lib-update-${s.source}`)
+                  .px(6)
+                  .py(2)
+                  .rounded(4)
+                  .text_size(10)
+                  .cursor_pointer()
+                  .bg(t.accent)
+                  .text_color(t.solid_foreground)
+                  .hover((st) => st.opacity(0.88))
+                  .on_click((_e, cx) => {
+                    this.launchUpstreamUpdate(cx, s.source, s.skills || [], [s.source]);
+                  })
+                  .child("Update")
+              : div().text_size(10.5).text_color(t.muted).child(s.status === "up_to_date" ? "Up to date" : `${s.count} skills`)
+          )
       );
     } else {
       const list = items[this.libTab] || [];

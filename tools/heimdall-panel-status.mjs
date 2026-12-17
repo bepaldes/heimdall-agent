@@ -81,11 +81,29 @@ for (const [skillName, skill] of Object.entries(skillsCatalog.skills || {})) {
   const upstream = skill.upstream || 'heimdall-agent (local)';
   const key = upstream.replace(/^https?:\/\/github\.com\//, '').replace(/^https?:\/\//, '');
   if (!sourcesMap.has(key)) {
-    sourcesMap.set(key, { source: key, upstream: skill.upstream || null, skills: [], count: 0, status: 'local' });
+    sourcesMap.set(key, {
+      source: key,
+      upstream: skill.upstream || null,
+      skills: [],
+      count: 0,
+      tier1Count: 0,
+      tier2Count: 0,
+      tierLabel: 'Native',
+      status: 'local'
+    });
   }
   const entry = sourcesMap.get(key);
   entry.skills.push(skillName);
   entry.count += 1;
+  if (skill.integrationMode === 'mirror') entry.tier1Count += 1;
+  else if (skill.integrationMode === 'adapted') entry.tier2Count += 1;
+  entry.tierLabel = entry.tier1Count > 0 && entry.tier2Count > 0
+    ? 'T1+T2'
+    : entry.tier2Count > 0
+      ? 'Tier 2'
+      : entry.tier1Count > 0
+        ? 'Tier 1'
+        : 'Native';
 }
 
 const upstreamCachePath = path.join(os.homedir(), '.cache', 'heimdall', 'upstream-shas.json');
