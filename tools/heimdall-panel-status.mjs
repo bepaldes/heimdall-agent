@@ -26,8 +26,11 @@ function readJsonSafe(filePath, fallback) {
   }
 }
 
-const args = new Set(process.argv.slice(2));
+const rawArgs = process.argv.slice(2);
+const args = new Set(rawArgs);
 const checkUpstream = args.has('--check-upstream');
+const ackIdx = rawArgs.indexOf('--ack');
+const ackSource = ackIdx !== -1 ? rawArgs[ackIdx + 1] : null;
 
 const skillsCatalog = readJsonSafe(path.join(rootDir, 'config', 'skills.json'), { suites: {}, skills: {} });
 const mcpData = readJsonSafe(path.join(rootDir, 'config', 'mcp.resolved.json'), { mcpServers: {} });
@@ -93,6 +96,27 @@ const isGitRemote = (url) => Boolean(
   url && (url.startsWith('https://github.com/') || url.startsWith('https://gitlab.com/') || url.endsWith('.git'))
 );
 
+if (ackSource) {
+  const entry = Array.from(sourcesMap.values()).find((e) => e.source === ackSource);
+  if (entry && isGitRemote(entry.upstream)) {
+    try {
+      const { stdout } = await execFileAsync('git', ['ls-remote', entry.upstream, 'HEAD'], { encoding: 'utf8', timeout: 5000 });
+      const remoteSha = stdout.trim().split(/\s+/)[0] || null;
+      if (remoteSha) {
+        baselineShas[entry.source] = remoteSha;
+        fs.mkdirSync(path.dirname(upstreamCachePath), { recursive: true });
+        fs.writeFileSync(upstreamCachePath, JSON.stringify(baselineShas, null, 2) + '\n', 'utf8');
+        entry.status = 'up_to_date';
+      }
+    } catch {}
+  }
+}
+
+let localHeadSha = null;
+try {
+  localHeadSha = execFileSync('git', ['-C', rootDir, 'rev-parse', 'HEAD'], { encoding: 'utf8', timeout: 3000 }).trim() || null;
+} catch {}
+
 if (checkUpstream) {
   await Promise.all(Array.from(sourcesMap.values()).map(async (entry) => {
     if (!isGitRemote(entry.upstream)) return;
@@ -100,7 +124,13 @@ if (checkUpstream) {
       const { stdout } = await execFileAsync('git', ['ls-remote', entry.upstream, 'HEAD'], { encoding: 'utf8', timeout: 5000 });
       const remoteSha = stdout.trim().split(/\s+/)[0] || null;
       if (remoteSha) {
-        if (!baselineShas[entry.source]) {
+        if (entry.source === 'bepaldes/heimdall-agent' && localHeadSha && localHeadSha === remoteSha) {
+          if (baselineShas[entry.source] !== remoteSha) {
+            baselineShas[entry.source] = remoteSha;
+            cacheDirty = true;
+          }
+          entry.status = 'up_to_date';
+        } else if (!baselineShas[entry.source]) {
           baselineShas[entry.source] = remoteSha;
           cacheDirty = true;
           entry.status = 'up_to_date';

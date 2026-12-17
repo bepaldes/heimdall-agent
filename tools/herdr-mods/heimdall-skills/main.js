@@ -97,6 +97,29 @@ export default class HeimdallSkillsPanel extends View {
     });
   }
 
+  ackSource(cx, source) {
+    if (checking() || !source) return;
+    this.statusMsg = `Marking ${source} as seen...`;
+    cx.notify();
+
+    cx.spawn(async (cx) => {
+      try {
+        const repoDir = await this.ensureRepoDir();
+        if (!repoDir) return;
+        await exec("node", [`${repoDir}/tools/heimdall-panel-status.mjs`, "--ack", source], { timeout: 10000 }).catch(() => null);
+        if (this.data && Array.isArray(this.data.sources)) {
+          this.data.sources = this.data.sources.map((s) =>
+            s.source === source ? { ...s, status: "up_to_date" } : s
+          );
+          const remaining = this.data.sources.filter((s) => s.status === "update_available").length;
+          this.statusMsg = remaining > 0 ? `${remaining} source update(s) remaining.` : "All sources up to date.";
+        }
+      } finally {
+        cx.notify();
+      }
+    });
+  }
+
   renderStatTile(t, value, label, accent = false) {
     return v_flex()
       .flex_1()
@@ -252,10 +275,41 @@ export default class HeimdallSkillsPanel extends View {
             el.children(
               attentionSources.map((src) =>
                 h_flex()
+                  .id(`upstream-src-${src.source}`)
                   .justify_between()
                   .items_center()
+                  .px(4)
+                  .py(3)
+                  .rounded(5)
+                  .cursor_pointer()
+                  .hover((s) => s.bg(t.hover))
+                  .on_click((_e, cx) => {
+                    if (src.upstream) cx.open_url(src.upstream);
+                  })
                   .child(div().text_size(11).text_color(t.foreground).child(src.source))
-                  .child(div().text_size(10.5).text_color(t.accent).child("Update available"))
+                  .child(
+                    h_flex()
+                      .gap(6)
+                      .items_center()
+                      .child(div().text_size(10.5).text_color(t.accent).child("Update available ↗"))
+                      .child(
+                        div()
+                          .id(`ack-src-${src.source}`)
+                          .px(5)
+                          .py(1)
+                          .rounded(4)
+                          .text_size(10)
+                          .cursor_pointer()
+                          .bg(t.raised)
+                          .text_color(t.muted)
+                          .hover((s) => s.bg(t.hover).text_color(t.foreground))
+                          .on_click((_e, cx) => {
+                            cx.stop_propagation();
+                            this.ackSource(cx, src.source);
+                          })
+                          .child("Ack")
+                      )
+                  )
               )
             )
           )
@@ -280,12 +334,17 @@ export default class HeimdallSkillsPanel extends View {
     if (this.libTab === "sources") {
       rows = sources.map((s) =>
         h_flex()
+          .id(`lib-src-${s.source}`)
           .justify_between()
           .items_center()
           .px(6)
           .py(4)
           .rounded(5)
+          .cursor_pointer()
           .hover((st) => st.bg(t.hover))
+          .on_click((_e, cx) => {
+            if (s.upstream) cx.open_url(s.upstream);
+          })
           .child(div().text_size(11.5).text_color(t.foreground).child(s.source))
           .child(div().text_size(10.5).text_color(s.status === "update_available" ? t.accent : t.muted).child(`${s.count} skills`))
       );
