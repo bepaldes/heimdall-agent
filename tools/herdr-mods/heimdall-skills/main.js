@@ -41,7 +41,7 @@ export default class HeimdallSkillsPanel extends View {
       try {
         const space = spaces().find((s) => s.active);
         const agents = await knownAgents({ on: space?.machine ?? null }).catch(() => []);
-        this.availableAgents = agents.filter((a) => a.installed);
+        this.availableAgents = agents.filter((a) => a.installed && a.agent && a.key !== "browser");
         if (this.availableAgents.length > 0 && !this.availableAgents.some((a) => a.key === this.selectedAgentKey)) {
           this.selectedAgentKey = this.availableAgents[0].key;
         }
@@ -351,14 +351,11 @@ export default class HeimdallSkillsPanel extends View {
                 h_flex()
                   .gap(4)
                   .items_center()
-                  .when(attentionSources.length > 0 && this.availableAgents.length > 0, (el) =>
-            el.child(this.renderAgentSelector(t))
-          )
-          .when(attentionSources.length > 0, (el) =>
+                  .when(attentionSources.length > 0, (el) =>
                     el.child(
                       div()
                         .id("update-all-upstream-btn")
-                        .px(8)
+                        .px(7)
                         .py(3)
                         .rounded(5)
                         .text_size(10.5)
@@ -377,7 +374,7 @@ export default class HeimdallSkillsPanel extends View {
                   .child(
                     div()
                       .id("check-upstream-btn")
-                      .px(8)
+                      .px(7)
                       .py(3)
                       .rounded(5)
                       .text_size(10.5)
@@ -386,7 +383,7 @@ export default class HeimdallSkillsPanel extends View {
                       .text_color(t.accent)
                       .hover((s) => s.bg(t.hover))
                       .on_click((_e, cx) => this.refresh(cx, true))
-                      .child(this.checkingUpstream ? "Checking..." : "Check Upstream")
+                      .child(this.checkingUpstream ? "Checking..." : (attentionSources.length > 0 ? "Re-check" : "Check Upstream"))
                   )
               )
           )
