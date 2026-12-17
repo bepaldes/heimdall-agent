@@ -4,7 +4,7 @@
 
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, ScrollHandle } from "gpui-base";
-import { run, theme, exec, checking, spaces, knownAgents } from "herdr";
+import { run, theme, exec, checking, spaces, knownAgents, shared, setShared } from "herdr";
 
 const RESOLVE_REPO_SCRIPT = [
   "const fs=require('fs'),path=require('path'),os=require('os');",
@@ -25,11 +25,60 @@ export default class HeimdallSkillsPanel extends View {
     this.runningSync = false;
     this.data = null;
     this.statusMsg = "";
+    this.availableAgents = [];
+    this.selectedAgentKey = shared("heimdall_update_agent") || "";
     this.scroll = ScrollHandle.new();
 
     if (!checking()) {
       this.refresh(cx, false);
+      this.loadAgents(cx);
     }
+  }
+
+  loadAgents(cx) {
+    if (checking()) return;
+    cx.spawn(async (cx) => {
+      try {
+        const space = spaces().find((s) => s.active);
+        const agents = await knownAgents({ on: space?.machine ?? null }).catch(() => []);
+        this.availableAgents = agents.filter((a) => a.installed);
+        if (this.availableAgents.length > 0 && !this.availableAgents.some((a) => a.key === this.selectedAgentKey)) {
+          this.selectedAgentKey = this.availableAgents[0].key;
+        }
+      } finally {
+        cx.notify();
+      }
+    });
+  }
+
+  renderAgentSelector(t) {
+    if (!this.availableAgents || this.availableAgents.length === 0) return null;
+    return h_flex()
+      .gap(4)
+      .items_center()
+      .flex_wrap()
+      .child(div().text_size(10).text_color(t.muted).child("Agent:"))
+      .children(
+        this.availableAgents.map((a) => {
+          const active = a.key === this.selectedAgentKey;
+          return div()
+            .id(`runner-agent-${a.key}`)
+            .px(6)
+            .py(2)
+            .rounded(4)
+            .text_size(10)
+            .cursor_pointer()
+            .bg(active ? t.accent : t.raised)
+            .text_color(active ? t.solid_foreground : t.muted)
+            .hover((s) => (active ? s.opacity(0.9) : s.bg(t.hover).text_color(t.foreground)))
+            .on_click((_e, cx) => {
+              this.selectedAgentKey = a.key;
+              setShared("heimdall_update_agent", a.key);
+              cx.notify();
+            })
+            .child(a.name || a.key);
+        })
+      );
   }
 
   async ensureRepoDir() {
@@ -107,9 +156,13 @@ export default class HeimdallSkillsPanel extends View {
         const repoDir = await this.ensureRepoDir();
         if (!repoDir) return;
         const space = spaces().find((s) => s.active);
-        const agents = await knownAgents({ on: space?.machine ?? null }).catch(() => []);
-        const installed = agents.filter((a) => a.installed);
-        const preferred = installed.find((a) => a.key === "claude") || installed[0];
+        let installed = this.availableAgents;
+        if (!installed || installed.length === 0) {
+          const agents = await knownAgents({ on: space?.machine ?? null }).catch(() => []);
+          installed = agents.filter((a) => a.installed);
+          this.availableAgents = installed;
+        }
+        const preferred = installed.find((a) => a.key === this.selectedAgentKey) || installed[0];
         const argv = preferred?.run || ["claude"];
 
         const skillNames = (skillsList || []).join(", ");
@@ -134,7 +187,7 @@ export default class HeimdallSkillsPanel extends View {
           task,
           focus: true
         });
-        this.statusMsg = `Started upstream-skill-sync tab for ${label}.`;
+        this.statusMsg = `Started upstream-skill-sync (${preferred?.name || argv[0]}) for ${label}.`;
       } catch (e) {
         this.statusMsg = `Update launch error: ${e.message || e}`;
       } finally {
@@ -298,7 +351,10 @@ export default class HeimdallSkillsPanel extends View {
                 h_flex()
                   .gap(4)
                   .items_center()
-                  .when(attentionSources.length > 0, (el) =>
+                  .when(attentionSources.length > 0 && this.availableAgents.length > 0, (el) =>
+            el.child(this.renderAgentSelector(t))
+          )
+          .when(attentionSources.length > 0, (el) =>
                     el.child(
                       div()
                         .id("update-all-upstream-btn")
@@ -341,6 +397,9 @@ export default class HeimdallSkillsPanel extends View {
                 .text_color(t.muted)
                 .child(this.checkingUpstream ? "Checking all sources..." : "No attention needed — all sources up to date.")
             )
+          )
+          .when(attentionSources.length > 0 && this.availableAgents.length > 0, (el) =>
+            el.child(this.renderAgentSelector(t))
           )
           .when(attentionSources.length > 0, (el) =>
             el.children(
