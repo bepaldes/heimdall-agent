@@ -41,7 +41,14 @@ export default class HeimdallSkillsPanel extends View {
       try {
         const space = spaces().find((s) => s.active);
         const agents = await knownAgents({ on: space?.machine ?? null }).catch(() => []);
-        this.availableAgents = agents.filter((a) => a.installed && a.agent && a.key !== "browser");
+        this.availableAgents = agents.filter(
+          (a) =>
+            a.installed &&
+            a.agent &&
+            !/browser/i.test(a.key || "") &&
+            !/browser/i.test(a.name || "") &&
+            !(a.run?.[0] || "").toLowerCase().includes("browser")
+        );
         if (this.availableAgents.length > 0 && !this.availableAgents.some((a) => a.key === this.selectedAgentKey)) {
           this.selectedAgentKey = this.availableAgents[0].key;
         }
@@ -159,11 +166,18 @@ export default class HeimdallSkillsPanel extends View {
         let installed = this.availableAgents;
         if (!installed || installed.length === 0) {
           const agents = await knownAgents({ on: space?.machine ?? null }).catch(() => []);
-          installed = agents.filter((a) => a.installed);
+          installed = agents.filter(
+            (a) =>
+              a.installed &&
+              a.agent &&
+              !/browser/i.test(a.key || "") &&
+              !/browser/i.test(a.name || "") &&
+              !(a.run?.[0] || "").toLowerCase().includes("browser")
+          );
           this.availableAgents = installed;
         }
         const preferred = installed.find((a) => a.key === this.selectedAgentKey) || installed[0];
-        const argv = preferred?.run || ["claude"];
+        const baseRun = preferred?.run || ["claude"];
 
         const skillNames = (skillsList || []).join(", ");
         const ackList = (sourceNames || []).join(" ");
@@ -179,15 +193,18 @@ export default class HeimdallSkillsPanel extends View {
           `acknowledge updated sources with: node tools/heimdall-panel-status.mjs --ack <source>.`
         ].join(" ");
 
-        run("tab.new", {
+        const isAgy = (baseRun[0] || "").endsWith("agy") || preferred?.key === "agy" || preferred?.key === "antigravity";
+        const tabOpts = {
           name: label === "all" ? "Update All Skills" : `Update ${label}`,
           space: space?.id,
           folder: repoDir,
-          argv,
-          task,
+          argv: isAgy ? [...baseRun, "-i", task] : baseRun,
           focus: true
-        });
-        this.statusMsg = `Started upstream-skill-sync (${preferred?.name || argv[0]}) for ${label}.`;
+        };
+        if (!isAgy) tabOpts.task = task;
+
+        run("tab.new", tabOpts);
+        this.statusMsg = `Started upstream-skill-sync (${preferred?.name || baseRun[0]}) for ${label}.`;
       } catch (e) {
         this.statusMsg = `Update launch error: ${e.message || e}`;
       } finally {
